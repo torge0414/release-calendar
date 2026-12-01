@@ -38,6 +38,7 @@ class Element {
   appendChild(child) { this.children.push(child); return child; }
   addEventListener(event, fn) { this.handlers[event] = fn; }
   setAttribute(key, value) { this.attributes[key] = value; }
+  insertAdjacentHTML() {}
 }
 
 const groupData = (months, key) => months.map(([year, month])=>({year, month, [key]: []}));
@@ -48,11 +49,11 @@ function fixture(months, now, saved = {}, autoRender = true) {
   tabs.id = 'tabs';
   const title = new Element();
   const views = [new Element(), new Element()];
-  const panels = ['games', 'albums'].map((key, i)=>{
+  const panels = ['games', 'movies'].map((key, i)=>{
     const body = new Element();
     body.parentElement = views[i];
     return {
-      key, body, url: key + '.json', error: new Element(),
+      key, body, url: key === 'games' ? 'releases.json' : 'movies.json', error: new Element(),
       groups: autoRender ? groupData(months, key) : null,
       makeCard: () => new Element(),
       footer: count => String(count)
@@ -145,22 +146,22 @@ function testImages() {
 
 async function testLoads() {
   const f = fixture(months, october, {}, false);
-  const [games, albums] = f.panels;
+  const [games, movies] = f.panels;
   const requests = [];
   f.context.fetch = url => new Promise(resolve=>requests.push({url, resolve}));
   vm.runInContext(loadCode, f.context);
 
   const loadingGames = f.context.refreshPanel(games);
   assert.equal(f.context.refreshPanel(games), loadingGames);
-  const loadingAlbums = f.context.refreshPanel(albums);
-  assert.equal(f.context.refreshPanel(albums), loadingAlbums);
-  assert.deepEqual(requests.map(r=>r.url), ['games.json', 'albums.json']);
+  const loadingMovies = f.context.refreshPanel(movies);
+  assert.equal(f.context.refreshPanel(movies), loadingMovies);
+  assert.deepEqual(requests.map(r=>r.url), ['releases.json', 'movies.json']);
 
   requests[0].resolve({ok: true, json: async () => ({groups: groupData(months, 'games')})});
   await loadingGames;
   const gameSection = games.sections[1];
-  requests[1].resolve({ok: true, json: async () => ({groups: groupData(months, 'albums')})});
-  await loadingAlbums;
+  requests[1].resolve({ok: true, json: async () => ({groups: groupData(months, 'movies')})});
+  await loadingMovies;
   assert.equal(games.sections[1], gameSection, 'Loading a category does not rebuild another category');
   assert.equal(f.context.refreshPanel(games), undefined);
   assertActive(f, 1);

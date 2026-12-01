@@ -7,9 +7,5 @@
   "movies": {
     "upsert": [],
     "remove": []
-  },
-  "albums": {
-    "upsert": [],
-    "remove": []
   }
 }

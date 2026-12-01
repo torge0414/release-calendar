@@ -293,7 +293,7 @@
    "list": "movie_soon",
    "release_hint": "02.10",
    "wish": 1790,
-   "score": 6.0,
+   "score": 6,
    "votes": 4155,
    "pubdate": "2026-02-10(中国大陆网络)",
    "mainland_date": null,
@@ -1586,7 +1586,7 @@
    "list": "movie_showing",
    "release_hint": "10.24",
    "wish": null,
-   "score": 8.0,
+   "score": 8,
    "votes": 9437,
    "skipped": "release month outside window",
    "heat_ok": true
@@ -1822,7 +1822,7 @@
    "list": "movie_showing",
    "release_hint": "02.01",
    "wish": null,
-   "score": 9.0,
+   "score": 9,
    "votes": 57110,
    "skipped": "release month outside window",
    "heat_ok": true
@@ -1916,121 +1916,8 @@
    "heat_ok": true
   }
  ],
- "music": {
-  "apple_top": [
-   {
-    "date": "2026-11-26",
-    "artist": "Anuel AA",
-    "title": "Real Hasta La Muerte II",
-    "id": "6839341139"
-   },
-   {
-    "date": "2026-11-20",
-    "artist": "YFN Lucci",
-    "title": "everything i said i am. / everything she said she is.",
-    "id": "6834596383"
-   },
-   {
-    "date": "2026-11-10",
-    "artist": "Lil Baby",
-    "title": "FRESH (Bonus Track)",
-    "id": "6832737653"
-   },
-   {
-    "date": "2026-11-23",
-    "artist": "Various Artists",
-    "title": "Grand Theft Auto VI: The Album (Deluxe Edition)",
-    "id": "6837496123"
-   },
-   {
-    "date": "2026-11-13",
-    "artist": "Belly Gang Kushington",
-    "title": "GOOD DOPE SELL ITSELF",
-    "id": "6829222417"
-   },
-   {
-    "date": "2026-11-02",
-    "artist": "BigXthaPlug",
-    "title": "BETTER OVER TIME",
-    "id": "6827763091"
-   },
-   {
-    "date": "2026-11-20",
-    "artist": "Gracie Abrams",
-    "title": "Daughter from Hell (Deluxe)",
-    "id": "6827357170"
-   },
-   {
-    "date": "2026-11-27",
-    "artist": "Raq baby",
-    "title": "B4 Robert (archive tape)",
-    "id": "6836507853"
-   },
-   {
-    "date": "2026-11-13",
-    "artist": "Babyface Ray",
-    "title": "Unfuckwitable 2",
-    "id": "6830426421"
-   },
-   {
-    "date": "2026-11-06",
-    "artist": "Mack Geiger",
-    "title": "Dying In This House",
-    "id": "6825883834"
-   },
-   {
-    "date": "2026-11-13",
-    "artist": "Various Artists",
-    "title": "The Hunger Games: Sunrise on the Reaping - The Album",
-    "id": "6814870921"
-   },
-   {
-    "date": "2026-11-27",
-    "artist": "6LACK",
-    "title": "Vault 6 - EP",
-    "id": "6836598663"
-   },
-   {
-    "date": "2026-11-13",
-    "artist": "Offset",
-    "title": "GMFU",
-    "id": "6832783991"
-   },
-   {
-    "date": "2026-11-13",
-    "artist": "Snoh Aalegra",
-    "title": "Legendary Love",
-    "id": "6819862096"
-   },
-   {
-    "date": "2026-11-30",
-    "artist": "BabyTron",
-    "title": "Bin Reaper IV: Hero Edition",
-    "id": "6834183983"
-   },
-   {
-    "date": "2026-11-06",
-    "artist": "Jack Harlow",
-    "title": "Sweet Action II",
-    "id": "6829221591"
-   },
-   {
-    "date": "2026-11-27",
-    "artist": "Cheema Y & Gur Sidhu",
-    "title": "Area 51",
-    "id": "6838298907"
-   }
-  ],
-  "metacritic_soon": [],
-  "wikipedia": [],
-  "kpop": []
- },
  "games": [],
  "errors": [
-  "wikipedia albums 2026: HTTP Error 429: We suspect this request is automated: if so, please respect our robot policy. If you think you were incorrectly blocked, please contact noc@wikimedia.org reporting this message (01f0bde)",
-  "wikipedia kpop 2026: HTTP Error 429: We suspect this request is automated: if so, please respect our robot policy. If you think you were incorrectly blocked, please contact noc@wikimedia.org reporting this message (01f0bde)",
-  "wikipedia albums 2027: HTTP Error 429: We suspect this request is automated: if so, please respect our robot policy. If you think you were incorrectly blocked, please contact noc@wikimedia.org reporting this message (01f0bde)",
-  "wikipedia kpop 2027: HTTP Error 429: We suspect this request is automated: if so, please respect our robot policy. If you think you were incorrectly blocked, please contact noc@wikimedia.org reporting this message (01f0bde)",
   "wikipedia games 2026: HTTP Error 429: We suspect this request is automated: if so, please respect our robot policy. If you think you were incorrectly blocked, please contact noc@wikimedia.org reporting this message (01f0bde)",
   "wikipedia games 2027: HTTP Error 429: We suspect this request is automated: if so, please respect our robot policy. If you think you were incorrectly blocked, please contact noc@wikimedia.org reporting this message (01f0bde)"
  ]

@@ -1,9 +1,9 @@
 """Monthly preparation: roll the three-month window and collect candidate data.
 
-Runs in GitHub Actions on the 1st and 15th of each month (00:05 Beijing), before Kimi's
+Runs in GitHub Actions on the 1st and 15th of each month (00:05 Beijing), before the
 curation task. It only does deterministic work and never chooses titles:
 
-1. Roll releases.json / movies.json / albums.json to the new window
+1. Roll releases.json and movies.json to the new window
    (previous, current, next month). Groups that leave the window are dropped,
    new months start empty, existing entries are untouched.
 2. Collect candidates into candidates/latest.json:
@@ -11,9 +11,6 @@ curation task. It only does deterministic work and never chooses titles:
      details for titles inside the window, and posters for titles that pass the
      heat line. TMDB posters are ranked by language and fit to the 2:3 frame.
      Missing posters and download failures are recorded with the candidates.
-   - music: Apple Music US most-played albums, Metacritic coming-soon list,
-     Wikipedia "List of <year> albums", Wikipedia "<year> in South Korean music",
-     plus iTunes lookups (genre, track count, artwork, China storefront link).
    - games: Wikipedia "List of video games released in <year>" (date, title,
      platforms, type such as new / remaster / port, genre, developer, publisher).
 Every source is optional: a failure is recorded in "errors" and the rest go on.
@@ -23,7 +20,6 @@ from __future__ import annotations
 
 import argparse
 from datetime import date, datetime, timedelta, timezone
-import html
 from html.parser import HTMLParser
 from io import BytesIO
 import json
@@ -43,11 +39,10 @@ BJ = timezone(timedelta(hours=8))
 TIMEOUT = 30
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/140 Safari/537.36"
 MOBILE_UA = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148"
-MOVIE_HEAT = 5000          # HANDOVER §4B：想看或评分人数
+MOVIE_HEAT = 5000          # HANDOVER §4A：想看或评分人数
 DOUBAN_DELAY = 6           # 豆瓣对同一 IP 限流（code 1309）：慢一点，触发后停 90 秒再试一次
 DOUBAN_MAX_DETAILS = 40
-ITUNES_DELAY = 3.2         # iTunes Search API 约每分钟 20 次
-FILES = (("releases.json", "games"), ("movies.json", "movies"), ("albums.json", "albums"))
+FILES = (("releases.json", "games"), ("movies.json", "movies"))
 
 
 def fetch(url: str, headers: dict[str, str] | None = None, binary: bool = False):
@@ -375,114 +370,7 @@ def collect_movies(months, errors) -> list[dict]:
     return out
 
 
-# ---------- 2b. 音乐 ----------
-
-def itunes(path: str):
-    time.sleep(ITUNES_DELAY)
-    return fetch_json("https://itunes.apple.com/" + path)
-
-
-def norm(s: str) -> str:
-    return re.sub(r"[^a-z0-9]", "", html.unescape(s or "").lower().replace("&", "and"))
-
-
-def itunes_match(artist: str, title: str, errors) -> dict | None:
-    try:
-        res = itunes(f"search?term={quote(artist + ' ' + title)}&entity=album&country=us&limit=10").get("results", [])
-    except (HTTPError, URLError, TimeoutError, ValueError) as exc:
-        errors.append(f"itunes {artist} - {title}: {exc}")
-        return None
-    t = norm(title)[:8]
-    best = next((x for x in res if t and t in norm(x.get("collectionName")) and "single" not in x.get("collectionName", "").lower()), None)
-    if not best:
-        return None
-    info = {k: best.get(k) for k in ("collectionId", "artistName", "collectionName", "releaseDate", "trackCount",
-                                       "primaryGenreName", "collectionExplicitness")}
-    info["art"] = (best.get("artworkUrl100") or "").replace("100x100bb", "600x600bb")
-    try:
-        cn = itunes(f"lookup?id={best['collectionId']}&country=cn").get("results", [])
-        info["cn_url"] = cn[0]["collectionViewUrl"].split("?")[0] if cn else None
-    except (HTTPError, URLError, TimeoutError, ValueError, KeyError) as exc:
-        errors.append(f"itunes cn {best.get('collectionId')}: {exc}")
-    return info
-
-
-def collect_music(months, errors) -> dict:
-    window = {(y, m) for y, m in months}
-    upcoming = set(months[1:])  # 上月沿用已发布名单，只给本月和下月查 iTunes
-    out = {"apple_top": [], "metacritic_soon": [], "wikipedia": [], "kpop": []}
-    try:
-        feed = fetch_json("https://rss.marketingtools.apple.com/api/v2/us/music/most-played/100/albums.json")
-        for x in feed["feed"]["results"]:
-            d = x.get("releaseDate") or ""
-            if d[:7] and (int(d[:4]), int(d[5:7])) in window:
-                out["apple_top"].append({"date": d, "artist": x.get("artistName"), "title": x.get("name"), "id": x.get("id")})
-    except (HTTPError, URLError, TimeoutError, ValueError, KeyError) as exc:
-        errors.append(f"apple rss: {exc}")
-    try:
-        page = fetch("https://www.metacritic.com/browse/albums/release-date/coming-soon/date")
-        current = None
-        for m in re.finditer(r'<th class="head[^"]*"[^>]*>\s*([^<]+?)\s*</th>|<td class="artistName">(.*?)</td>\s*<td class="albumTitle">(.*?)</td>\s*<td class="dataComment">(.*?)</td>', page, re.S):
-            if m.group(1):
-                current = m.group(1).strip()
-            else:
-                clean = lambda s: html.unescape(re.sub(r"<[^>]+>", "", s)).strip()
-                out["metacritic_soon"].append({"date": current, "artist": clean(m.group(2)), "title": clean(m.group(3)), "note": clean(m.group(4))})
-    except (HTTPError, URLError, TimeoutError, ValueError) as exc:
-        errors.append(f"metacritic coming soon: {exc}")
-    for year in sorted({y for y, _ in months}):
-        try:
-            # 2026-11 起 Wikipedia 把年度专辑列表拆成上下半年两个子页面，主页面只剩链接
-            rows = []
-            for part in (f"List of {year} albums (January–June)", f"List of {year} albums (July–December)"):
-                try:
-                    rows += wiki_rows(part)
-                except HTTPError as exc:
-                    if exc.code != 404:
-                        raise
-            if not rows:
-                rows = wiki_rows(f"List of {year} albums")
-            if not rows:
-                errors.append(f"wikipedia albums {year}: no table rows parsed")
-            for r in rows:
-                c = r["cells"]
-                if len(c) < 4 or c[1] in ("Artist", "Artist(s)"):
-                    continue
-                month = month_of(r["section"], c[0])
-                if not month or (year, month) not in window:
-                    continue
-                out["wikipedia"].append({"year": year, "month": month, "day": day_of(c[0]), "artist": c[1], "title": c[2],
-                                         "genre": c[3] if len(c) > 4 else "", "label": c[4] if len(c) > 4 else c[3],
-                                         "album_has_article": bool(r["linked"][2])})
-        except (HTTPError, URLError, TimeoutError, ValueError) as exc:
-            errors.append(f"wikipedia albums {year}: {exc}")
-        try:
-            for r in wiki_rows(f"{year} in South Korean music"):
-                c = r["cells"]
-                month = month_of(r["section"], "")
-                if len(c) < 3 or c[1] == "Album" or not month or (year, month) not in window:
-                    continue
-                out["kpop"].append({"year": year, "month": month, "day": day_of(c[0]), "title": c[1], "artist": c[2]})
-        except (HTTPError, URLError, TimeoutError, ValueError) as exc:
-            errors.append(f"wikipedia kpop {year}: {exc}")
-    # 本月和下月的候选查一次 iTunes（日期、流派、曲目数、封面、国区链接）
-    seen = set()
-    for src in ("apple_top", "metacritic_soon", "wikipedia", "kpop"):
-        for it in out[src]:
-            ym = (it["year"], it["month"]) if "month" in it else None
-            if src == "apple_top":
-                ym = (int(it["date"][:4]), int(it["date"][5:7]))
-            if ym is not None and ym not in upcoming:
-                continue
-            key = norm(it["artist"]) + "|" + norm(it["title"])
-            if key in seen:
-                continue
-            seen.add(key)
-            it["itunes"] = itunes_match(it["artist"], it["title"], errors)
-    return out
-
-
-# ---------- 2c. 游戏 ----------
+# ---------- 2b. 游戏 ----------
 
 def collect_games(months, errors) -> list[dict]:
     window = {(y, m) for y, m in months}
@@ -554,12 +442,10 @@ def main() -> int:
     result = {"generated_at": datetime.now(BJ).strftime("%Y-%m-%d %H:%M:%S"),
               "window": [{"year": y, "month": m} for y, m in months],
               "movies": collect_movies(months, errors),
-              "music": collect_music(months, errors),
               "games": collect_games(months, errors),
               "errors": errors}
     (CAND / "latest.json").write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps({"movies": len(result["movies"]),
-                      "music": {k: len(v) for k, v in result["music"].items()},
                       "games": len(result["games"]), "errors": errors}, ensure_ascii=False, indent=1))
     return 0
 

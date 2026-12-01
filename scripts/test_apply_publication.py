@@ -21,12 +21,6 @@ class PublicationTests(unittest.TestCase):
             "date": "2026-11-10", "year": 2026, "month": 11, "day": 10,
             "score": 7.0, "votes": 1000, "poster": "img/movie_100.jpg",
         }
-        self.album = {
-            "title": "Old Album", "artist": "Artist", "apple_id": "200",
-            "apple_url": "https://music.apple.com/cn/album/old-album/200",
-            "date": "2026-11-11", "year": 2026, "month": 11, "day": 11,
-            "art": "https://is1-ssl.mzstatic.com/image.jpg",
-        }
         self.game = {
             "title": "旧游戏", "date": "2026-11-12", "year": 2026, "month": 11, "day": 12,
             "mc": None, "plats": [{"key": "steam", "url": "https://store.steampowered.com/app/300/"}],
@@ -34,7 +28,6 @@ class PublicationTests(unittest.TestCase):
         }
         self.data = {
             "movies": self.document("movies", [self.movie]),
-            "albums": self.document("albums", [self.album]),
             "games": self.document("games", [self.game]),
         }
         for kind, document in self.data.items():
@@ -67,17 +60,13 @@ class PublicationTests(unittest.TestCase):
         if kind == "movies":
             return {**common, "sid": str(identity), "url": f"https://movie.douban.com/subject/{identity}/",
                     "score": None, "votes": 0, "poster": f"img/movie_{identity}.jpg"}
-        if kind == "albums":
-            return {**common, "artist": "New Artist", "apple_id": str(identity), "apple_url": None,
-                    "art": "https://is1-ssl.mzstatic.com/new.jpg"}
         return {**common, "mc": 80,
                 "plats": [{"key": "steam", "url": f"https://store.steampowered.com/app/{identity}/"}]}
 
-    def publish(self, movies=None, albums=None, games=None, remove_movies=None, remove_albums=None, remove_games=None):
+    def publish(self, movies=None, games=None, remove_movies=None, remove_games=None):
         manifest = {
             "version": 1,
             "movies": {"upsert": movies or [], "remove": remove_movies or []},
-            "albums": {"upsert": albums or [], "remove": remove_albums or []},
             "games": {"upsert": games or [], "remove": remove_games or []},
         }
         self.manifest.write_text(json.dumps(manifest, ensure_ascii=False), encoding="utf-8")
@@ -86,7 +75,7 @@ class PublicationTests(unittest.TestCase):
     def snapshot(self):
         return {
             name: (self.root / name).read_bytes()
-            for name in ("movies.json", "albums.json", "releases.json")
+            for name in ("movies.json", "releases.json")
         }
 
     def assert_rejected(self, message, **operations):
@@ -103,16 +92,15 @@ class PublicationTests(unittest.TestCase):
         key = apply_publication.SPECS[kind]["key"]
         return [item for group in document["groups"] for item in group[key]]
 
-    def test_three_kinds_upsert_update_remove_and_sort(self):
+    def test_upsert_update_remove_and_sort(self):
         movie = self.entry("movies", 101, "新电影", 2)
         (self.root / "candidates" / "posters" / "movie_101.jpg").write_bytes(b"\xff\xd8\xffnew")
-        updated_album = {**self.album, "title": "Renamed Album", "date": "2026-12-01", "year": 2026, "month": 12, "day": 1}
-        album = self.entry("albums", 201, "New Album", 3)
+        updated_movie = {**self.movie, "score": 8.2}
         game = self.entry("games", 301, "新游戏", 1)
-        result = self.publish(movies=[movie], albums=[updated_album, album], games=[game], remove_games=["旧游戏"])
-        self.assertEqual(result, apply_publication.Result(True, 3, 1))
+        result = self.publish(movies=[movie, updated_movie], games=[game], remove_games=["旧游戏"])
+        self.assertEqual(result, apply_publication.Result(True, 2, 1))
         self.assertEqual([item["title"] for item in self.items("movies")], ["新电影", "旧电影"])
-        self.assertEqual([item["title"] for item in self.items("albums")], ["New Album", "Renamed Album"])
+        self.assertEqual(self.items("movies")[1]["score"], 8.2)
         self.assertEqual([item["title"] for item in self.items("games")], ["新游戏"])
         self.assertFalse((self.root / "candidates" / "posters" / "movie_101.jpg").exists())
         self.assertTrue((self.root / "img" / "movie_101.jpg").is_file())
@@ -146,7 +134,7 @@ class PublicationTests(unittest.TestCase):
     def test_outside_window_rejected(self):
         self.assert_rejected(
             "outside the current three-month window",
-            albums=[self.entry("albums", 201, "Outside", 2, month=2, year=2027)],
+            games=[self.entry("games", 301, "Outside", 2, month=2, year=2027)],
         )
 
     def test_illegal_poster_path_rejected(self):
@@ -158,19 +146,19 @@ class PublicationTests(unittest.TestCase):
         self.assert_rejected("invalid JSON")
 
     def test_invalid_complete_entry_rejected_without_writes(self):
-        album = {**self.entry("albums", 201, "Invalid", 2), "artist": ""}
-        self.assert_rejected("result failed calendar validation", albums=[album])
+        game = {**self.entry("games", 301, "Invalid", 2), "plats": []}
+        self.assert_rejected("result failed calendar validation", games=[game])
 
     def test_untouched_entries_and_top_level_fields_stay_unchanged(self):
-        before = copy.deepcopy(self.data["games"])
-        self.publish(albums=[self.entry("albums", 201, "New Album", 2)])
-        after = json.loads((self.root / "releases.json").read_text(encoding="utf-8"))
+        before = copy.deepcopy(self.data["movies"])
+        self.publish(games=[self.entry("games", 301, "新游戏", 2)])
+        after = json.loads((self.root / "movies.json").read_text(encoding="utf-8"))
         self.assertEqual(after, before)
-        albums = json.loads((self.root / "albums.json").read_text(encoding="utf-8"))
-        self.assertEqual(albums["fetched_at"], "keep-me")
-        self.assertEqual(albums["updated"], "keep-me-too")
-        self.assertEqual(albums["source"], "unchanged")
-        self.assertIn(self.album, self.items("albums"))
+        games = json.loads((self.root / "releases.json").read_text(encoding="utf-8"))
+        self.assertEqual(games["fetched_at"], "keep-me")
+        self.assertEqual(games["updated"], "keep-me-too")
+        self.assertEqual(games["source"], "unchanged")
+        self.assertIn(self.game, self.items("games"))
 
     def test_remove_is_idempotent_and_retains_images(self):
         result = self.publish(remove_movies=["100"])
@@ -181,11 +169,13 @@ class PublicationTests(unittest.TestCase):
         self.assertEqual(self.snapshot(), before)
 
     def test_successful_cli_style_application_clears_manifest(self):
-        self.publish(albums=[self.entry("albums", 201, "New Album", 2)])
+        self.publish(games=[self.entry("games", 301, "新游戏", 2)])
         result = apply_publication.apply(self.root, clear_manifest=True)
         self.assertEqual(result, apply_publication.Result(True, 0, 0))
         cleared = json.loads(self.manifest.read_text(encoding="utf-8"))
-        self.assertTrue(all(cleared[kind] == {"upsert": [], "remove": []} for kind in apply_publication.SPECS))
+        self.assertEqual(cleared, {
+            "version": 1, "games": {"upsert": [], "remove": []}, "movies": {"upsert": [], "remove": []},
+        })
         before = self.snapshot()
         self.assertEqual(apply_publication.apply(self.root, clear_manifest=True), apply_publication.Result(False, 0, 0))
         self.assertEqual(self.snapshot(), before)

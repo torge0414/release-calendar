@@ -1,6 +1,6 @@
 # Release Calendar 维护手册
 
-更新日期：2026-11-24。本文合并了原来的 `HANDOVER.md`、`MAINTENANCE.md`、`AGENT_COLLABORATION.md` 和 `GAME_SELECTION.md`，是这个项目唯一的维护、协作与收录说明。
+更新日期：2026-12-01。本文合并了原来的 `HANDOVER.md`、`MAINTENANCE.md`、`AGENT_COLLABORATION.md` 和 `GAME_SELECTION.md`，是这个项目唯一的维护、协作与收录说明。
 
 所有面向用户的日期和时间用北京时间（Asia/Shanghai，UTC+8）。
 
@@ -8,7 +8,7 @@
 
 ## 1. 项目概况
 
-这是 Torge 的游戏、电影与音乐发行日历，面向中文用户，提供近期发行时间、倒计时、封面、评分和游戏购买入口。游戏和音乐是人工精选，电影以中国内地院线上映为准。
+这是 Torge 的游戏和电影发行日历，面向中文用户，提供近期发行时间、倒计时、封面、评分和游戏购买入口。游戏是人工精选，电影以中国内地院线上映为准。
 
 | 项目 | 内容 |
 | --- | --- |
@@ -16,10 +16,10 @@
 | GitHub 仓库 | https://github.com/torge0414/release-calendar |
 | 主分支 | `main` |
 | 部署 | GitHub Pages，`main` 分支根目录，legacy 构建；推送 `main` 即触发构建 |
-| 技术 | 单个 `index.html`（内联 CSS / JS）直接读取同目录的 `releases.json`、`movies.json`、`albums.json`；Python 脚本维护数据；GitHub Actions 每日刷新。没有 npm 构建、前端框架或后端数据库 |
+| 技术 | 单个 `index.html`（内联 CSS / JS）直接读取同目录的 `releases.json`、`movies.json`；Python 脚本维护数据；GitHub Actions 每日刷新。没有 npm 构建、前端框架或后端数据库 |
 | 工作仓库 | Codex 直接操作 GitHub 远端仓库。Kimi 的本机副本位于 `H:\Release Calendar\release-calendar`（见 §2、§12、§13） |
 | 内容窗口 | 上月、本月、下月，共三个连续月份 |
-| 页面分类 | 游戏、电影、音乐（音乐 2026-10-15 起，收专辑和 EP；2026-10-14 删除的旧版音乐数据和做法不恢复，见 §3、§4A） |
+| 页面分类 | 游戏、电影 |
 | 用户 | Torge，设计师。视觉细节要逐项对着真实页面看，不能只看代码 |
 
 本文依据的基准是 `main` 的 `eb39668`（每日评分更新），其上一个人工提交是 `64957a4`（移除页头年份显示）。
@@ -51,7 +51,7 @@ Codex 和 Kimi 两位 agent 都可以按用户要求修改、验收并发布。2
 - `index.html` 是主要冲突点。两位都要改它时，先后进行；确需并行，就在独立分支或 `git worktree` 里做范围明确的补丁，由后完成的一方负责合并并告知对方。
 - 2026-11-20 用户要求 Codex 直接在 GitHub 远端仓库读取、修改、提交和验收，使用最新远端基准。Kimi 在本机副本工作前先查看 `git status`，确认未提交改动的归属，保留其他人的工作。
 - Kimi 需要本地修改时，**动手前先同步远端基准**：先 `git fetch origin`，核对 `HEAD` 与 `origin/main`；工作区干净且本地没有未推送提交时，先 `git pull --ff-only` 再改。已有未提交改动时先辨认归属并备份，不能为了拉取而覆盖。发布后或隔了一段时间再继续改，也要重新 fetch，不能假定本地仍是最新。
-- `candidates/latest.json` 只是候选快照，不是线上正式名单。判断作品是否已发布必须查远端 `releases.json`、`movies.json` 或 `albums.json`；不能因为本地旧 HEAD 或本地 `img/` 缺文件，就认定线上也没有。2026-11-16 曾因此重复补入线上已有的《饥饿游戏：收获日出》，此后先核对远端再动手。
+- `candidates/latest.json` 只是候选快照，不是线上正式名单。判断作品是否已发布必须查远端 `releases.json`、`movies.json`；不能因为本地旧 HEAD 或本地 `img/` 缺文件，就认定线上也没有。2026-11-16 曾因此重复补入线上已有的《饥饿游戏：收获日出》，此后先核对远端再动手。
 - 前端任务尽量不碰 JSON；数据任务只提交发布清单；采集任务分清每日字段刷新和月度名单编辑。每日机器人仍会写 `main`，分工不能消除这个并发来源。
 - 每月名单由 Codex 定时任务整理。Kimi 的旧任务已关闭，Claude 的任务已由用户确认暂停，月度名单只由 Codex 的这一项定时任务写入。Kimi 发现名单问题时记录下来，交给 Codex 或用户。
 - 每次交付说明：基准和成果提交、改了哪些文件或函数、实际行为变化、运行过的检查、浏览器证据、未验证的事项和已知限制。遇到规格冲突，先描述具体差异，不静默改回旧版本。
@@ -60,16 +60,16 @@ Codex 和 Kimi 两位 agent 都可以按用户要求修改、验收并发布。2
 
 ## 3. 用户已确认的要求
 
-- 游戏、电影和音乐都只显示上月、本月、下月，按时间升序，跨年也必须成立。月份页签永远只有 3 个，写「上月 / 本月 / 下月」，不要改成更多月份，也不要在页签上再写一遍月份名。
+- 游戏和电影都只显示上月、本月、下月，按时间升序，跨年也必须成立。月份页签永远只有 3 个，写「上月 / 本月 / 下月」，不要改成更多月份，也不要在页签上再写一遍月份名。
 - 每月 1 日北京时间 09:00：保留上月已发布清单，重新核对本月和下月（§10）。用户明确要求的清理可以动上月。
 - 每天更新保留条目的现有评分。下月游戏如果提前有媒体评分也要更新，不要按「已发售」过滤。
 - 日常刷新不得增删清单、改发行日期或平台。Steam 国区现价由现有自动任务更新。
 - 来源失败、未开放评分或价格时保留有效旧值。不能清空，也不能用未评分的 0 覆盖有效的电影评分或人数。
 - 游戏是重点精选，不是所有新发售作品。旧作换平台上市要剔除（§4）。
-- 2026-10-15 用户决定重新加入「音乐」分类（当天先叫「专辑」，随后按用户要求改名）：欧美主流女歌手和 K-pop 女团（含成员 solo）的新专辑和 EP，不收男歌手，不显示评分（§4A、§5）。旧版音乐（`music.json`、Apple Music 名单 + AOTY 评分、`fame` 打分，2026-10-14 已删除）不要从 git 历史恢复：那一版 11 张里只有 1 张拿到评分。
+- 2026-12-01 用户移除音乐分类。月度名单从此只整理游戏和电影。
 - 用户对视觉很严。样式改动要在真实页面上看过（桌面和手机宽度）再推送。功能能跑不等于视觉验收完成。
 - 发布授权（2026-10-10、10-13）：按用户要求完成的改动，检查通过后直接提交并推送 `main`，确认 Pages 部署和线上效果，不再逐版询问；用户特别说「只改本地」时服从。无实际变化不提交。实际更新、连续来源失败、部署失败或需要决定时简要说明。这项授权针对现有网站的修改发布，不表示可以自行扩大产品范围。
-- 改变收录口径、加回已否决作品、恢复旧版音乐数据、新建或关掉月度任务、改系统权限，都要先得到用户的具体决定，不能当作普通修复顺带做掉。
+- 改变收录口径、加回已否决作品、新建或关掉月度任务、改系统权限，都要先得到用户的具体决定，不能当作普通修复顺带做掉。
 
 ## 4. 游戏收录口径
 
@@ -142,61 +142,7 @@ Codex 和 Kimi 两位 agent 都可以按用户要求修改、验收并发布。2
 - Attack on Titan 3 的 Steam 页面已上线（[Steam 2916700](https://store.steampowered.com/app/2916700/)，标 2026-12-09）；仍维持 11-01 的「暂不收、等用户决定」，不在月度任务里自行加入。
 - Professor Layton and the New World of Steam 在 Steam 仍无商店条目，维持暂不收。
 
-## 4A. 音乐收录口径
-
-2026-10-15 用户确认：只收**女歌手和女团**——**欧美主流女歌手**（流行、嘻哈、R&B、舞曲，**不收摇滚**）和**主流 K-pop 女团、女团成员 solo**的新专辑；**男歌手、男团、男性组合都不收**（男女混合团体 ALLDAY PROJECT 暂时保留）。主流艺人的 **EP / 迷你专辑也收**（数据里记 `kind: "EP"`；分类叫「音乐」，页面不单独标注 EP）。
-
-用户没有采用数字门槛（试过 Last.fm 听众数，它高估独立和老牌摇滚、低估嘻哈 / R&B / 乡村 / K-pop，和用户的判断对不上），按编辑判断加用户的风格偏好来选：
-
-- 不收**摇滚**：Apple Music 流派是 Rock、Hard Rock、Pop/Rock 的直接排除；流派是 Alternative 的看实际曲风，摇滚乐队排除（Fontaines D.C.、Queens of the Stone Age、Kings of Leon、Beck），合成器流行 / 灵魂乐 / 另类流行保留（Pet Shop Boys、Michael Kiwanuka、Dominic Fike）。
-- **主流程度**（2026-10-15 用户确认，先试前 10，随后放宽到前 40）：欧美艺人要在美国（Billboard Hot 100 / Billboard 200）或英国（官方单曲榜 / 专辑榜）有过**前 40** 的单曲或专辑（署名合作、所在组合的成绩也算），或者这张新作本身进了前 40、或在 Apple Music 美区热门专辑榜上。查 Wikipedia 的艺人或 discography 页面核对。只在本国（如法语区）走红的不算。早年走红、现在已没有流行度的老牌艺人不收。K-pop 女团和女团 solo 看团体是否一线。
-- 不收**乡村 / Americana**（Apple Music 流派是 Country 或 Americana 的直接排除）。
-- 不收**独立、民谣、实验、爵士、电子小众**作品（2026-10-15 用户确认独立和民谣不要），即使榜单成绩或评价过线。
-- 不收**老派民谣 / 艺术摇滚**这类偏情怀的老牌艺人新作（Neil Young、Peter Gabriel）；仍有大众流行度的老牌流行（Pet Shop Boys、Take That、James Blunt）保留。
-- 同日用户剔除过：Remi Wolf、M83、Neil Young、Luke Bryan、Rex Orange County、Miranda Lambert（乡村）；按同一偏好我另外剔除了 Sheryl Crow（Americana）、Peter Gabriel。
-- K-pop 收女团和顶级女团成员 solo 的正规专辑和迷你专辑（Apple Music 标 EP 的；用户 2026-10-15 确认 solo 也收，同日要求剔除男团和男团 solo）。中文作品照收（YUQI《27》）。单曲专辑（single album）、数字单曲、改版重发（repackage / deluxe）、日语作品、现场专辑不收。韩国作品在国区 Apple Music 一般没有上架，`apple_url` 为空，封面用美区图。
-
-- 不收：再版 / 周年版、box set、现场专辑、精选集、合辑、致敬专辑、节日（圣诞）专辑、mixtape。
-- 扩充版（例如 Taylor Swift《The Life Of A Showgirl: The Encore》，原专辑加 4 首新歌）按游戏「完全版」规则处理，不收。
-- 曲目少但艺人或商店没有标成 EP 的按专辑记（例如 Yeat《COCOON》7 首）；官方或媒体明确称为 EP 的记为 `EP`（LISA《PRESS PLAY》）。
-- 日期以 Apple Music 商店日期为准（`releaseDate` 是美西零点，取日期部分）。和媒体日历不一致时以商店为准，并在这里记录。
-- 没有可核对的商店条目（Apple Music 上还没有预购）就先不收，不猜日期。
-
-候选来源：Metacritic「New Releases」和「Coming Soon」、Wikipedia「List of 2026 albums」（专辑名带词条链接的优先看）、Official Charts 发行日历、Apple Music 美区热门专辑榜（`rss.marketingtools.apple.com`）；K-pop 看 Wikipedia「2026 in South Korean music」和 kpopofficial.com 的月度回归表。不能因为评价高就把小众作品加进来。
-
-2026-10-15 初始名单（9 月 11 张、10 月 8 张、11 月 3 张）的记录：
-
-| 条目 | 决定 |
-| --- | --- |
-| Offset《GMFU》（10-23） | 只有媒体日历提到，Apple Music 还没有条目，暂不收 |
-| Zach Bryan EP《Young Manhood & Other Donatable Organs》（10-16，Warner） | 官方已宣布，但 Apple Music 还没有条目，暂不收；上架后可按 EP 规则补进 |
-| LISA《PRESS PLAY》（10-23） | 主流艺人 EP，收（Apple Music 7 首） |
-| Drake《HABIBTI (FOMO)》（10-02） | 2026-05 已发行的《Habibti》扩充版（11 首扩到 24 首），不收 |
-| Remi Wolf、M83、Neil Young、Luke Bryan、Rex Orange County | 用户认为偏边缘，剔除 |
-| Miranda Lambert《Crisco》、Sheryl Crow《Pick You Up》、Peter Gabriel《o\\i》 | 乡村 / Americana、老牌艺术摇滚，按用户风格偏好剔除 |
-| K-pop 团体 | ALLDAY PROJECT《CRASH》（男女混合）、NMIXX《Strange Muse》、ILLIT《BREAK EVEN》、IVE《Looks Can Kill》 |
-| K-pop solo | JEON SOYEON《What a Wonderful Life》（i-dle）、YUQI《27》（i-dle，中文 EP） |
-| 女歌手复查后加入 | ADÉLA《PRIMA》（09-04，Billboard 200 第 4）、GAYLE《Observing Chaos》（09-18，「abcdefu」美国前 3）、La Roux《Old Flames》（11-06，「Bulletproof」英国第 1） |
-| 放宽到前 40 后加入 | Bea Miller《Mr. Peaked In High School》（09-18，Billboard 200 第 7）、Lennon Stella《Sleeping Lion》（10-23，英国单曲第 12）、Yung Miami《Watch Dis》（10-23，City Girls 美国单曲第 26）、Shygirl《SWALLOW!》（11-06，英国专辑第 34） |
-| 过了前 40 但按流派不收 | Lizzy McAlpine《Angel》（英国单曲第 6，独立民谣）、Rachel Chinouriri《I think I spoke too soon》（英国专辑第 17，偏独立摇滚）、Paris Paloma《The Fatal Flaw》（英国单曲第 22，独立民谣） |
-| 前 40 也不够 | Ashe（美国最高第 71）、Tove Styrke（只在瑞典上榜）、Rebecca Black（美国第 55）、Nessa Barrett（美国第 80）、Angèle（英国第 79）、Cara Delevingne、Katie Gregson-MacLeod（查不到英美上榜记录）；Natalie Imbruglia、Chaka Khan 按老牌规则不收；K-pop 的 Hyojung、YUJU、RESCENE 不算一线 |
-| 女歌手复查后不收（其他原因） | Holly Humberstone《Cruel World… So It Ends》（旧专辑扩充版）、Alanis Morissette（节日专辑）、K. Michelle《Jesus & Whiskey》（转型乡村）、Kaitlin Butts（乡村）、Björk《Orkestral》（现场管弦乐版） |
-| 男歌手（用户要求剔除） | Yeat、Leon Bridges、Quavo、Troye Sivan、Pet Shop Boys、Lucky Daye、Anderson .Paak & Cordae、John Legend、Michael Kiwanuka、Dominic Fike、James Blunt、Skepta、Take That |
-| 男团和男团 solo，用户要求剔除 | MONSTA X、NCT WISH、MINHO、D.O.、YESUNG、MAX CHANGMIN；待上架的 ATEEZ、TOMORROW X TOGETHER、XIAOJUN 也不再补 |
-| K-pop solo 不收 | ONEW《KAKERA》（日语 EP）；JISOO、ROSÉ、NAYEON、IU 这几个月只有单曲；Yves 的迷你专辑上架后已于 2026-11-15 月中更新收录（《Cute & Anxiety》，11-20，EP） |
-| 摇滚，用户要求剔除 | Kasabian、beabadoobee、Beck、Greta Van Fleet、Fontaines D.C.、Nickelback、Queens of the Stone Age、Kings of Leon、Bryan Adams、Royal Blood、U2 |
-| MEOVV《GO HARD》、LE SSERAFIM《Made My Night》、TWS《TO US》 | 单曲 / 单曲专辑，不收 |
-| BOYNEXTDOOR《HOME: DELUXE》 | 改版重发，不收 |
-| Taylor Swift《The Life Of A Showgirl: The Encore》（09-25） | 扩充版，不收 |
-| Carly Rae Jepsen《Day and Night (Continued)》（10-09） | 扩充版，只保留 09-18 的原专辑 |
-| Quavo《QRÖMELIFE》 | Apple Music 写 10-01，Wikipedia 写 10-02，按商店日期 |
-| Troye Sivan《She's the Best》 | 国区 Apple Music 没有上架，`apple_url` 为空，封面用美区图 |
-| 2026-11-01 加入 | CHAERYEONG《Lovesick》（11-09，ITZY 成员 solo 迷你专辑，国区未上架）、Snoh Aalegra《Legendary Love》（11-13，R&B，《Temporary Highs in the Violet Skies》Billboard 200 第 24） |
-| 2026-11-01 暂不收 | Dove Cameron《FINAL GIRL》（11-06，「Boyfriend」美国第 16，合格，但 iTunes 搜索没匹配到、封面还是占位图，月中复查）、Slayyyter《wor$t man in america》（12-04，Apple Music 只有和旧专辑合并的 23 首版本）、NAYEON《NA-sty》（单曲专辑）、Eliza Rose《ARCADIA: PLEASUREDOME》（Apple Music 是 09-10 发行）、Blu DeTiger、Tove Styrke（无英美前 40） |
-| 2026-11-11 月中加入 | Dove Cameron《FINAL GIRL》（11-05 起售）：月中复查 iTunes 已有正式条目和封面（11 首，Pop，国区已上架）；Apple Music 写 11-05，Wikipedia 写 11-06，按商店日期 |
-| 2026-11-11 复查后仍不收 | Wendy《Gleam Hour》（11-23）、Taeyeon《Unspecial》（11-30）：iTunes 仍无条目，不猜日期，上架后补；Slayyyter《wor$t man in america》：Apple Music 仍搜不到可核对条目；Ella Mai《3two (EP)》：Apple Music 标为 Single、只有 3 首，按数字单曲不收 |
-
-## 4B. 电影收录口径
+## 4A. 电影收录口径
 
 2026-10-15 用户要求重定电影规则：**按热度筛，不按评分筛**，目标是低关注度的小片和烂片不出现。之前没有成文规则，按月凭感觉挑，前后不一致（例如收了 4.8 分的《老江湖》却没收 7.0 分的《活色生香》）。
 
@@ -250,23 +196,16 @@ Codex 和 Kimi 两位 agent 都可以按用户要求修改、验收并发布。2
 
 ### 电影（`movies.json`）
 
-- 以中国内地院线上映为准，不自动扩成全球电影或流媒体清单。收录按 §4B 的热度规则，不声称全量。
+- 以中国内地院线上映为准，不自动扩成全球电影或流媒体清单。收录按 §4A 的热度规则，不声称全量。
 - 入口：https://movie.douban.com/coming 和 https://movie.douban.com/cinema/nowplaying/beijing/ 。
 - 日常脚本按 `sid` 访问 `https://m.douban.com/rexxar/api/v2/movie/{sid}?ck=&for_mobile=1`，使用移动 User-Agent、条目 Referer 和 JSON Accept，并核对返回 id。
 - 豆瓣移动接口可能限流。遇到验证或接口失败时保留可信的档期和评分数据，按实际情况报告。海报统一从 TMDB 选取，存成 `img/` 本地文件，详见 §6。
 
 结构同样是三个 groups，内容数组为 `movies`。条目有 `title`、`sid`、`url`、`date`、`year/month/day`、`score`、`votes`、`poster`，以及 `info/directors/actors/genres/director`。`score` 是豆瓣 10 分制，页面显示为乘 10 后取整。`year` 是院线年份，`info` 里的制作年份可以不同，不要为了统一改掉。
 
-### 音乐（`albums.json`，文件名沿用 albums）
-
-- **不显示评分**（2026-10-15 用户决定）。试过的来源：Metacritic 只评欧美作品、基本不评 K-pop（每日任务能读到它的「New Releases」列表页，单张专辑页会弹 Cloudflare 验证）；豆瓣音乐对新专辑出分很慢（9 月初的作品 5～6 周后仍「暂无评分」），K-pop 分数还受粉丝互刷影响；AOTY、RateYourMusic 的用户分最及时，但都卡在 Cloudflare 验证，无法自动抓取。以后要恢复评分，先和用户确认来源。
-- Spotify 不考虑：2026-02 起开发模式应用删掉了新发列表接口，还要求开发者开 Premium。
-- 封面和链接：iTunes Lookup API（`https://itunes.apple.com/lookup?id={id}&country=cn`）。`cn` 区的 search 接口不返回结果，要先在 `us` 区按艺人查到专辑编号，再用 lookup 查国区有没有上架。封面用 `…/600x600bb.jpg` 外链（1:1）。
-- 结构同样是三个 groups，内容数组为 `albums`。条目字段：`title`、`artist`、`date`、`year/month/day`、`kind`（`LP` 或 `EP`）、`apple_id`、`apple_url`（国区链接，没上架为 `null`）、`art`。不存评分字段（`check_data.py` 会拦 `mc` / `mc_url`）。页面只显示封面、作品名、艺人和日期状态，`apple_url` 先只存不显示。
-
 ### 来源失败
 
-保留可信旧值。电影未评分的 0 或空值不能覆盖有效分数或人数；Steam 0 元可以表示免费，和缺价不是一回事。`index.html` 从相对路径读取三份 JSON，改数据结构前必须同步修改页面。
+保留可信旧值。电影未评分的 0 或空值不能覆盖有效分数或人数；Steam 0 元可以表示免费，和缺价不是一回事。`index.html` 从相对路径读取两份 JSON，改数据结构前必须同步修改页面。
 
 ## 6. 封面
 
@@ -301,7 +240,7 @@ Codex 和 Kimi 两位 agent 都可以按用户要求修改、验收并发布。2
 
 图片按需加载：卡片里的 `<img>` 只写 `data-src`。`wakeVisible()` 在当前分类的当前月份显示时才写入 `src`。其余月份和分类切过去才加载封面。隐藏页叠在首屏位置，仅靠 `loading="lazy"` 会提前下载图片。新增卡片时保留 `data-src`。
 
-页面不再引用的本地图片直接删除（2026-10-14 删掉了 4 张已剔除旧作的封面和 4 张音乐图片）。
+页面不再引用的本地图片直接删除。
 
 一些 Nintendo CDN 图片实际是 JPEG，但 MIME 为 `application/octet-stream`，图片检查可能误报。
 
@@ -314,10 +253,10 @@ Codex 和 Kimi 两位 agent 都可以按用户要求修改、验收并发布。2
 - 左上是字标「Release Calendar」，右上是主题开关。字标用 Georgia 斜体、22px、常规字重，大小落在桌面页签（16px）和桌面作品标题（26px）之间，不和 72px 月份数字抢，斜体也和正体粗衬线的作品标题区分开；行高 31px 等于开关高度，`top:.05em` 让字形和开关居中（Windows Georgia 实测误差约 0.1px）。桌面和手机同一大小，320px 宽时离开关还有约 50px。2026-10-14 试过 40px（和开关等高）被用户否掉；也不用全大写加宽字距的刊头样式。
 - 月份数字是页面的主视觉，和列表左对齐。按用户要求不显示年份；年份数据仍用于月份选择、跨年判断和倒计时。
 - 手机月份数字固定占 `2ch` 宽度（`flex:0 0 2ch`），保留大号衬线和左对齐；切换月份时游戏 / 电影按钮不能跟着数字字形宽度左右移动。
-- 「游戏 / 电影 / 音乐」在月份数字旁边，和月份用相同的文字页签与 1px 下划线，无外框和反色底。类别列表只淡入淡出，所以类别下划线直接定位到选中项、不滑动，只保留主题颜色过渡；`aria-pressed` 随切换更新。
+- 「游戏 / 电影」在月份数字旁边，和月份用相同的文字页签与 1px 下划线，无外框和反色底。类别列表只淡入淡出，所以类别下划线直接定位到选中项、不滑动，只保留主题颜色过渡；`aria-pressed` 随切换更新。
 - 上月 / 本月 / 下月靠右，和类别页签之间只留空白（`.mh .gap`），不画横线（2026-10-14 按用户要求去掉）；共用一条 1px 下划线（`#tabs > .tabg`），切月时和列表一起以约 0.6 秒滑向选中项。首次加载、恢复偏好和调整屏宽时直接定位下划线，不补播动画。
 - 页面不显示更新时间（2026-10-14 按用户要求去掉）。JSON 里的 `updated` 仍由每日任务维护，不要删。
-- 手机（≤640px）页头只有两行：字标和主题开关一行；月份数字、「游戏 / 电影 / 音乐」、「上月 / 本月 / 下月」同一行（2026-10-14 起，内容从约 122px 处开始）。加了第三个类别后，360px 宽时这一行刚好放下（两组页签之间还剩约 26px）；窄于约 358px（例如 320px）时月份页签会换到第二行、靠左。
+手机（≤640px）页头第一行是字标和主题开关。下方显示月份数字、游戏和电影页签，以及上月、本月、下月页签。空间不足时月份页签可以换行。
 - 两组页签在桌面（≥641px）用 16px 字号和 18px 间距，在手机用 14px 字号和 16px 间距。按钮和下划线跟随文字宽度，点击范围由 `.tab::after` 向上下各扩 11px、左右各扩 8px，桌面实测约 48×45px。用 `min-width` / `min-height` 撑按钮会让下划线比文字宽。页签容器 `.tabs` 必须保持 `overflow:visible`，加横向滚动会裁掉 `::after` 点击区，还会把扩展区算进滚动宽度，手机上切到「下月」时可能裁掉「上月」（2026-10-14 修过）。
 - 两栏共用 `.wrap` 的 `max-width: 860px`。不要再加 `body.view-movie .wrap { max-width: 1040px }`，那条规则会在淡出时把还看得见的游戏列表突然拉宽。
 
@@ -359,14 +298,6 @@ Codex 和 Kimi 两位 agent 都可以按用户要求修改、验收并发布。2
 - 日期与上映状态同排，字号、字重和「·」与游戏一致。倒计时写成「还有10天」，不加空格；游戏也一样（2026-10-14 统一）。
 - 不显示电影类型、导演、地区；这些数据仍保留在 JSON 里。
 
-### 音乐列表
-
-- 版式沿用电影海报网格：860px 栏里 3 列，≤640px 为 2 列，网格顶部留白相同。封面 1:1（`.pic.al`），Apple Music 600×600 外链。
-- 标题行样式与电影相同（CSS 用 `:is(#movieBody,#albumBody)` 共用），但不显示评分。标题下面多一行艺人（`.artist`）：无衬线，桌面 14px、手机 13px，500 字重，主文字色，单行省略。再下面是日期和状态。
-- 状态写「今天发行 / 明天发行 / 还有N天 / 已发行」，颜色规则同游戏。
-- 作品名和艺人都是纯文本，卡片没有外链。页脚「共 N 张 · 每月初更新」。
-- 封面加载失败时显示首字母色块（`.ph`）。
-
 ### 动效、主题与可访问性
 
 - 游戏 / 电影切换约 0.22 秒淡入淡出（`animFade`），并保留当前所选月份（2026-10-13 起，不再重置到本月）。月份切换约 0.6 秒左右滑动（`animSwap`）。
@@ -381,7 +312,7 @@ Codex 和 Kimi 两位 agent 都可以按用户要求修改、验收并发布。2
 - 隐藏的类别和月份页用 `inert` 和 `aria-hidden="true"` 退出键盘与读屏导航，切换开始即更新，保留原有淡出动画。月份和类别按钮用 `aria-pressed` 表示选择。键盘焦点用 `focus-visible` 描边，不要拿掉。
 - 手机（≤640px）月份、类别按钮和平台、评分链接的点击范围至少 44×44px。主题按钮保留原尺寸，用伪元素把触摸高度扩到 45px。检查扩展后的范围有没有重叠或被附近文字挡住。
 - 手机上在列表区左右滑动可以换月（左滑看下一个月），距屏幕左右边缘 24px 以内的触摸不算，留给系统返回手势。列表底部不放换月按钮（2026-10-14 试加后按用户要求去掉）。
-- 启动时 `#boot` 盖住页面。三份 JSON 并发请求，每个分类复用进行中的请求并单独渲染。月份页签始终共用同一组按钮。当前分类完成加载或显示错误后退出遮罩。验收时等遮罩消失再看布局。
+- 启动时 `#boot` 盖住页面。两份 JSON 并发请求，每个分类复用进行中的请求并单独渲染。月份页签始终共用同一组按钮。当前分类完成加载或显示错误后退出遮罩。验收时等遮罩消失再看布局。
 - 月份、倒计时和电影上映天数按北京时间计算。到北京时间午夜或页面恢复时重新核对日期。跨月后仍显示上月、本月、下月，缺少新月份数据时按间隔重新读取正式清单。
 
 ## 8. 代码入口
@@ -391,14 +322,13 @@ release-calendar/
 ├─ index.html              页面、内联样式、内联 JavaScript
 ├─ releases.json           游戏清单
 ├─ movies.json             电影清单
-├─ albums.json             音乐清单（专辑和 EP）
 ├─ img/                    本地封面和海报（只放页面在用的）
 ├─ fonts/                  桌面标题用的思源宋体 Bold 子集、字表和 OFL 许可证
 ├─ scripts/
 │  ├─ check_data.py        数据结构、日期、月份校验；--images 另查外链图片；标题有子集字体缺的字时提醒
 │  ├─ build_title_font.py  重建标题子集字体（需要 fontTools、brotli 和思源宋体源文件，不在日常流程里）
 │  ├─ test_calendar.py     月份约束和 Steam 套装价格等回归检查
-│  ├─ apply_publication.py 把发布清单合并进三份 JSON，校验并移动候选电影海报；全部成功才落盘
+│  ├─ apply_publication.py 把发布清单合并进两份 JSON，校验并移动候选电影海报；全部成功才落盘
 │  ├─ test_apply_publication.py 发布清单的新增、更新、删除、幂等与失败回滚测试
 │  ├─ test_month_tabs.js   月份、偏好持久化和隐藏页可访问性检查
 │  ├─ test_game_cover.js   封面优先级、图片比例和标题处理检查
@@ -416,7 +346,7 @@ release-calendar/
 └─ HANDOVER.md             本文
 ```
 
-`index.html` 的样式按区块排列：主题变量、基础、启动遮罩、页头（字标与开关 / 月份与页签）、视图与月份切换、列表通用、游戏、海报网格（电影）、音乐网格、桌面、手机。2026-10-14 清理过一次旧版残留（音乐、旧评分块、旧徽章、旧卡片等），清理前后各状态截图逐像素一致。关键函数（按函数名搜索）：
+`index.html` 的样式按区块排列：主题变量、基础、启动遮罩、页头（字标与开关 / 月份与页签）、视图与月份切换、列表通用、游戏、海报网格（电影）、桌面、手机。关键函数（按函数名搜索）：
 
 | 函数 | 作用 |
 | --- | --- |
@@ -445,12 +375,12 @@ release-calendar/
 
 计划时间每天两次：UTC 00:00 和 10:00（北京时间 08:00 和 18:00，2026-10-23 用户同意从每天一次改成两次，因为大作的评分常在发售前一天才出，一天一次会空档近一天），也可手动 `workflow_dispatch`。scheduled run 经常晚点（实测晚 1～7 小时），不要向用户承诺固定时间一定更新完。
 
-用 Python 3.12 跑 `scripts/update_scores.py`，前后各跑一次 `check_data.py`。只有 `releases.json` 或 `movies.json` 真有变化才提交并推 `main`（音乐不刷新），提交说明是「自动更新评分和 Steam 价格」。用仓库 `GITHUB_TOKEN`，不需要私人 token。
+用 Python 3.12 跑 `scripts/update_scores.py`，前后各跑一次 `check_data.py`。只有 `releases.json` 或 `movies.json` 真有变化才提交并推 `main`，提交说明是「自动更新评分和 Steam 价格」。用仓库 `GITHUB_TOKEN`，不需要私人 token。
 
 脚本行为：
 
 - 只读取现有 `mc_url`、电影 `sid` 和 Steam 链接，遍历全部保留月份，不区分已发售或未发售。不增删作品，不改日期或平台。
-- 游戏更新 `mc`，电影更新 `score` 和 `votes`。音乐没有评分，每日任务不碰 `albums.json`。没有游戏媒体评论数量字段，不要承诺这个功能存在。
+- 游戏更新 `mc`，电影更新 `score` 和 `votes`。没有游戏媒体评论数量字段，不要承诺这个功能存在。
 - Steam 更新顶层 `steam_price` 和 `plats` 内价格（中国区人民币现价，含折扣）；编号或币种不符、价格未开放、接口失败时保留旧价。套装先核对 `steam_package_apps` 再接受价格。不刷新 PS / Nintendo 价格。
 - 豆瓣没有评分或人数时，不用空或 0 覆盖旧值。
 - 评分来源请求错误超过计入来源的一半时，整次失败且不写文件。Steam 错误不计入这个门槛；这只保护评分请求，不是所有外部失败的总开关。
@@ -464,10 +394,10 @@ release-calendar/
 
 ## 10. 每月 1 日精选与月中更新（Codex 负责）
 
-北京时间每月 1 日 09:00 保留上月已发布清单，重新整理本月与下月，游戏、电影和音乐都要整理（游戏按 §4、音乐按 §4A、电影按 §4B）。2026-11-12 起分三步：
+北京时间每月 1 日 09:00 保留上月已发布清单，重新整理本月与下月的游戏和电影（游戏按 §4、电影按 §4A）。2026-11-12 起分三步：
 
-1. **GitHub Actions 准备**（`.github/workflows/monthly-prep.yml` → `scripts/monthly_prep.py`，每月 1 日和 15 日 00:05 北京时间，也可手动触发）：把三份 JSON 滚动到新的三个月窗口，去掉过期月份、补空的新下月并保留已有条目。把豆瓣上映 / 即将上映、Apple Music、Metacritic、Wikipedia 和 iTunes 候选信息写入 `candidates/latest.json`。热度过线的影片按 §6 从 TMDB 下载海报，依次选严格 2:3 中文、接近 2:3 中文和合适比例的英文，文件存入 `candidates/posters/`。单个来源失败记入 `errors`，其余来源照常收集。收录名单由下一步的 Codex 定时任务决定。
-2. **Codex 定时任务挑选并提交清单**（Codex 的「Release Calendar 月度名单整理」，由 Codex 本机项目调度，通过 GitHub 直接读写远端仓库，完成后向用户汇报）：每月 1 日、15 日 09:00 读 `candidates/latest.json`，按 §4 / §4A / §4B 挑选、补查并补齐完整字段，只提交 `candidates/publish.json` 里的本次变化。电影发布前必须打开候选海报复核画面，并查看 `poster_source` / `poster_gallery`，不能假定 Actions 已识别旧片名或错片。不要直接改三份正式 JSON，不要在本地下载或提交电影海报，也不要删除候选海报。月中只核对本月和下月，不动上月。
+1. **GitHub Actions 准备**（`.github/workflows/monthly-prep.yml` → `scripts/monthly_prep.py`，每月 1 日和 15 日 00:05 北京时间，也可手动触发）：把两份 JSON 滚动到新的三个月窗口，去掉过期月份、补空的新下月并保留已有条目。把豆瓣上映 / 即将上映的电影候选和 Wikipedia 的游戏候选写入 `candidates/latest.json`。热度过线的影片按 §6 从 TMDB 下载海报，依次选严格 2:3 中文、接近 2:3 中文和合适比例的英文，文件存入 `candidates/posters/`。单个来源失败记入 `errors`，其余来源照常收集。收录名单由下一步的 Codex 定时任务决定。
+2. **Codex 定时任务挑选并提交清单**（Codex 的「Release Calendar 月度名单整理」，由 Codex 本机项目调度，通过 GitHub 直接读写远端仓库，完成后向用户汇报）：每月 1 日、15 日 09:00 读 `candidates/latest.json`，按 §4 / §4A 挑选、补查并补齐完整字段，只提交 `candidates/publish.json` 里的本次变化。电影发布前必须打开候选海报复核画面，并查看 `poster_source` / `poster_gallery`，不能假定 Actions 已识别旧片名或错片。不要直接改两份正式 JSON，不要在本地下载或提交电影海报，也不要删除候选海报。月中只核对本月和下月，不动上月。
 3. **GitHub Actions 统一发布**：`publish-selection.yml` 监听 `main` 上 `candidates/publish.json` 的变化，也可手动 `workflow_dispatch` 重跑。它调用 `scripts/apply_publication.py`，合并条目、移动海报、运行确定性回归检查，然后只用一个提交同时写入正式数据、必要图片和已清空的清单。失败不提交；成功后的空清单变化可能再触发一次无改动复核，这是正常保护。
 
 发布工作流声明 `pages: write`，并在推送步骤后无条件调用 `POST /repos/{owner}/{repo}/pages/builds`。`GITHUB_TOKEN` 推送本身不会触发 legacy Pages，所以常规数据更新不能再依赖伴随的手册提交顺带部署；空清单手动重跑也会请求 Pages 构建。2026-11-12 在工作流提交 `2400589` 上实测：手动发布 run `43166576285` 全部步骤成功（包括 `Request GitHub Pages build`），随后独立 Pages run `43166591814` 成功，`head_sha` 为 `24005893e16d3c952311d337ce635fd278f22cd3`。
@@ -476,7 +406,7 @@ release-calendar/
 
 ### 发布清单格式
 
-`candidates/publish.json` 的顶层是 `version: 1` 和 `movies/albums/games` 三节；每节只有 `upsert` 和 `remove` 两个数组。清单只放本次变化，不复制上次已消费的操作。`upsert` 放完整条目对象，不是字段补丁；`remove` 放主键字符串。电影主键为豆瓣数字 `sid`，音乐为 Apple 数字 `apple_id`，游戏沿用现有 `title`。游戏改名用「`remove` 旧标题＋`upsert` 新标题」。
+`candidates/publish.json` 的顶层是 `version: 1` 和 `movies`、`games` 两节；每节只有 `upsert` 和 `remove` 两个数组。清单只放本次变化，不复制上次已消费的操作。`upsert` 放完整条目对象，不是字段补丁；`remove` 放主键字符串。电影主键为豆瓣数字 `sid`，游戏沿用现有 `title`。游戏改名用「`remove` 旧标题＋`upsert` 新标题」。
 
 - 只允许操作当前三个 `groups` 内的日期；每条 `date/year/month/day` 必须一致。每组按日期稳定排序，顶层 `fetched_at/updated/source` 和未涉及条目保持不变。
 - 电影条目的 `poster` 必须是 `img/movie_<sid>.jpg`。目标不存在时，必须有 `candidates/posters/movie_<sid>.jpg` 且是 JPEG；Actions 会将原文件移入 `img/`。目标已存在时只更新条目，不要求候选海报仍在，也不覆盖已有图片。
@@ -486,7 +416,7 @@ release-calendar/
 
 ### 挑选与验收步骤
 
-1. 按 §4 的精选规则和已记录决定过滤游戏，电影按 §4B、音乐按 §4A 筛选，排除旧作换平台再发行，然后从商店和豆瓣的实际条目确认日期、地区、平台、价格与详情链接。不能仅凭商店有页面、知名 IP、售价或评分扩大名单，也不能重新加入已暂不收录的边界作品。缺少可核对条目时不要猜测日期或价格。
+1. 按 §4 的精选规则和已记录决定过滤游戏，电影按 §4A 筛选，排除旧作换平台再发行，然后从商店和豆瓣的实际条目确认日期、地区、平台、价格与详情链接。不能仅凭商店有页面、知名 IP、售价或评分扩大名单，也不能重新加入已暂不收录的边界作品。缺少可核对条目时不要猜测日期或价格。
 2. 上月沿用已发布列表，不重新猜填历史记录；本月与下月按来源重新核对。跨年时检查年份切换。PlayStation 的 UTC 时间换成香港 / 北京时间再写。
 3. 原有评分保留可信值，再按每日评分来源复核；来源失效不能把有效评分改为空。按 §6 核对封面；候选海报仍由 monthly-prep 在云端下载。
 4. 本地修改发布脚本时运行 `python scripts/test_apply_publication.py` 和 §11 的全部基础检查。如果数据检查提示「title font subset lacks …」，按 §11 的字体说明处理；网络允许时再运行 `python scripts/check_data.py --images`。
@@ -596,6 +526,6 @@ Python 脚本通常只用标准库，建议 Python 3.12（与 Actions 一致）�
 
 > 请参与维护 Release Calendar：https://github.com/torge0414/release-calendar ，线上 https://torge0414.github.io/release-calendar/ 。先读仓库里的 `HANDOVER.md`（唯一的维护、协作与收录说明），再核对实际 HEAD 和远端。
 >
-> 网站是原生单页加三份 JSON，没有 npm 构建，只维护上月、本月、下月的游戏精选、内地院线电影和音乐精选（欧美主流女歌手加 K-pop 女团的专辑和 EP，不收男歌手，不显示评分）。旧版音乐数据不要恢复。保持当前的月份目录页头、860px 共用栏宽、460×215 游戏封面、齐线衬线评分，以及手机触摸和可访问性规则。不要恢复旧视觉。
+> 网站是原生单页加两份 JSON，没有 npm 构建，只维护上月、本月、下月的游戏精选和内地院线电影。保持当前的月份目录页头、860px 共用栏宽、460×215 游戏封面、齐线衬线评分，以及手机触摸和可访问性规则。不要恢复旧视觉。
 >
 > Codex 总负责，Kimi 继续参与。谁改动谁负责验收发布。每月精选和月中更新由 Codex 的定时任务负责。Codex 直接操作 GitHub 远端仓库，Kimi 可以使用本机副本。先分清任务和文件，避免同时改 `index.html`。名单任务只提交 `candidates/publish.json`，由 Actions 统一合并正式 JSON 和电影海报。按改动范围通过现有 GitHub Actions 或本机检查验证，样式改动看真实桌面、手机和两种主题，主题 / 字体改动补 WebKit 双向切换。每日 Actions 会提交评分和 Steam 价格，所有写 `main` 的工作流共用互斥组，禁止强推和覆盖新数据。不要自行新建第二套月度任务或扩大清单。

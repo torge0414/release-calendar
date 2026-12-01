@@ -47,7 +47,7 @@ jobs:
       - name: Commit and push the complete publication
         run: |
           set -euo pipefail
-          git add -A -- releases.json movies.json albums.json img candidates
+          git add -A -- releases.json movies.json img candidates
           if git diff --cached --quiet; then
             echo "Publication already applied; no commit needed."
             exit 0

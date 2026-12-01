@@ -36,19 +36,14 @@ def validate(root: Path, check_images: bool) -> list[str]:
     errors = []
     games_data = json.loads((root / "releases.json").read_text(encoding="utf-8"))
     movies_data = json.loads((root / "movies.json").read_text(encoding="utf-8"))
-    albums_data = json.loads((root / "albums.json").read_text(encoding="utf-8"))
     game_months = [(g.get("year"), g.get("month")) for g in games_data.get("groups", [])]
     movie_months = [(g.get("year"), g.get("month")) for g in movies_data.get("groups", [])]
-    album_months = [(g.get("year"), g.get("month")) for g in albums_data.get("groups", [])]
     if game_months != movie_months:
         fail(errors, "game/movie month groups disagree")
-    if game_months != album_months:
-        fail(errors, "game/album month groups disagree")
     image_jobs = []
     for kind, data, list_key in (
         ("game", games_data, "games"),
         ("movie", movies_data, "movies"),
-        ("album", albums_data, "albums"),
     ):
         groups = data.get("groups")
         if not isinstance(groups, list) or len(groups) != 3:
@@ -72,7 +67,7 @@ def validate(root: Path, check_images: bool) -> list[str]:
                 if not isinstance(title, str) or not title.strip():
                     fail(errors, f"{label}: empty title")
                     continue
-                identity = {"movie": item.get("sid"), "album": (item.get("artist"), title)}.get(kind, title)
+                identity = item.get("sid") if kind == "movie" else title
                 if identity in seen:
                     fail(errors, f"{label}: duplicate entry")
                 seen.add(identity)
@@ -106,21 +101,6 @@ def validate(root: Path, check_images: bool) -> list[str]:
                     cover = item.get("cover_img")
                     if cover and not cover.startswith("https://") and not (root / cover).is_file():
                         fail(errors, f"{label}: missing local cover {cover}")
-                elif kind == "album":
-                    # 2026-10-15 起音乐不显示评分，也不存评分字段
-                    if not isinstance(item.get("artist"), str) or not item["artist"].strip():
-                        fail(errors, f"{label}: empty artist")
-                    if "mc" in item or "mc_url" in item:
-                        fail(errors, f"{label}: music entries no longer carry scores")
-                    apple = item.get("apple_url")
-                    if apple and not str(apple).startswith("https://music.apple.com/"):
-                        fail(errors, f"{label}: invalid Apple Music URL")
-                    art = item.get("art")
-                    if art and not art.startswith("https://"):
-                        if not (root / art).is_file():
-                            fail(errors, f"{label}: missing local cover {art}")
-                    elif art:
-                        image_jobs.append((label, [art]))
                 else:
                     score = item.get("score")
                     votes = item.get("votes")
@@ -164,7 +144,7 @@ def missing_title_font_chars(root: Path) -> list[str]:
         return []
     covered = set(chars_file.read_text(encoding="utf-8"))
     missing = set()
-    for name, key in (("releases.json", "games"), ("movies.json", "movies"), ("albums.json", "albums")):
+    for name, key in (("releases.json", "games"), ("movies.json", "movies")):
         data = json.loads((root / name).read_text(encoding="utf-8"))
         for group in data.get("groups", []):
             for item in group.get(key, []):
@@ -183,7 +163,6 @@ def oversized_local_images(root: Path) -> list[str]:
     for name, key, field in (
         ("releases.json", "games", "cover_img"),
         ("movies.json", "movies", "poster"),
-        ("albums.json", "albums", "art"),
     ):
         data = json.loads((root / name).read_text(encoding="utf-8"))
         for group in data.get("groups", []):

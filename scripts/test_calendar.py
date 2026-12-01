@@ -1,5 +1,4 @@
 """Regression checks for three-month data and app/package Steam prices."""
-import copy
 import json
 from pathlib import Path
 import tempfile
@@ -12,11 +11,10 @@ import update_scores
 ROOT=Path(__file__).resolve().parents[1]
 
 class CalendarTests(unittest.TestCase):
-    def validate(self,games,movies,albums=None):
-        if albums is None:albums={'groups':[{'year':g['year'],'month':g['month'],'albums':[]} for g in games['groups']]}
+    def validate(self,games,movies):
         with tempfile.TemporaryDirectory() as folder:
             root=Path(folder)
-            for name,data in [('releases.json',games),('movies.json',movies),('albums.json',albums)]:
+            for name,data in [('releases.json',games),('movies.json',movies)]:
                 (root/name).write_text(json.dumps(data),encoding='utf-8')
             return check_data.validate(root,False)
 
@@ -37,19 +35,6 @@ class CalendarTests(unittest.TestCase):
         games,_=self.data([(2026,9),(2026,10),(2026,11)])
         _,movies=self.data([(2026,10),(2026,11),(2026,12)])
         self.assertIn('game/movie month groups disagree',self.validate(games,movies))
-
-    def test_games_and_albums_months_match(self):
-        games,movies=self.data([(2026,9),(2026,10),(2026,11)])
-        albums={'groups':[{'year':2026,'month':m,'albums':[]} for m in (10,11,12)]}
-        self.assertIn('game/album month groups disagree',self.validate(games,movies,albums))
-
-    def test_album_fields_checked(self):
-        games,movies=self.data([(2026,9),(2026,10),(2026,11)])
-        bad={'title':'X','artist':'','date':'2026-10-09','year':2026,'month':10,'day':9,'mc':80,'apple_url':'https://example.com/'}
-        albums={'groups':[{'year':2026,'month':m,'albums':[bad] if m==10 else []} for m in (9,10,11)]}
-        errors=self.validate(games,movies,albums)
-        for message in ('empty artist','no longer carry scores','invalid Apple Music URL'):
-            self.assertTrue(any(message in e for e in errors),message)
 
     def test_published_proposal(self):
         self.assertEqual(check_data.validate(ROOT,False),[])

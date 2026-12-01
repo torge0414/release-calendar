@@ -1,4 +1,4 @@
-"""Apply candidates/publish.json atomically to the three public calendars.
+"""Apply candidates/publish.json atomically to the two public calendars.
 
 The manifest contains complete entries, not model-generated rewrites of the public
 JSON files. Movie posters move from candidates/posters/ only after the complete
@@ -23,7 +23,6 @@ ROOT = Path(__file__).resolve().parents[1]
 SPECS = {
     "games": {"file": "releases.json", "key": "games", "id": "title"},
     "movies": {"file": "movies.json", "key": "movies", "id": "sid"},
-    "albums": {"file": "albums.json", "key": "albums", "id": "apple_id"},
 }
 
 
@@ -53,7 +52,7 @@ def identity(kind: str, item: dict) -> str:
     if not isinstance(value, str) or not value.strip():
         raise PublicationError(f"{kind} upsert requires a non-empty string {field}")
     value = value.strip()
-    if kind in ("movies", "albums") and not value.isdigit():
+    if kind == "movies" and not value.isdigit():
         raise PublicationError(f"{kind} ID must be numeric: {value!r}")
     return value
 
@@ -77,7 +76,7 @@ def parse_manifest(manifest) -> dict[str, dict[str, list]]:
             raise PublicationError(f"{kind}.remove must be a list of identity strings")
         upsert_ids = [identity(kind, item) for item in upsert]
         remove_ids = [value.strip() for value in remove]
-        if kind in ("movies", "albums") and any(not value.isdigit() for value in remove_ids):
+        if kind == "movies" and any(not value.isdigit() for value in remove_ids):
             raise PublicationError(f"{kind}.remove IDs must be numeric")
         if len(set(upsert_ids)) != len(upsert_ids) or len(set(remove_ids)) != len(remove_ids):
             raise PublicationError(f"{kind} manifest contains duplicate IDs")
@@ -115,7 +114,7 @@ def validate_result(root: Path, datasets: dict, posters: list[tuple[Path, Path]]
             staged.add(relative.as_posix())
         for spec in SPECS.values():
             data = datasets[spec["file"]]
-            field = {"games": "cover_img", "movies": "poster", "albums": "art"}[spec["key"]]
+            field = {"games": "cover_img", "movies": "poster"}[spec["key"]]
             for group in data["groups"]:
                 for item in group[spec["key"]]:
                     relative = item.get(field)
