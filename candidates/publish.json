@@ -1,7 +1,151 @@
 {
   "version": 1,
   "games": {
-    "upsert": [],
+    "upsert": [
+      {
+        "title": "超级枪弹辩驳２×２",
+        "date": "2027-01-14",
+        "year": 2027,
+        "month": 1,
+        "day": 14,
+        "dev": "Gemdrops, Inc.",
+        "mc": null,
+        "mc_url": null,
+        "steam": "2027-01-14",
+        "steam_url": "https://store.steampowered.com/app/3751230/",
+        "steam_img": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3751230/0a4de8c1af1b7593eb8f700236c26901dbdf9c50/header_schinese.jpg?t=1794808061",
+        "steam_price": null,
+        "plats": [
+          {
+            "key": "steam",
+            "name": "Steam",
+            "date": "2027-01-14",
+            "url": "https://store.steampowered.com/app/3751230/",
+            "img": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3751230/0a4de8c1af1b7593eb8f700236c26901dbdf9c50/header_schinese.jpg?t=1794808061",
+            "price": null
+          }
+        ]
+      },
+      {
+        "title": "STRANGER THAN HEAVEN",
+        "date": "2027-01-15",
+        "year": 2027,
+        "month": 1,
+        "day": 15,
+        "dev": "RGG Studio",
+        "mc": null,
+        "mc_url": null,
+        "steam": "2027-01-15",
+        "steam_url": "https://store.steampowered.com/app/4260840/",
+        "steam_img": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4260840/3e40b76faf9a3eafb4397dd51308eb2e48ac3660/header.jpg?t=1794198873",
+        "steam_price": 298,
+        "plats": [
+          {
+            "key": "steam",
+            "name": "Steam",
+            "date": "2027-01-15",
+            "url": "https://store.steampowered.com/app/4260840/",
+            "img": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4260840/3e40b76faf9a3eafb4397dd51308eb2e48ac3660/header.jpg?t=1794198873",
+            "price": 298
+          }
+        ]
+      },
+      {
+        "title": "Fate/EXTRA Record",
+        "date": "2027-01-28",
+        "year": 2027,
+        "month": 1,
+        "day": 28,
+        "dev": "Meteorise, TYPE-MOON",
+        "mc": null,
+        "mc_url": null,
+        "steam": "2027-01-28",
+        "steam_url": "https://store.steampowered.com/app/2155070/",
+        "steam_img": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2155070/be0b6645d5593ad4b38feaa57ebb6a324c7d04cf/header.jpg?t=1789712401",
+        "steam_price": null,
+        "plats": [
+          {
+            "key": "steam",
+            "name": "Steam",
+            "date": "2027-01-28",
+            "url": "https://store.steampowered.com/app/2155070/",
+            "img": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2155070/be0b6645d5593ad4b38feaa57ebb6a324c7d04cf/header.jpg?t=1789712401",
+            "price": null
+          }
+        ]
+      },
+      {
+        "title": "Until Dawn 2",
+        "date": "2027-01-28",
+        "year": 2027,
+        "month": 1,
+        "day": 28,
+        "mc": null,
+        "mc_url": null,
+        "ps": "2027-01-28",
+        "ps_url": "https://store.playstation.com/zh-hans-hk/product/EP9000-PPSA05719_00-UNTILDAWN2000001",
+        "ps_img": "https://image.api.playstation.com/vulcan/ap/rnd/202608/2808/11724ec4ada8ca3839a90c66372f9c2f5e97499f0cfbc231.jpg?w=1920",
+        "ps_price": 278,
+        "plats": [
+          {
+            "key": "ps",
+            "name": "PS",
+            "date": "2027-01-28",
+            "url": "https://store.playstation.com/zh-hans-hk/product/EP9000-PPSA05719_00-UNTILDAWN2000001",
+            "img": "https://image.api.playstation.com/vulcan/ap/rnd/202608/2808/11724ec4ada8ca3839a90c66372f9c2f5e97499f0cfbc231.jpg?w=1920",
+            "price": 278
+          }
+        ]
+      },
+      {
+        "title": "战锤40000：黑暗异端",
+        "date": "2027-01-28",
+        "year": 2027,
+        "month": 1,
+        "day": 28,
+        "dev": "Owlcat Games",
+        "mc": null,
+        "mc_url": null,
+        "steam": "2027-01-28",
+        "steam_url": "https://store.steampowered.com/app/3710600/",
+        "steam_img": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3710600/c9cff4a2e091c0590909762a6d4296eeee5859a1/header.jpg?t=1795895048",
+        "steam_price": null,
+        "plats": [
+          {
+            "key": "steam",
+            "name": "Steam",
+            "date": "2027-01-28",
+            "url": "https://store.steampowered.com/app/3710600/",
+            "img": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3710600/c9cff4a2e091c0590909762a6d4296eeee5859a1/header.jpg?t=1795895048",
+            "price": null
+          }
+        ]
+      },
+      {
+        "title": "海岛大亨7",
+        "date": "2027-01-29",
+        "year": 2027,
+        "month": 1,
+        "day": 29,
+        "dev": "Gaming Minds Studios",
+        "mc": null,
+        "mc_url": null,
+        "steam": "2027-01-29",
+        "steam_url": "https://store.steampowered.com/app/1853440/",
+        "steam_img": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1853440/cfa41f10c2e878497d77e100f9be08224eb686b9/header.jpg?t=1795158286",
+        "steam_price": 246.6,
+        "plats": [
+          {
+            "key": "steam",
+            "name": "Steam",
+            "date": "2027-01-29",
+            "url": "https://store.steampowered.com/app/1853440/",
+            "img": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1853440/cfa41f10c2e878497d77e100f9be08224eb686b9/header.jpg?t=1795158286",
+            "price": 246.6
+          }
+        ]
+      }
+    ],
     "remove": []
   },
   "movies": {
