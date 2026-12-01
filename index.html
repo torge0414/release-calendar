@@ -6,10 +6,6 @@
 <title>Release Calendar</title>
 <link rel="icon" href="img/release-calendar-logo.png" sizes="32x32" type="image/png">
 <link rel="icon" href="img/release-calendar-logo.svg" sizes="any" type="image/svg+xml">
-<script>/* 主题预载(防闪烁): 存过偏好用偏好, 否则跟随系统 */
-try{var _t=localStorage.getItem('glwTheme');
-if((_t==='dark')||(!_t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark');
-}catch(e){}</script>
 <style>
   /* 桌面中文标题用的思源宋体 Bold 子集（常用 3755 字 + 当前标题用字）。
      排在 Songti SC 之后：Mac 用系统宋体，不下载；Windows 没有带真粗体的中文衬线体，才会加载它。 */
@@ -17,14 +13,15 @@ if((_t==='dark')||(!_t&&matchMedia('(prefers-color-scheme: dark)').matches))docu
        font-weight:700; font-style:normal; font-display:swap;
        unicode-range:U+00B7,U+2014,U+2026,U+3000-303F,U+4E00-9FFF,U+FF00-FFEF;}
 
-  /* ---------- 主题变量 ---------- */
+  /* ---------- 配色与字体 ---------- */
   :root{
-    --bg:#eef0f3; --txt:#1c1d21; --sub:#444c59; --dim:#606772; --acc:#1c1d21;
-    --line:rgba(28,29,33,.14);
-    --today:#8a5200; --soon:#36598a;
-    --score-good:#1d6a43; --score-mid:#a86b14; --score-low:#a3333b;
-    --score-good-hover:#124c2e; --score-mid-hover:#7a4b08; --score-low-hover:#7c2028;
-    --pic-bg:#e4e6ea; --spin:#c8ccd2; --switch-bg:#e3e4e8; --switch-bg-hover:#d6d8de;
+    color-scheme:dark;
+    --bg:#101114; --txt:#f4f5f6; --sub:#c5ccd6; --dim:#a3aab4; --acc:#f4f5f6;
+    --line:rgba(255,255,255,.14);
+    --today:#e8b764; --soon:#9cb7de;
+    --score-good:#72c698; --score-mid:#d49d48; --score-low:#ef9398;
+    --score-good-hover:#9ae3bb; --score-mid-hover:#f1c06f; --score-low-hover:#ffb4bc;
+    --pic-bg:#0b0b0e; --spin:#4a4c54;
     --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
     --serif:Georgia,"Times New Roman","Songti SC","RC Title Serif SC","SimSun",serif;
     --work-title-font:var(--serif);
@@ -32,15 +29,7 @@ if((_t==='dark')||(!_t&&matchMedia('(prefers-color-scheme: dark)').matches))docu
     /* 评分使用默认齐线的衬线数字，避免 Georgia 旧式数字高低不齐 */
     --score-serif:"Times New Roman",Times,"Liberation Serif","Noto Serif",serif;
     --score-digit-width:0.56em;
-    --theme-duration:.22s;
-  }
-  html.dark{
-    --bg:#101114; --txt:#f4f5f6; --sub:#c5ccd6; --dim:#a3aab4; --acc:#f4f5f6;
-    --line:rgba(255,255,255,.14);
-    --today:#e8b764; --soon:#9cb7de;
-    --score-good:#72c698; --score-mid:#d49d48; --score-low:#ef9398;
-    --score-good-hover:#9ae3bb; --score-mid-hover:#f1c06f; --score-low-hover:#ffb4bc;
-    --pic-bg:#1a1c21; --spin:#4a4c54; --switch-bg:#2c2e33; --switch-bg-hover:#383a40;
+    --interaction-duration:.22s;
   }
 
   /* ---------- 基础 ---------- */
@@ -52,14 +41,6 @@ if((_t==='dark')||(!_t&&matchMedia('(prefers-color-scheme: dark)').matches))docu
     font-variant-numeric:lining-nums tabular-nums; font-feature-settings:"lnum" 1, "tnum" 1;
   }
   .wrap{max-width:860px; margin:0 auto; position:relative;}
-  /* WebKit 会给继承中的 color 再做过渡；文字直接取主题色，容器不重复渐变 */
-  .mh .mn,.txt .tline .t{color:var(--txt);}
-  :where(body,.t,.credit,.tab,.err,.when,.mh .mn,.fine,.mline,.pfoot,.empty,.loading){
-    transition:background-color var(--theme-duration) ease, color var(--theme-duration) ease, border-color var(--theme-duration) ease;
-  }
-  :where(.pic,.tabs){
-    transition:background-color var(--theme-duration) ease, border-color var(--theme-duration) ease;
-  }
   button:focus-visible,a:focus-visible{outline:2px solid var(--txt); outline-offset:3px;}
 
   /* ---------- 启动遮罩、加载与错误 ---------- */
@@ -73,46 +54,14 @@ if((_t==='dark')||(!_t&&matchMedia('(prefers-color-scheme: dark)').matches))docu
   .loading .spin{display:inline-block; width:22px; height:22px; border:2.5px solid var(--spin);
        border-top-color:var(--acc); border-radius:50%; animation:sp .6s linear infinite;}
   @keyframes sp{to{transform:rotate(360deg);}}
-  .err{background:#fff2f0; border:1px solid #ffd7d2; color:#c0422a; padding:11px 16px;
+  .err{background:#361d1a; border:1px solid #6b322c; color:#ffb4a6; padding:11px 16px;
        border-radius:12px; font-size:13px; margin-top:14px; display:none; text-align:center;}
-  html.dark .err{background:#361d1a; border-color:#6b322c; color:#ffb4a6;}
   .empty{color:var(--dim); font-size:14px; padding:18px 8px; text-align:center;}
 
-  /* ---------- 页头：标志与主题开关 ---------- */
+  /* ---------- 页头：标志与字标 ---------- */
   header{text-align:left; padding:2px 0 0;}
   .mast{position:relative;}
-  .mast-top{display:flex; align-items:center; justify-content:space-between; margin:0 0 18px;}
-  .site-logo{--logo-plate:#1c1d21; --logo-ink:#f4f5f6;}
-  html.dark .site-logo{--logo-plate:#eef0f3; --logo-ink:#1c1d21;}
-  .site-logo svg{display:block;}
-  .theme-btn{
-    position:relative; margin:0; flex:none;
-    display:block; width:54px; height:31px; border-radius:999px;
-    border:0; cursor:pointer; background:var(--switch-bg); padding:0;
-    box-shadow:inset 0 0 0 .5px rgba(0,0,0,.06), inset 0 1px 2px rgba(0,0,0,.06);
-    transition:background-color var(--theme-duration) ease; z-index:5;
-  }
-  /* 悬停只加深底色，和全站「悬停只变色」一致 */
-  .theme-btn:hover{background:var(--switch-bg-hover);}
-  .theme-btn .tb-knob{
-    position:absolute; top:2px; left:2px; width:27px; height:27px; border-radius:50%;
-    background:#fff; box-shadow:0 2px 6px rgba(0,0,0,.25);
-    display:flex; align-items:center; justify-content:center; overflow:hidden;
-    transition:left .35s cubic-bezier(.4,0,.2,1), background-color var(--theme-duration) ease;
-  }
-  /* 夜间主题旋钮用深色, 与浅色主题的白旋钮区分开(否则两个主题下都是白圆点) */
-  html.dark .theme-btn .tb-knob{left:25px; background:#565661;
-       box-shadow:0 2px 6px rgba(0,0,0,.45), inset 0 0 0 .5px rgba(255,255,255,.08);}
-  /* 旋钮内嵌太阳/月亮矢量图标, 旋转交叉过渡 */
-  .tb-ic{position:absolute; width:15px; height:15px; fill:none; stroke:currentColor;
-       stroke-width:2; stroke-linecap:round; stroke-linejoin:round;
-       transition:transform .35s cubic-bezier(.4,0,.2,1), opacity .35s;}
-  .tb-ic-sun{color:#d18a1d;}
-  /* 月亮只在夜间主题可见(深色旋钮上), 用浅蓝灰保证对比度 */
-  .tb-ic-moon{color:#d6ddf2; opacity:0; transform:rotate(-90deg) scale(.4);}
-  html.dark .tb-ic-sun{opacity:0; transform:rotate(90deg) scale(.4);}
-  html.dark .tb-ic-moon{opacity:1; transform:rotate(0) scale(1);}
-
+  .site-logo{display:flex; align-items:center; gap:9px; margin:0 0 18px;}
   /* ---------- 页头：月份数字、类别和月份页签 ---------- */
   .mh{display:flex; align-items:baseline; gap:16px; margin:0 0 2px; flex-wrap:wrap;
       font-family:var(--serif);}
@@ -127,7 +76,7 @@ if((_t==='dark')||(!_t&&matchMedia('(prefers-color-scheme: dark)').matches))docu
   .tab{
     position:relative; z-index:1; border:0; background:transparent; cursor:pointer; font-family:var(--sans);
     font-size:14px; font-weight:500; color:var(--dim); padding:0 0 2px; flex:none; white-space:nowrap;
-    border-radius:0; transition:color var(--theme-duration) ease;
+    border-radius:0; transition:color var(--interaction-duration) ease;
   }
   /* 扩大点击区，按钮和下划线仍按文字宽度排版。 */
   .tab::after{content:""; position:absolute; inset:-11px -8px;}
@@ -136,8 +85,8 @@ if((_t==='dark')||(!_t&&matchMedia('(prefers-color-scheme: dark)').matches))docu
   /* 类别和月份使用相同的文字页签与共享下划线；类别下划线不滑动 */
   .tabg{display:block; position:absolute; left:0; bottom:0; height:1px;
        background:var(--txt); pointer-events:none;
-       transition:transform .6s cubic-bezier(.4,0,.2,1), width .6s cubic-bezier(.4,0,.2,1), background-color var(--theme-duration) ease;}
-  #topTabs > .tabg{transition:background-color var(--theme-duration) ease;}
+       transition:transform .6s cubic-bezier(.4,0,.2,1), width .6s cubic-bezier(.4,0,.2,1);}
+  #topTabs > .tabg{transition:none;}
 
   /* ---------- 视图与月份切换 ---------- */
   /* 页切换: 列表叠放交叉过渡; 容器高度瞬时调整, 不做高度动画(否则下方内容会慢慢滑=下沉感) */
@@ -173,11 +122,9 @@ if((_t==='dark')||(!_t&&matchMedia('(prefers-color-scheme: dark)').matches))docu
 
   /* ---------- 列表通用：封面、标题行、日期状态、评分 ---------- */
   .list{display:flex; flex-direction:column;}
-  .item{display:flex; align-items:stretch; position:relative; min-width:0;
-       transition:background-color var(--theme-duration) ease, border-color var(--theme-duration) ease;}
+  .item{display:flex; align-items:stretch; position:relative; min-width:0;}
   .pic{border-radius:8px; overflow:hidden; position:relative; background:var(--pic-bg);
        box-shadow:inset 0 0 0 1px rgba(0,0,0,.03);}
-  html.dark .pic{background:#0b0b0e;}   /* 夜间封面区比底色更暗 */
   .pic .cover{position:absolute; left:0; top:0; width:100%; height:100%; object-fit:cover; display:block;}
   .pic .ph{position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
        font-size:22px; font-weight:700; color:#fff; text-shadow:0 1px 2px rgba(0,0,0,.15);}
@@ -187,7 +134,7 @@ if((_t==='dark')||(!_t&&matchMedia('(prefers-color-scheme: dark)').matches))docu
   .txt .tline .t{font-weight:600; letter-spacing:-.01em; line-height:1.3;
        white-space:normal; overflow:hidden; text-overflow:ellipsis; min-width:0;
        display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;}
-  .release-date{flex:none; color:var(--sub); font-weight:600; transition:color var(--theme-duration) ease;}
+  .release-date{flex:none; color:var(--sub); font-weight:600;}
   .fine .sep,.mline .sep{color:var(--dim); opacity:.65; flex:none; margin:0 6px; font-weight:400;}
   /* 状态：已发售灰色；今天 / 明天发售用金色，「还有 N 天」用蓝灰色，两种状态一眼分开 */
   .when{flex:none; white-space:nowrap; font-weight:500; color:var(--dim);}
@@ -203,7 +150,7 @@ if((_t==='dark')||(!_t&&matchMedia('(prefers-color-scheme: dark)').matches))docu
        justify-content:end; align-items:center;
        font-family:var(--score-serif); font-weight:700; letter-spacing:0; line-height:1;
        font-variant-numeric:normal; font-feature-settings:normal;
-       transition:color var(--theme-duration) ease;}
+       transition:color var(--interaction-duration) ease;}
   .gscore .dg{display:block; width:var(--score-digit-width); min-width:0; max-width:var(--score-digit-width);
        text-align:center; font-variant-numeric:normal; font-feature-settings:normal;}
   .gscore.g{color:var(--score-good);}
@@ -228,21 +175,20 @@ if((_t==='dark')||(!_t&&matchMedia('(prefers-color-scheme: dark)').matches))docu
   .plats{display:flex; flex-wrap:wrap; gap:16px; margin-top:0;}
   /* 平台只显示图标加价格；悬停加下划线 */
   .chip{display:inline-flex; align-items:center; gap:5px; white-space:nowrap;
-       font-size:13px; font-weight:500; line-height:14px; color:var(--txt); text-decoration:none;
-       transition:color var(--theme-duration) ease;}
-  .chip:hover{color:var(--txt); text-decoration:underline; text-underline-offset:4px;}
+       font-size:13px; font-weight:500; line-height:14px; color:var(--txt); text-decoration:none;}
+  .chip:hover{text-decoration:underline; text-underline-offset:4px;}
   .chip .pi{width:15px; height:15px; fill:currentColor; flex:none;}
-  .chip .np{color:var(--dim); transition:color var(--theme-duration) ease;}   /* 平台暂无价格 */
+  .chip .np{color:var(--dim);}   /* 平台暂无价格 */
 
   /* 封面本身是分享入口，按钮覆盖封面，不参与排版。 */
   .cover-share{--share-active:0; position:absolute; inset:0; width:100%; height:100%; z-index:1;
        display:grid; place-items:center; appearance:none; padding:0; border:0; border-radius:inherit; cursor:pointer;
        background-color:rgba(0,0,0,calc(.48 * var(--share-active))); color:#fff;
-       transition:background-color var(--theme-duration) ease;}
+       transition:background-color var(--interaction-duration) ease;}
   .cover-share svg{width:28px; height:28px; fill:none; stroke:currentColor; stroke-width:1.75;
        stroke-linecap:round; stroke-linejoin:round; opacity:var(--share-active);
        transform:translateY(calc(4px * (1 - var(--share-active)))); pointer-events:none;
-       transition:opacity var(--theme-duration) ease, transform var(--theme-duration) ease;}
+       transition:opacity var(--interaction-duration) ease, transform var(--interaction-duration) ease;}
   .cover-share:focus-visible{--share-active:1; outline-color:#fff; outline-offset:-3px;}
   @media (hover:hover){
     .cover-share:hover{--share-active:1;}
@@ -286,7 +232,6 @@ if((_t==='dark')||(!_t&&matchMedia('(prefers-color-scheme: dark)').matches))docu
   /* ---------- 手机 ---------- */
   @media (max-width:640px){
     :root{--work-title-font:var(--sans);}
-    .theme-btn::after{content:""; position:absolute; inset:-7px 0; border-radius:999px;}
     /* 月份数字、类别、月份页签放在同一行。
        手机用默认齐线的衬线数字，避免 Georgia 旧式 9 的高度差；固定两位数字宽度。 */
     .mh{gap:10px;}
@@ -324,17 +269,13 @@ if((_t==='dark')||(!_t&&matchMedia('(prefers-color-scheme: dark)').matches))docu
 <div id="boot"><span class="spin"></span></div>
 <div class="wrap">
   <header class="mast">
-    <div class="mast-top">
-      <h1 class="site-logo" aria-label="Release Calendar">
-        <svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true">
-          <use href="img/release-calendar-logo.svg#logo-plate" fill="var(--logo-plate)"/>
-          <use href="img/release-calendar-logo.svg#logo-ink" fill="var(--logo-ink)"/>
-        </svg>
-      </h1>
-      <button class="theme-btn" id="themeBtn" title="切换外观" aria-label="切换浅色/夜间模式">
-        <span class="tb-knob"><svg class="tb-ic tb-ic-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><line x1="12" y1="1.5" x2="12" y2="3.8"/><line x1="12" y1="20.2" x2="12" y2="22.5"/><line x1="4.6" y1="4.6" x2="6.2" y2="6.2"/><line x1="17.8" y1="17.8" x2="19.4" y2="19.4"/><line x1="1.5" y1="12" x2="3.8" y2="12"/><line x1="20.2" y1="12" x2="22.5" y2="12"/><line x1="4.6" y1="19.4" x2="6.2" y2="17.8"/><line x1="17.8" y1="6.2" x2="19.4" y2="4.6"/></svg><svg class="tb-ic tb-ic-moon" viewBox="0 0 24 24"><path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a7 7 0 0 0 9.7 9.7z"/></svg></span>
-      </button>
-    </div>
+    <h1 class="site-logo">
+      <svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true">
+        <use href="img/release-calendar-logo.svg#logo-plate" fill="#eef0f3"/>
+        <use href="img/release-calendar-logo.svg#logo-ink" fill="#1c1d21"/>
+      </svg>
+      <img src="img/release-calendar-wordmark.svg" width="173" height="19" alt="Release Calendar">
+    </h1>
     <!-- 月份和分类都在页头: 切视图时这条不参与淡入淡出 -->
     <div class="mh" id="mhBar">
       <span class="mn" id="mhMn"></span>
@@ -363,25 +304,6 @@ if((_t==='dark')||(!_t&&matchMedia('(prefers-color-scheme: dark)').matches))docu
 <script>
 const $ = s => document.querySelector(s);
 
-/* 夜间模式切换(iOS 开关样式, 状态由 CSS html.dark 驱动) */
-(function(){
-  const btn = document.getElementById('themeBtn');
-  const mq = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
-  /* 切到和系统一致的外观时清掉偏好，之后重新跟随系统；只有和系统相反时才记住 */
-  if(btn) btn.addEventListener('click', ()=>{
-    const dark = document.documentElement.classList.toggle('dark');
-    try{
-      if(mq && dark === mq.matches) localStorage.removeItem('glwTheme');
-      else localStorage.setItem('glwTheme', dark ? 'dark' : 'light');
-    }catch(e){}
-  });
-  /* 没有偏好时，系统外观变化立即跟随 */
-  if(mq && mq.addEventListener) mq.addEventListener('change', e=>{
-    let saved = null;
-    try{ saved = localStorage.getItem('glwTheme'); }catch(err){}
-    if(!saved) document.documentElement.classList.toggle('dark', e.matches);
-  });
-})();
 const PALS = [['#0071e3','#0a58a5'],['#af52de','#6d2fa8'],['#ff375f','#b0183a'],
   ['#34c759','#1e7a3e'],['#ff9f0a','#b26a00'],['#5e5ce6','#3634a8'],
   ['#ff6482','#a81d3a'],['#30b0c7','#1a6a78']];
