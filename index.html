@@ -654,12 +654,12 @@ function movieVisible(movie){
 const panels = {
   game: {
     body: $('#body'), error: $('#errBox'), url: 'releases.json', key: 'games', makeCard: card,
-    footer: count=>'共 ' + count + ' 款 · 评分来自 Metacritic · 每月初更新'
+    footer: count=>'共 ' + count + ' 款 · Metacritic 评分每日更新'
   },
   movie: {
     body: $('#movieBody'), error: $('#mErrBox'), url: 'movies.json', key: 'movies', makeCard: mcard,
     grid: true, filter: movieVisible, emptyText: '暂无符合条件的影片',
-    footer: count=>'共 ' + count + ' 部 · 评分来自豆瓣 · 每月初更新'
+    footer: count=>'共 ' + count + ' 部 · 豆瓣评分每日更新'
   }
 };
 const allPanels = Object.values(panels);
