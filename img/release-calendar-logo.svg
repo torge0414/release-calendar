@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-labelledby="title">
+  <title id="title">Release Calendar</title>
+  <style>
+    .plate { fill: #1c1d21; }
+    .ink { fill: #f4f5f6; }
+    @media (prefers-color-scheme: dark) {
+      .plate { fill: #eef0f3; }
+      .ink { fill: #1c1d21; }
+    }
+  </style>
+  <defs>
+    <rect id="logo-plate" x="1" y="1" width="30" height="30" rx="5"/>
+    <g id="logo-ink" fill-rule="evenodd">
+      <path d="M4.5 7h6.1c3.5 0 5.4 1.6 5.4 4.2 0 2.2-1.4 3.8-3.8 4.4 1.3.5 1.8 1.5 2.4 2.8l1.1 2.2c.6 1.1 1.2 1.4 2 1.2l.3 1c-.7.7-1.5 1.1-2.4 1.1-1.4 0-2.1-.6-2.9-2.2l-1.6-3.4c-.6-1.3-1.1-1.8-2.3-1.8v4.8c0 .8.5 1 1.9 1.2v1.1H4.5v-1.1c1.3-.2 1.7-.4 1.7-1.2v-12c0-.8-.4-1-1.7-1.2Zm4.3 1.4V15h1.3c2 0 3.1-1.4 3.1-3.7 0-1.9-1-2.9-3.2-2.9Z"/>
+      <path d="M27.4 9.6l.4 4.1h-1.2c-.7-2.2-1.8-3.4-3.6-3.4-2.6 0-4.2 2.7-4.2 6.7 0 4.1 1.6 6.6 4.4 6.6 1.8 0 3.2-1 4.2-2.7l1.1.7c-1 2.2-3.1 3.5-5.8 3.5-4.1 0-6.8-3.2-6.8-8 0-4.7 2.9-8.2 7-8.2 1.2 0 2.3.3 3.2.9l.5-.7h.8Z"/>
+    </g>
+  </defs>
+  <use class="plate" href="#logo-plate"/>
+  <use class="ink" href="#logo-ink"/>
+</svg>

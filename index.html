@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Release Calendar</title>
+<link rel="icon" href="img/release-calendar-logo.png" sizes="32x32" type="image/png">
+<link rel="icon" href="img/release-calendar-logo.svg" sizes="any" type="image/svg+xml">
 <script>/* 主题预载(防闪烁): 存过偏好用偏好, 否则跟随系统 */
 try{var _t=localStorage.getItem('glwTheme');
 if((_t==='dark')||(!_t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark');
@@ -51,8 +53,8 @@ if((_t==='dark')||(!_t&&matchMedia('(prefers-color-scheme: dark)').matches))docu
   }
   .wrap{max-width:860px; margin:0 auto; position:relative;}
   /* WebKit 会给继承中的 color 再做过渡；文字直接取主题色，容器不重复渐变 */
-  h1,.mh .mn,.txt .tline .t{color:var(--txt);}
-  :where(body,.t,.credit,h1,.tab,.err,.when,.mh .mn,.fine,.mline,.pfoot,.empty,.loading){
+  .mh .mn,.txt .tline .t{color:var(--txt);}
+  :where(body,.t,.credit,.tab,.err,.when,.mh .mn,.fine,.mline,.pfoot,.empty,.loading){
     transition:background-color var(--theme-duration) ease, color var(--theme-duration) ease, border-color var(--theme-duration) ease;
   }
   :where(.pic,.tabs){
@@ -76,15 +78,13 @@ if((_t==='dark')||(!_t&&matchMedia('(prefers-color-scheme: dark)').matches))docu
   html.dark .err{background:#361d1a; border-color:#6b322c; color:#ffb4a6;}
   .empty{color:var(--dim); font-size:14px; padding:18px 8px; text-align:center;}
 
-  /* ---------- 页头：字标与主题开关 ---------- */
+  /* ---------- 页头：标志与主题开关 ---------- */
   header{text-align:left; padding:2px 0 0;}
   .mast{position:relative;}
   .mast-top{display:flex; align-items:center; justify-content:space-between; margin:0 0 18px;}
-  /* 字标：Georgia 斜体 22px 常规字重。大小落在页签（14px）和作品标题（26px）之间，不和 72px 月份数字抢；
-     斜体和正体粗衬线的作品标题区分开。行高等于主题开关高度 31px，两者垂直居中对齐。 */
-  h1{font-family:var(--serif);
-     font-size:22px; font-style:italic; font-weight:400; letter-spacing:0; line-height:31px;
-     white-space:nowrap; padding:0; position:relative; top:.05em;}   /* 斜体字形中心略高，下移约 1px 与开关居中（Windows Georgia 实测） */
+  .site-logo{--logo-plate:#1c1d21; --logo-ink:#f4f5f6;}
+  html.dark .site-logo{--logo-plate:#eef0f3; --logo-ink:#1c1d21;}
+  .site-logo svg{display:block;}
   .theme-btn{
     position:relative; margin:0; flex:none;
     display:block; width:54px; height:31px; border-radius:999px;
@@ -325,7 +325,12 @@ if((_t==='dark')||(!_t&&matchMedia('(prefers-color-scheme: dark)').matches))docu
 <div class="wrap">
   <header class="mast">
     <div class="mast-top">
-      <h1>Release Calendar</h1>
+      <h1 class="site-logo" aria-label="Release Calendar">
+        <svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true">
+          <use href="img/release-calendar-logo.svg#logo-plate" fill="var(--logo-plate)"/>
+          <use href="img/release-calendar-logo.svg#logo-ink" fill="var(--logo-ink)"/>
+        </svg>
+      </h1>
       <button class="theme-btn" id="themeBtn" title="切换外观" aria-label="切换浅色/夜间模式">
         <span class="tb-knob"><svg class="tb-ic tb-ic-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><line x1="12" y1="1.5" x2="12" y2="3.8"/><line x1="12" y1="20.2" x2="12" y2="22.5"/><line x1="4.6" y1="4.6" x2="6.2" y2="6.2"/><line x1="17.8" y1="17.8" x2="19.4" y2="19.4"/><line x1="1.5" y1="12" x2="3.8" y2="12"/><line x1="20.2" y1="12" x2="22.5" y2="12"/><line x1="4.6" y1="19.4" x2="6.2" y2="17.8"/><line x1="17.8" y1="6.2" x2="19.4" y2="4.6"/></svg><svg class="tb-ic tb-ic-moon" viewBox="0 0 24 24"><path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a7 7 0 0 0 9.7 9.7z"/></svg></span>
       </button>
