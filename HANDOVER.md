@@ -400,7 +400,11 @@ release-calendar/
 2. **Codex 定时任务挑选并提交清单**（Codex 的「Release Calendar 月度名单整理」，由 Codex 本机项目调度，通过 GitHub 直接读写远端仓库，完成后向用户汇报）：每月 1 日、15 日 09:00 读 `candidates/latest.json`，按 §4 / §4A 挑选、补查并补齐完整字段，只提交 `candidates/publish.json` 里的本次变化。电影发布前必须打开候选海报复核画面，并查看 `poster_source` / `poster_gallery`，不能假定 Actions 已识别旧片名或错片。不要直接改两份正式 JSON，不要在本地下载或提交电影海报，也不要删除候选海报。月中只核对本月和下月，不动上月。
 3. **GitHub Actions 统一发布**：`publish-selection.yml` 监听 `main` 上 `candidates/publish.json` 的变化，也可手动 `workflow_dispatch` 重跑。它调用 `scripts/apply_publication.py`，合并条目、移动海报、运行确定性回归检查，然后只用一个提交同时写入正式数据、必要图片和已清空的清单。失败不提交；成功后的空清单变化可能再触发一次无改动复核，这是正常保护。
 
-调整 Codex 本机定时任务时，当前调度器按 UTC 解释小时。北京时间 09:00 对应 UTC 01:00。保存后核对下一次实际触发时间。到点时电脑须保持开机，ChatGPT 桌面应用须保持运行，项目目录须可访问。若 GitHub Actions 尚未生成本轮候选，先查看准备任务状态，完成后重新读取 `candidates/latest.json` 并核对 `generated_at`。
+调整 Codex 本机定时任务时，当前调度器按 UTC 解释小时。北京时间 09:00 对应 UTC 01:00。保存后核对下一次实际触发时间。到点时电脑须保持开机，ChatGPT 桌面应用须保持运行，项目目录须可访问。
+
+09:00 名单任务先判断候选是否就绪。`candidates/latest.json` 的 `generated_at` 须达到本轮 1 日或 15 日的北京时间 00:00，`window` 须覆盖本轮所在月的上月、本月、下月。两项均符合就直接整理。
+
+候选缺失、过期或窗口不符时，先查看 `main` 的 `monthly-prep` 是否已排队或运行。有运行就等它完成并重新读取。候选仍未就绪且没有运行时，刷新状态，在已登录 GitHub 的内置浏览器打开 [准备工作流](https://github.com/torge0414/release-calendar/actions/workflows/monthly-prep.yml)，选择 `main`，留空 `tmdb_test_sids`，用 `Run workflow` 触发一次。每次名单任务最多补跑一次。用新运行记录跟踪到结束，重新读取并核对候选。补跑失败或浏览器会话不可用时，报告阻塞和能取得的运行链接。
 
 发布工作流声明 `pages: write`，并在推送步骤后无条件调用 `POST /repos/{owner}/{repo}/pages/builds`。`GITHUB_TOKEN` 推送本身不会触发 legacy Pages，所以常规数据更新不能再依赖伴随的手册提交顺带部署；空清单手动重跑也会请求 Pages 构建。2026-11-12 在工作流提交 `2400589` 上实测：手动发布 run `43166576285` 全部步骤成功（包括 `Request GitHub Pages build`），随后独立 Pages run `43166591814` 成功，`head_sha` 为 `24005893e16d3c952311d337ce635fd278f22cd3`。
 
