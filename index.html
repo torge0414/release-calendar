@@ -234,6 +234,18 @@ if((_t==='dark')||(!_t&&matchMedia('(prefers-color-scheme: dark)').matches))docu
   .chip .pi{width:15px; height:15px; fill:currentColor; flex:none;}
   .chip .np{color:var(--dim); transition:color var(--theme-duration) ease;}   /* 平台暂无价格 */
 
+  /* 封面本身是分享入口，按钮覆盖封面，不参与排版。 */
+  .cover-share{position:absolute; inset:0; width:100%; height:100%; z-index:1;
+       appearance:none; padding:0; border:0; border-radius:inherit; background:transparent; cursor:pointer;}
+  .cover-share:focus-visible{outline-offset:-3px;}
+  .cover-share[aria-disabled="true"]{cursor:progress;}
+  .share-notice{position:fixed; right:20px; bottom:calc(20px + env(safe-area-inset-bottom)); z-index:10;
+       max-width:calc(100% - 40px); border-radius:8px; background:var(--txt); color:var(--bg);
+       font-size:14px; line-height:1.5;}
+  .share-notice:not(:empty){padding:8px 12px;}
+  .share-notice a{margin-left:8px; color:inherit; text-underline-offset:3px;}
+  .share-notice a:focus-visible{outline-color:var(--bg);}
+
   /* ---------- 海报网格（电影），海报 2:3 ---------- */
   /* 顶部留白和游戏第一行的上内边距一致（桌面 16px、手机 14px），两个视图的列表从同一高度开始 */
   .list.mgrid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:28px 20px; padding-top:16px;}
@@ -332,6 +344,7 @@ if((_t==='dark')||(!_t&&matchMedia('(prefers-color-scheme: dark)').matches))docu
   </div>
   </div>
 </div>
+<div class="share-notice" id="shareNotice" role="status"></div>
 
 <script>
 const $ = s => document.querySelector(s);
@@ -563,6 +576,12 @@ function wakeVisible(){
   const section = visibleView()?.querySelector('.sect.on');
   if(!section) return;
   section.querySelectorAll('img[data-src]').forEach(img=>{
+    if(img.dataset.cand){
+      img.onerror = ()=>cf(img);
+      img.onload = ()=>ckw(img);
+    }else{
+      img.onerror = ()=>{ img.style.display = 'none'; };
+    }
     img.src = img.dataset.src;
     img.removeAttribute('data-src');
   });
@@ -729,7 +748,7 @@ function card(it){
   const imgUrl = cand[0] || '';
   const candJson = JSON.stringify(cand).replace(/'/g, "&#39;");
   const imgTag = imgUrl
-    ? '<img class="cover" data-src="'+esc(imgUrl)+'" alt="" loading="lazy" data-cand="'+candJson+'" onerror="cf(this)" onload="ckw(this)">'
+    ? '<img class="cover" data-src="'+esc(imgUrl)+'" alt="" loading="lazy" data-cand="'+candJson+'">'
     : '';
   const chips = pl.map(p=>{
     const pv = p.price;
@@ -750,6 +769,7 @@ function card(it){
   wrap.innerHTML =
     '<div class="pic">'+imgTag+
       '<div class="ph" style="background:'+phColor(it.title)+(imgUrl?';display:none':'')+'">'+esc(firstChar(gameTitle(it.title)))+'</div>'+
+      coverShareButton()+
     '</div>'+
     '<div class="txt">'+
       '<div class="tline"><div class="t"></div>'+score+'</div>'+
@@ -758,6 +778,10 @@ function card(it){
     '</div>';
   wrap.querySelector('.t').textContent = gameTitle(it.title);   /* 游戏名纯文本: 商店跳转靠下面的平台标签 */
   return wrap;
+}
+
+function coverShareButton(){
+  return '<button type="button" class="cover-share" aria-label="复制卡片截图" title="复制卡片截图" data-html2canvas-ignore></button>';
 }
 
 /* 有中文名时只留中文；去掉括号里的年份、重制版等和名字无关的说明，以及 ™ ® © 符号 */
@@ -803,7 +827,7 @@ function mcard(it){
   else if(diff>1){ whenTxt='还有'+diff+'天'; whenCls='soon'; }
   else { whenTxt='已上映'; whenCls='out'; }
   const img = it.poster
-    ? '<img class="cover" data-src="'+esc(it.poster)+'" alt="" loading="lazy" onerror="this.style.display=\'none\'">' : '';
+    ? '<img class="cover" data-src="'+esc(it.poster)+'" alt="" loading="lazy">' : '';
   /* 豆瓣 10 分制 ×10，颜色规则与游戏相同：≥80 绿 / ≥60 黄 / <60 红 */
   const shown = sc!=null ? Math.round(sc*10) : null;
   const scoreCls = shown==null ? '' : (shown>=80?'g':(shown>=60?'y':'r'));
@@ -814,6 +838,7 @@ function mcard(it){
   wrap.innerHTML =
     '<div class="pic m">'+img+
       '<div class="ph" style="background:'+phColor(it.title)+(it.poster?';display:none':'')+'">'+esc(firstChar(it.title))+'</div>'+
+      coverShareButton()+
     '</div>'+
     '<div class="txt">'+
       '<div class="tline"><div class="t"></div>'+mc+'</div>'+
@@ -822,6 +847,72 @@ function mcard(it){
   wrap.querySelector('.t').textContent = it.title;   /* 电影名纯文本: 跳转只走评分块 */
   return wrap;
 }
+
+/* 在点击时提交 PNG Promise，保留 Safari 写剪贴板所需的用户激活。 */
+let sharing = false;
+let shareNoticeTimer;
+let shareDownloadUrl;
+
+function showShareNotice(message, image){
+  const notice = $('#shareNotice');
+  clearTimeout(shareNoticeTimer);
+  if(shareDownloadUrl) URL.revokeObjectURL(shareDownloadUrl);
+  shareDownloadUrl = null;
+  notice.textContent = message;
+  if(image){
+    shareDownloadUrl = URL.createObjectURL(image);
+    const download = document.createElement('a');
+    download.href = shareDownloadUrl;
+    download.download = 'release-calendar.png';
+    download.textContent = '下载图片';
+    notice.appendChild(download);
+  }else if(message && !sharing){
+    shareNoticeTimer = setTimeout(()=>showShareNotice(''), 3500);
+  }
+}
+
+async function captureShareCard(card){
+  const cover = card.querySelector('.cover');
+  if(cover) cover.loading = 'eager';
+  await import('./vendor/html2canvas-pro.min.js');
+  const backgroundColor = getComputedStyle(document.body).backgroundColor;
+  let resourceError;
+  const canvas = await window.html2canvas(card, {
+    backgroundColor, scale: 2, useCORS: true, logging: false, imageTimeout: 7000,
+    ignoreElements: element=>element.tagName === 'IMG' && !card.contains(element),
+    onError: error=>{ resourceError = error; }
+  });
+  if(resourceError) throw resourceError;
+  return new Promise((resolve, reject)=>canvas.toBlob(blob=>{
+    if(blob) resolve(blob);
+    else reject(new Error('PNG export failed'));
+  }, 'image/png'));
+}
+
+$('#viewStack').addEventListener('click', async event=>{
+  const button = event.target.closest('.cover-share');
+  if(!button || sharing) return;
+  sharing = true;
+  button.setAttribute('aria-disabled', 'true');
+  showShareNotice('正在生成截图…');
+  const image = captureShareCard(button.closest('.item'));
+  let message, download;
+  try{
+    await navigator.clipboard.write([new ClipboardItem({'image/png': image})]);
+    message = '截图已复制';
+  }catch{
+    try{
+      download = await image;
+      message = '无法复制到剪贴板';
+    }catch{
+      message = '截图生成失败，请重试';
+    }
+  }finally{
+    sharing = false;
+    button.removeAttribute('aria-disabled');
+    showShareNotice(message, download);
+  }
+});
 
 /* 顶层切换: 游戏 / 电影（淡入淡出，记住上次视图） */
 (function(){
