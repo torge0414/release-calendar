@@ -149,6 +149,9 @@ def missing_title_font_chars(root: Path) -> list[str]:
         for group in data.get("groups", []):
             for item in group.get(key, []):
                 for ch in str(item.get("title", "")):
+                    # gameTitle() displays fullwidth digits as ASCII digits.
+                    if key == "games" and "\uff10" <= ch <= "\uff19":
+                        continue
                     if ("\u3000" <= ch <= "\u9fff" or "\uff00" <= ch <= "\uffef") and ch not in covered:
                         missing.add(ch)
     return sorted(missing)

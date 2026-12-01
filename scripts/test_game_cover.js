@@ -49,6 +49,7 @@ const listed = data.groups.flatMap(g => g.games).find(g => g.title === fixture.t
 if (listed) assert.equal(listed.cover_img, cover);
 assert.equal(context.gameTitle('星球大战：银河赛车手™'), '星球大战：银河赛车手');
 assert.equal(context.gameTitle('Star Wars® Galactic Racer™'), 'Star Wars Galactic Racer');
+assert.equal(context.gameTitle('超级枪弹辩驳２×２'), '超级枪弹辩驳2×2');
 const noPrice = context.card({title: '测试', year: 2026, month: 10, day: 9,
   plats: [{key: 'ps', name: 'PS', url: 'https://example.test/'}]}).innerHTML;
 assert(noPrice.includes('暂无价格'), 'A platform without price must say so instead of showing a bare icon');
