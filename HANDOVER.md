@@ -400,6 +400,8 @@ release-calendar/
 2. **Codex 定时任务挑选并提交清单**（Codex 的「Release Calendar 月度名单整理」，由 Codex 本机项目调度，通过 GitHub 直接读写远端仓库，完成后向用户汇报）：每月 1 日、15 日 09:00 读 `candidates/latest.json`，按 §4 / §4A 挑选、补查并补齐完整字段，只提交 `candidates/publish.json` 里的本次变化。电影发布前必须打开候选海报复核画面，并查看 `poster_source` / `poster_gallery`，不能假定 Actions 已识别旧片名或错片。不要直接改两份正式 JSON，不要在本地下载或提交电影海报，也不要删除候选海报。月中只核对本月和下月，不动上月。
 3. **GitHub Actions 统一发布**：`publish-selection.yml` 监听 `main` 上 `candidates/publish.json` 的变化，也可手动 `workflow_dispatch` 重跑。它调用 `scripts/apply_publication.py`，合并条目、移动海报、运行确定性回归检查，然后只用一个提交同时写入正式数据、必要图片和已清空的清单。失败不提交；成功后的空清单变化可能再触发一次无改动复核，这是正常保护。
 
+调整 Codex 本机定时任务时，当前调度器按 UTC 解释小时。北京时间 09:00 对应 UTC 01:00。保存后核对下一次实际触发时间。到点时电脑须保持开机，ChatGPT 桌面应用须保持运行，项目目录须可访问。若 GitHub Actions 尚未生成本轮候选，先查看准备任务状态，完成后重新读取 `candidates/latest.json` 并核对 `generated_at`。
+
 发布工作流声明 `pages: write`，并在推送步骤后无条件调用 `POST /repos/{owner}/{repo}/pages/builds`。`GITHUB_TOKEN` 推送本身不会触发 legacy Pages，所以常规数据更新不能再依赖伴随的手册提交顺带部署；空清单手动重跑也会请求 Pages 构建。2026-11-12 在工作流提交 `2400589` 上实测：手动发布 run `43166576285` 全部步骤成功（包括 `Request GitHub Pages build`），随后独立 Pages run `43166591814` 成功，`head_sha` 为 `24005893e16d3c952311d337ce635fd278f22cd3`。
 
 仓库里没有能自己判断收录作品的程序，也不要加。挑选由 Codex 的定时任务完成，确定性合并和发布由 Actions 完成。2026-10-06 曾加过 `.github/workflows/monthly-curate.yml`，用户随即要求回退（`66f63e4` → `0cd00ce`）；不要恢复它，也不要另建第二套月度写入任务。
