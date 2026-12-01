@@ -58,11 +58,11 @@
        border-radius:12px; font-size:13px; margin-top:14px; display:none; text-align:center;}
   .empty{color:var(--dim); font-size:14px; padding:18px 8px; text-align:center;}
 
-  /* ---------- 页头：标志与字标 ---------- */
+  /* ---------- 页头：月份数字、类别和月份页签 ---------- */
   header{text-align:left; padding:2px 0 0;}
   .mast{position:relative;}
-  .site-logo{display:flex; align-items:center; gap:9px; margin:0 0 18px;}
-  /* ---------- 页头：月份数字、类别和月份页签 ---------- */
+  .visually-hidden{position:absolute; width:1px; height:1px; margin:-1px;
+       overflow:hidden; clip-path:inset(50%); white-space:nowrap;}
   .mh{display:flex; align-items:baseline; gap:16px; margin:0 0 2px; flex-wrap:wrap;
       font-family:var(--serif);}
   .mh .mn{font-size:72px; font-weight:700; letter-spacing:-.03em; line-height:.8; font-family:var(--serif);}
@@ -269,13 +269,7 @@
 <div id="boot"><span class="spin"></span></div>
 <div class="wrap">
   <header class="mast">
-    <h1 class="site-logo">
-      <svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true">
-        <use href="img/release-calendar-logo.svg#logo-plate" fill="#eef0f3"/>
-        <use href="img/release-calendar-logo.svg#logo-ink" fill="#1c1d21"/>
-      </svg>
-      <img src="img/release-calendar-wordmark.svg" width="173" height="19" alt="Release Calendar">
-    </h1>
+    <h1 class="visually-hidden">Release Calendar</h1>
     <!-- 月份和分类都在页头: 切视图时这条不参与淡入淡出 -->
     <div class="mh" id="mhBar">
       <span class="mn" id="mhMn"></span>
