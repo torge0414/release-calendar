@@ -235,9 +235,18 @@ if((_t==='dark')||(!_t&&matchMedia('(prefers-color-scheme: dark)').matches))docu
   .chip .np{color:var(--dim); transition:color var(--theme-duration) ease;}   /* 平台暂无价格 */
 
   /* 封面本身是分享入口，按钮覆盖封面，不参与排版。 */
-  .cover-share{position:absolute; inset:0; width:100%; height:100%; z-index:1;
-       appearance:none; padding:0; border:0; border-radius:inherit; background:transparent; cursor:pointer;}
-  .cover-share:focus-visible{outline-offset:-3px;}
+  .cover-share{--share-active:0; position:absolute; inset:0; width:100%; height:100%; z-index:1;
+       display:grid; place-items:center; appearance:none; padding:0; border:0; border-radius:inherit; cursor:pointer;
+       background-color:rgba(0,0,0,calc(.48 * var(--share-active))); color:#fff;
+       transition:background-color var(--theme-duration) ease;}
+  .cover-share svg{width:28px; height:28px; fill:none; stroke:currentColor; stroke-width:1.75;
+       stroke-linecap:round; stroke-linejoin:round; opacity:var(--share-active);
+       transform:translateY(calc(4px * (1 - var(--share-active)))); pointer-events:none;
+       transition:opacity var(--theme-duration) ease, transform var(--theme-duration) ease;}
+  .cover-share:focus-visible{--share-active:1; outline-color:#fff; outline-offset:-3px;}
+  @media (hover:hover){
+    .cover-share:hover{--share-active:1;}
+  }
   .cover-share[aria-disabled="true"]{cursor:progress;}
   .share-notice{position:fixed; right:20px; bottom:calc(20px + env(safe-area-inset-bottom)); z-index:10;
        max-width:calc(100% - 40px); border-radius:8px; background:var(--txt); color:var(--bg);
@@ -781,7 +790,10 @@ function card(it){
 }
 
 function coverShareButton(){
-  return '<button type="button" class="cover-share" aria-label="复制卡片截图" title="复制卡片截图" data-html2canvas-ignore></button>';
+  return '<button type="button" class="cover-share" aria-label="复制卡片截图" data-html2canvas-ignore>'+
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/>'+
+    '<circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>'+
+    '<path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></svg></button>';
 }
 
 /* 有中文名时只留中文；去掉括号里的年份、重制版等和名字无关的说明，以及 ™ ® © 符号 */
