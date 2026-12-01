@@ -894,6 +894,10 @@ async function captureShareCard(card){
   const cardCanvas = await window.html2canvas(card, {
     backgroundColor, scale, useCORS: true, logging: false, imageTimeout: 7000,
     ignoreElements: element=>element.tagName === 'IMG' && !card.contains(element),
+    onclone: (_, clone)=>{
+      // 电影卡片的截图按内容定高，去掉同排较高卡片撑出的空白。
+      if(clone.classList.contains('mv')) clone.style.alignSelf = 'start';
+    },
     onError: error=>{ resourceError = error; }
   });
   if(resourceError) throw resourceError;
