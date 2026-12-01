@@ -889,6 +889,7 @@ async function captureShareCard(card){
   await import('./vendor/html2canvas-pro.min.js');
   const backgroundColor = getComputedStyle(document.body).backgroundColor;
   const scale = 2;
+  const cornerRadius = parseFloat(getComputedStyle(card.querySelector('.pic')).borderTopLeftRadius) * scale;
   let resourceError;
   const cardCanvas = await window.html2canvas(card, {
     backgroundColor, scale, useCORS: true, logging: false, imageTimeout: 7000,
@@ -902,6 +903,9 @@ async function captureShareCard(card){
   canvas.width = cardCanvas.width + padding * 2;
   canvas.height = cardCanvas.height + padding * 2;
   const context = canvas.getContext('2d');
+  context.beginPath();
+  context.roundRect(0, 0, canvas.width, canvas.height, cornerRadius);
+  context.clip();
   context.fillStyle = backgroundColor;
   context.fillRect(0, 0, canvas.width, canvas.height);
   context.drawImage(cardCanvas, padding, padding);
