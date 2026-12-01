@@ -895,8 +895,14 @@ async function captureShareCard(card){
     backgroundColor, scale, useCORS: true, logging: false, imageTimeout: 7000,
     ignoreElements: element=>element.tagName === 'IMG' && !card.contains(element),
     onclone: (_, clone)=>{
-      // 电影卡片的截图按内容定高，去掉同排较高卡片撑出的空白。
-      if(clone.classList.contains('mv')) clone.style.alignSelf = 'start';
+      if(clone.classList.contains('mv')){
+        // 去掉同排较高卡片撑出的空白。
+        clone.style.alignSelf = 'start';
+      }else{
+        // 游戏列表的分隔线和行间距不属于截图内容。
+        clone.style.paddingBlock = '0';
+        clone.style.borderBottomWidth = '0';
+      }
     },
     onError: error=>{ resourceError = error; }
   });
