@@ -876,13 +876,24 @@ async function captureShareCard(card){
   if(cover) cover.loading = 'eager';
   await import('./vendor/html2canvas-pro.min.js');
   const backgroundColor = getComputedStyle(document.body).backgroundColor;
+  const scale = 2;
   let resourceError;
-  const canvas = await window.html2canvas(card, {
-    backgroundColor, scale: 2, useCORS: true, logging: false, imageTimeout: 7000,
+  const cardCanvas = await window.html2canvas(card, {
+    backgroundColor, scale, useCORS: true, logging: false, imageTimeout: 7000,
     ignoreElements: element=>element.tagName === 'IMG' && !card.contains(element),
     onError: error=>{ resourceError = error; }
   });
   if(resourceError) throw resourceError;
+
+  const padding = 16 * scale;
+  const canvas = document.createElement('canvas');
+  canvas.width = cardCanvas.width + padding * 2;
+  canvas.height = cardCanvas.height + padding * 2;
+  const context = canvas.getContext('2d');
+  context.fillStyle = backgroundColor;
+  context.fillRect(0, 0, canvas.width, canvas.height);
+  context.drawImage(cardCanvas, padding, padding);
+
   return new Promise((resolve, reject)=>canvas.toBlob(blob=>{
     if(blob) resolve(blob);
     else reject(new Error('PNG export failed'));
