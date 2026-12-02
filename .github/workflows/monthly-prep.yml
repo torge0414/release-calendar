@@ -37,17 +37,17 @@ jobs:
           read -r -a sids <<< "$TMDB_TEST_SIDS"
           python scripts/monthly_prep.py --verify-tmdb "${sids[@]}"
       - name: Roll window and collect candidates
-        if: !inputs.tmdb_test_sids
+        if: ${{ ! inputs.tmdb_test_sids }}
         env:
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
         run: python scripts/monthly_prep.py
       - name: Validate data
-        if: !inputs.tmdb_test_sids
+        if: ${{ ! inputs.tmdb_test_sids }}
         run: |
           python scripts/check_data.py
           python scripts/test_movie_posters.py
       - name: Commit only actual changes
-        if: !inputs.tmdb_test_sids
+        if: ${{ ! inputs.tmdb_test_sids }}
         run: |
           git add releases.json movies.json candidates
           if git diff --cached --quiet; then
