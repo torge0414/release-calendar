@@ -13,7 +13,7 @@ permissions:
   pages: write
 
 # All workflows that write main use this group. A queued run checks out the latest
-# main, so a manifest rerun is safe after the daily or monthly updater finishes.
+# main. Actual changes must match the manifest base; idempotent reruns stay valid.
 concurrency:
   group: release-calendar-main-writes
   cancel-in-progress: false
@@ -32,35 +32,58 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Install workflow validation dependency
+        run: python -m pip install -r scripts/requirements-workflows.txt
+
       - name: Merge manifest and stage movie posters
         run: python scripts/apply_publication.py
 
       - name: Run deterministic regression checks
         run: |
+          python scripts/check_candidates.py
+          python scripts/check_workflows.py
           python scripts/check_data.py
           python scripts/test_apply_publication.py
           python scripts/test_calendar.py
+          python scripts/test_game_candidates.py
+          python scripts/test_workflows.py
+          python scripts/test_verify_live.py
           node scripts/test_month_tabs.js
           node scripts/test_game_cover.js
           git diff --check
 
       - name: Commit and push the complete publication
+        id: publish
         run: |
           set -euo pipefail
           git add -A -- releases.json movies.json img candidates
-          if git diff --cached --quiet; then
-            echo "Publication already applied; no commit needed."
-            exit 0
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "应用发布清单"
+            # Never force-push. An unexpected external write fails this run safely;
+            # workflow_dispatch reapplies the same idempotent manifest on latest main.
+            git push origin HEAD:main
           fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "应用发布清单"
-          # Never force-push. An unexpected external write fails this run safely;
-          # workflow_dispatch reapplies the same idempotent manifest on latest main.
-          git push origin HEAD:main
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
       - name: Request GitHub Pages build
         env:
           GH_TOKEN: ${{ github.token }}
+          EXPECTED_COMMIT: ${{ steps.publish.outputs.commit }}
         # GITHUB_TOKEN pushes do not trigger the legacy Pages build automatically.
-        run: gh api --method POST "repos/${{ github.repository }}/pages/builds"
+        # A user push may already have started one, so do not duplicate it.
+        run: |
+          set -euo pipefail
+          existing=$(gh api "repos/${{ github.repository }}/pages/builds?per_page=30" --jq ".[] | select(.commit == \"$EXPECTED_COMMIT\" and (.status == \"built\" or .status == \"building\" or .status == \"queued\")) | .id")
+          if [ -n "$existing" ]; then
+            echo "Pages build already exists for $EXPECTED_COMMIT"
+          else
+            gh api --method POST "repos/${{ github.repository }}/pages/builds"
+          fi
+
+      - name: Verify live publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_COMMIT: ${{ steps.publish.outputs.commit }}
+        run: python scripts/verify_live.py --commit "$EXPECTED_COMMIT" --timeout 600 --poll 15

@@ -52,7 +52,7 @@
 - Kimi 在本机副本工作前先查看 `git status`，确认未提交改动的归属，保留其他人的工作。
 - 需要本地修改时，**动手前先同步远端基准**：先 `git fetch origin`，核对 `HEAD` 与 `origin/main`；工作区干净且本地没有未推送提交时，先 `git pull --ff-only` 再改。已有未提交改动时先辨认归属并备份，不能为了拉取而覆盖。发布后或隔了一段时间再继续改，也要重新 fetch，不能假定本地仍是最新。
 - `candidates/latest.json` 只是候选快照，不是线上正式名单。判断作品是否已发布必须查远端 `releases.json`、`movies.json`；不能因为本地旧 HEAD 或本地 `img/` 缺文件，就认定线上也没有。2026-11-16 曾因此重复补入线上已有的《饥饿游戏：收获日出》，此后先核对远端再动手。
-- 前端任务尽量不碰 JSON；月度名单任务只提交发布清单；采集任务分清每日字段刷新和月度名单编辑。每日机器人仍会写 `main`，发布前必须核对其新提交。
+- 前端任务尽量不碰 JSON；月度名单任务提交发布清单和同轮 `candidates/review.json` 结构化审核；采集任务分清每日字段刷新和月度名单编辑。每日机器人仍会写 `main`，发布前必须核对其新提交。
 - 月度名单只在用户明确要求时更新。没有请求时，不运行常规月度准备、不提交 `candidates/publish.json`、不改两份正式 JSON；发现名单问题时记录下来并报告用户，等待用户决定。
 - 每次交付说明：基准和成果提交、改了哪些文件或函数、实际行为变化、运行过的检查、浏览器证据、未验证的事项和已知限制。遇到规格冲突，先描述具体差异，不静默改回旧版本。
 
@@ -252,7 +252,7 @@
 
 页面不再引用的本地图片直接删除。
 
-一些 Nintendo CDN 图片实际是 JPEG，但 MIME 为 `application/octet-stream`，图片检查可能误报。
+一些 Nintendo CDN 图片实际是 JPEG，但 MIME 为 `application/octet-stream`。`check_data.py --images` 以文件魔数判断，不能只凭 MIME 把有效 JPEG 判为失效；非图片内容即使声明 `image/*` 也不能通过。
 
 ## 7. 当前页面
 
@@ -340,17 +340,25 @@ release-calendar/
 ├─ img/                    本地封面和海报（只放页面在用的）
 ├─ fonts/                  桌面标题用的思源宋体 Bold 子集、字表和 OFL 许可证
 ├─ scripts/
-│  ├─ check_data.py        数据结构、日期、月份校验；--images 另查外链图片；标题有子集字体缺的字时提醒
+│  ├─ check_data.py        数据结构、日期、月份与图片魔数校验；标题有子集字体缺的字时提醒
+│  ├─ check_candidates.py  候选来源健康、降级警告与同轮人工审核校验
+│  ├─ check_workflows.py   GitHub Actions YAML 和项目触发规则校验（需要 PyYAML）
 │  ├─ build_title_font.py  重建标题子集字体（需要 fontTools、brotli 和思源宋体源文件，不在日常流程里）
-│  ├─ test_calendar.py     月份约束和 Steam 套装价格等回归检查
-│  ├─ apply_publication.py 把发布清单合并进两份 JSON，校验并移动候选电影海报；全部成功才落盘
-│  ├─ test_apply_publication.py 发布清单的新增、更新、删除、幂等与失败回滚测试
+│  ├─ test_calendar.py     月份约束、图片魔数和 Steam 套装价格等回归检查
+│  ├─ apply_publication.py 校验基准哈希，合并清单并移动候选电影海报；全部成功才落盘
+│  ├─ refresh_publication_base.py 编辑清单后刷新基准哈希，只在人工发布前运行
+│  ├─ test_apply_publication.py 清单变更、基准过期、幂等与失败回滚测试
+│  ├─ test_game_candidates.py 游戏候选降级、来源失败与结构化审核测试
+│  ├─ test_workflows.py   工作流触发器、条件语法与步骤引用测试
 │  ├─ test_month_tabs.js   月份、偏好持久化和隐藏页可访问性检查
 │  ├─ test_game_cover.js   封面优先级、图片比例和标题处理检查
 │  ├─ test_movie_posters.py TMDB 影片匹配、语言和比例优先级、缺图、等比缩放测试（需要 Pillow）
+│  ├─ verify_live.py      等待目标 Pages 构建并比较线上与本地正式 JSON
+│  ├─ test_verify_live.py  Pages 状态、线上数据与只读 API 后备测试
 │  ├─ update_scores.py     现有评分及 Steam 国区价格刷新；--dry-run 不写文件
-│  └─ monthly_prep.py      每月准备：滚动窗口、抓候选、从 TMDB 下载海报；--today 测试日期
-├─ candidates/             每月准备数据（latest.json、posters/）和发布清单（publish.json），不被页面读取
+│  ├─ monthly_prep.py      手动月度准备：滚动窗口、抓候选、从 TMDB 下载海报
+│  └─ requirements-workflows.txt 工作流校验专用 PyYAML 版本
+├─ candidates/             latest.json、review.json、posters/ 和 publish.json，不被页面读取
 ├─ .github/workflows/
 │  ├─ daily-scores.yml     每日数据刷新，实际变化才提交
 │  ├─ check-images.yml     手动图片检查
@@ -411,33 +419,36 @@ release-calendar/
 
 2026-12-02 起取消每月 1 日与 15 日的定时准备和名单整理。只有用户明确要求更新月度名单时，Kimi 才执行本节流程；每日评分与 Steam 价格更新不受此限制。常规更新保留上月已发布清单，重新整理本月与下月的游戏和电影（游戏按 §4、电影按 §4A），用户指定的更新范围优先。流程分三步：
 
-1. **手动运行 GitHub Actions 准备**（`.github/workflows/monthly-prep.yml` → `scripts/monthly_prep.py`，仅 `workflow_dispatch`）：把两份 JSON 滚动到新的三个月窗口，去掉过期月份、补空的新下月并保留已有条目。把豆瓣上映 / 即将上映的电影候选和 Wikipedia 的游戏候选写入 `candidates/latest.json`。热度过线的影片按 §6 从 TMDB 下载海报，依次选严格 2:3 中文、接近 2:3 中文和合适比例的英文，文件存入 `candidates/posters/`。单个来源失败记入 `errors`，其余来源照常收集。收录名单由下一步的 Kimi 决定。
-2. **Kimi 手动挑选并提交清单**：读本次生成的 `candidates/latest.json`，按 §4 / §4A 挑选、补查并补齐完整字段，只提交 `candidates/publish.json` 里的本次变化。电影发布前必须打开候选海报复核画面，并查看 `poster_source` / `poster_gallery`，不能假定 Actions 已识别旧片名或错片。不要直接改两份正式 JSON，不要在本地下载或提交电影海报，也不要删除候选海报。常规更新只核对本月和下月，不动上月。
-3. **GitHub Actions 统一发布**：`publish-selection.yml` 监听 `main` 上 `candidates/publish.json` 的变化，也可手动 `workflow_dispatch` 重跑。它调用 `scripts/apply_publication.py`，合并条目、移动海报、运行确定性回归检查，然后只用一个提交同时写入正式数据、必要图片和已清空的清单。失败不提交；成功后的空清单变化可能再触发一次无改动复核，这是正常保护。
+1. **手动运行 GitHub Actions 准备**（`.github/workflows/monthly-prep.yml` → `scripts/monthly_prep.py`，仅 `workflow_dispatch`）：把两份 JSON 滚动到新的三个月窗口，去掉过期月份、补空的新下月并保留已有条目。把豆瓣电影候选写入 `candidates/latest.json`，并记录本次 `run_id`。游戏优先取 Wikipedia；任一年度失败时再用 Steam 官方即将发行页补足，不能用空候选冒充成功。两个来源都无法提供游戏候选时，`check_candidates.py` 和月度准备都会失败；使用降级源会产生明确警告。热度过线的影片按 §6 从 TMDB 下载海报，单个来源失败记入 `errors`，其余来源照常收集。收录名单由下一步的 Kimi 决定。
+2. **Kimi 手动挑选、记录并提交清单**：读本次生成的 `candidates/latest.json`，按 §4 / §4A 挑选、补查并补齐完整字段，只提交 `candidates/publish.json` 里的本次变化。同步更新同轮 `candidates/review.json`，记录 `preparation_run`、每个新增 / 更新 / 排除 / 暂缓决定、官方来源和理由；旧审核不能掩盖新一轮来源失败。电影发布前必须打开候选海报复核画面，并查看 `poster_source` / `poster_gallery`。不要直接改两份正式 JSON，不要在本地下载或提交电影海报，也不要删除候选海报。常规更新只核对本月和下月，不动上月。清单审阅后运行 `python scripts/refresh_publication_base.py`，把当时两份正式 JSON 的 SHA-256 写入 `base`；这个脚本只能在人工发布前运行，不能放到发布工作流里自动重定基准。
+3. **GitHub Actions 统一发布并验收**：`publish-selection.yml` 监听 `main` 上 `candidates/publish.json` 的变化，也可手动 `workflow_dispatch` 重跑。`apply_publication.py` 在实际数据有变化时要求 `base` 与当前正式 JSON 一致，避免旧清单覆盖每日机器人刚更新的评分或价格；无实际变化的幂等重跑不受旧基准影响。随后移动海报、运行确定性回归检查，只用一个提交写入正式数据、必要图片和已清空的清单。Pages 构建已存在时不重复请求，最后运行 `verify_live.py` 等待目标提交构建成功并比较线上与本地正式 JSON。任一步失败都不能算发布完成。
 
 收到月度名单任务后，先同步远端，再在已登录 GitHub 的内置浏览器打开 [准备工作流](https://github.com/torge0414/release-calendar/actions/workflows/monthly-prep.yml)，选择 `main`，留空 `tmdb_test_sids`，用 `Run workflow` 手动触发一次并跟踪到结束。准备完成后，`candidates/latest.json` 的 `generated_at` 须对应本次运行，`window` 须覆盖当时的上月、本月、下月，再开始整理。准备失败或浏览器会话不可用时，报告阻塞和能取得的运行链接，不要使用过期候选猜测名单。
 
-发布工作流声明 `pages: write`，并在推送步骤后无条件调用 `POST /repos/{owner}/{repo}/pages/builds`。`GITHUB_TOKEN` 推送本身不会触发 legacy Pages，所以常规数据更新不能再依赖伴随的手册提交顺带部署；空清单手动重跑也会请求 Pages 构建。2026-11-12 在工作流提交 `2400589` 上实测：手动发布 run `43166576285` 全部步骤成功（包括 `Request GitHub Pages build`），随后独立 Pages run `43166591814` 成功，`head_sha` 为 `24005893e16d3c952311d337ce635fd278f22cd3`。
+发布工作流声明 `pages: write`。`GITHUB_TOKEN` 推送本身不会触发 legacy Pages，所以工作流会在目标提交没有构建记录时调用 `POST /repos/{owner}/{repo}/pages/builds`；用户推送已触发构建时不重复请求。空清单手动重跑也会执行统一验收。2026-11-12 在工作流提交 `2400589` 上实测：手动发布 run `43166576285` 全部步骤成功（包括 `Request GitHub Pages build`），随后独立 Pages run `43166591814` 成功，`head_sha` 为 `24005893e16d3c952311d337ce635fd278f22cd3`。
 
 仓库里没有能自己判断收录作品的程序，也不要加。挑选由 Kimi 在收到用户明确要求后完成，确定性合并和发布由 Actions 完成。2026-10-06 曾加过 `.github/workflows/monthly-curate.yml`，用户随即要求回退（`66f63e4` → `0cd00ce`）；不要恢复它，也不要新建任何月度名单定时任务。
 
 ### 发布清单格式
 
-`candidates/publish.json` 的顶层是 `version: 1` 和 `movies`、`games` 两节；每节只有 `upsert` 和 `remove` 两个数组。清单只放本次变化，不复制上次已消费的操作。`upsert` 放完整条目对象，不是字段补丁；`remove` 放主键字符串。电影主键为豆瓣数字 `sid`，游戏沿用现有 `title`。游戏改名用「`remove` 旧标题＋`upsert` 新标题」。
+`candidates/publish.json` 的顶层是 `version: 1`、`base` 和 `movies`、`games` 两节；每节只有 `upsert` 和 `remove` 两个数组。清单只放本次变化，不复制上次已消费的操作。`upsert` 放完整条目对象，不是字段补丁；`remove` 放主键字符串。电影主键为豆瓣数字 `sid`，游戏沿用现有 `title`。游戏改名用「`remove` 旧标题＋`upsert` 新标题」。
 
+- `base` 含 `releases_sha256` 和 `movies_sha256`，是编辑清单时两份正式 JSON 的 SHA-256。实际数据有变化时两者都必须与发布时的文件一致，缺 `base` 或基准过期会拒绝整次发布。成功后的空清单可以不写 `base`；同一清单在正式数据不变或操作已幂等时可重跑。人工编辑完成后用 `refresh_publication_base.py` 更新基准，发布工作流不得自动刷新它。
 - 只允许操作当前三个 `groups` 内的日期；每条 `date/year/month/day` 必须一致。每组按日期稳定排序，顶层 `fetched_at/updated/source` 和未涉及条目保持不变。
 - 电影条目的 `poster` 必须是 `img/movie_<sid>.jpg`。目标不存在时，必须有 `candidates/posters/movie_<sid>.jpg` 且是 JPEG；Actions 会将原文件移入 `img/`。目标已存在时只更新条目，不要求候选海报仍在，也不覆盖已有图片。
 - 删除条目默认保留图片，避免误删仍可能被历史或其他条目引用的文件。缺图、重复 ID、越界日期、非法路径或最终数据校验失败都会拒绝整次发布。
 - 命令行发布成功后会把清单重置为空操作，避免陈旧条目在下次运行时覆盖每日任务刚更新的评分。需要显式验证同一清单的幂等性时使用 `python scripts/apply_publication.py --keep-manifest`。删除不存在的条目和重复 `upsert` 相同对象都属于幂等操作；脚本先在隔离目录验证完整结果，再落盘。工作流不强推，遇到意外外部写入会失败并等待安全重跑。
 - `daily-scores.yml`、`monthly-prep.yml`、`publish-selection.yml` 和后备 `publish-movie-poster.yml` 共用 `release-calendar-main-writes` 并发组且 `cancel-in-progress: false`，避免机器人之间分叉或覆盖。
 
+`candidates/review.json` 是同轮人工审核记录，不被页面或发布脚本当作名单输入。顶层含 `version: 1`、`reviewed_at`、`reviewer`、`preparation_run`、三个月 `window`、`games`、`excluded` 和 `movies`。`preparation_run` 必须等于 `latest.json` 的 `run_id`；`games` 记录 `add` / `update`，`excluded` 记录 `exclude` / `defer`，每项都有 `title`、`decision`、`reason` 和 HTTPS `sources`。新增与更新必须有官方来源，待用户决定的暂缓项可以为空。`check_candidates.py` 校验结构及同轮关联。
+
 ### 挑选与验收步骤
 
 1. 按 §4 的精选规则和已记录决定过滤游戏，电影按 §4A 筛选，排除旧作换平台再发行，然后从商店和豆瓣的实际条目确认日期、地区、平台、价格与详情链接。不能仅凭商店有页面、知名 IP、售价或评分扩大名单，也不能重新加入已暂不收录的边界作品。缺少可核对条目时不要猜测日期或价格。
 2. 上月沿用已发布列表，不重新猜填历史记录；本月与下月按来源重新核对。跨年时检查年份切换。PlayStation 的 UTC 时间换成香港 / 北京时间再写。
 3. 原有评分保留可信值，再按每日评分来源复核；来源失效不能把有效评分改为空。按 §6 核对封面；候选海报仍由 monthly-prep 在云端下载。
-4. 本地修改发布脚本时运行 `python scripts/test_apply_publication.py` 和 §11 的全部基础检查。如果数据检查提示「title font subset lacks …」，按 §11 的字体说明处理；网络允许时再运行 `python scripts/check_data.py --images`。
-5. 审阅清单差异后按 §12 提交。确认发布 Actions 的最终数据提交、对应 Pages 部署和真实页面，不能只凭清单提交或 Actions 绿勾宣布上线。
+4. 审阅清单与 `review.json` 后运行 `python scripts/refresh_publication_base.py`，再按 §11 运行全部基础检查。修改发布脚本时必须覆盖 `test_apply_publication.py` 的基准过期与幂等用例；数据检查提示「title font subset lacks …」时按 §11 的字体说明处理，网络允许时再运行 `python scripts/check_data.py --images`。
+5. 按 §12 提交。确认发布 Actions 的最终数据提交和 `verify_live.py` 结果，再打开真实桌面与手机页面检查。只凭清单提交、Actions 绿勾或 Pages 的单个状态不能宣布上线。
 
 ## 11. 本地开发与验证
 
@@ -449,24 +460,39 @@ python -m http.server 8765 --bind 127.0.0.1
 
 浏览器打开 `http://127.0.0.1:8765/`，不要直接双击 HTML。等 `#boot` 消失再看布局，看完关掉服务器进程。
 
-基础检查（五项，每次提交前都要跑）：
+基础检查（每次提交前都要跑）：
 
 ```text
+python scripts/check_candidates.py
+python scripts/check_workflows.py
 python scripts/check_data.py
 python scripts/test_apply_publication.py
 python scripts/test_calendar.py
+python scripts/test_game_candidates.py
+python scripts/test_workflows.py
+python scripts/test_verify_live.py
 node scripts/test_month_tabs.js
 node scripts/test_game_cover.js
 ```
 
-Python 脚本通常只用标准库，建议 Python 3.12（与 Actions 一致）；月度电影海报缩放及其测试额外需要 Pillow，由 `monthly-prep.yml` 自动安装。Node 检查不需要 npm 或第三方包。
+Python 脚本通常只用标准库，建议 Python 3.12（与 Actions 一致）；月度电影海报缩放及其测试额外需要 Pillow，由 `monthly-prep.yml` 自动安装。`check_workflows.py` 需要 `scripts/requirements-workflows.txt` 中固定版本的 PyYAML。本机校验时隔离安装，不改全局环境（`$projectPython` 见 §13）：
+
+```powershell
+& $projectPython -m pip install --target 'H:\Release Calendar\qa-temp\workflow-deps' -r scripts/requirements-workflows.txt
+$env:PYTHONPATH = 'H:\Release Calendar\qa-temp\workflow-deps'
+```
+
+Node 检查不需要 npm 或第三方包。
 
 按改动范围追加：
 
 - 图片变化：`python scripts/check_data.py --images`。
+- 候选来源或月度准备变化：`python scripts/test_game_candidates.py`；只运行模拟测试，不为了测试而更新正式名单。
+- 工作流变化：安装校验依赖后运行 `python scripts/check_workflows.py` 和 `python scripts/test_workflows.py`，并在对应的 Actions 中确认真实运行。
+- 发布验收：`python scripts/verify_live.py --commit <完整提交SHA>`，等待 Pages 成功并比较线上 JSON。
 - 评分采集变化：`python scripts/update_scores.py --dry-run`，只访问来源并打印差异，不写文件。要实际写入就去掉 `--dry-run`，之后再跑 `check_data.py`，确认差异只涉及评分、人数、Steam 价格和更新时间。
 - 月度电影海报匹配、筛选或缩放变化：`python scripts/test_movie_posters.py`，使用模拟响应。需要核对实际下载时，再按 §6 手动试跑工作流。
-- 前两项都要联网。网络阻断或源站拦截要逐条复核，不要把网络失败当成图片坏了，也不要因此删条目。普通界面调整不需要刷新评分。
+- 图片检查与评分采集要联网。网络阻断或源站拦截要逐条复核，不要把网络失败当成图片坏了，也不要因此删条目。普通界面调整不需要刷新评分。
 
 样式和交互至少看 1280px 桌面和 390px 手机，必要时补 320px；两个类别、三个月份都要看。重点看长标题、未评分、链接点击范围、快速切换、刷新后偏好恢复、页面高度和减弱动画设置。
 
@@ -478,7 +504,7 @@ Python 脚本通常只用标准库，建议 Python 3.12（与 Actions 一致）�
 - 从本机副本推送前 `git fetch origin`，看远端有没有每日机器人或另一位 agent 的新提交；有就 `git merge` 接上，解决冲突后再推。
 - 不要强推、`reset --hard`，也不要用旧 JSON 覆盖机器人刚写入的数据。需要旧实现时用 git 历史查看。
 - 没有实际变化不做空提交，也不为了留痕改 `updated`。
-- 发布算完成的标准：Pages 部署的 commit 就是刚推的那个，并且线上 `index.html`（加查询参数避开缓存）里能看到新内容。只看推送成功或 Actions 绿勾不能说已经上线；没在真实页面上看过，不能说视觉已经验收。
+- 发布算完成的标准：`verify_live.py` 确认目标 commit 的 Pages 为 `built`，且线上两份 JSON 与该 commit 的正式数据一致；随后在线上 `index.html`（加查询参数避开缓存）检查实际内容。只看推送成功或 Actions 绿勾不能说已经上线；没在真实页面上看过，不能说视觉已经验收。
 - 2026-11-11 实测，Kimi GitHub 插件的 `push_files` 会把 Base64 当成普通文本写入，不能用于 JPG / PNG 等二进制文件。正常电影发布只提交 `candidates/publish.json`，由 `publish-selection.yml` 在云端把候选 JPEG 和正式 JSON 作为一个提交落库。后备手动工作流 `publish-movie-poster.yml` 仍可输入数字 `sid`，单独把候选海报移入 `img/`；使用后备通道时，只有海报移动成功后才能发布引用它的清单。
 - 修改 `.github/workflows/` 下的文件必须每次先取得用户明确授权，不当成常规发布内容顺带提交。Kimi GitHub 插件没有 `workflow` 权限，不能写入；通过已登录 GitHub 网页上传工作流也要每次先取得用户授权，不当成常规发布通道。
 
@@ -544,4 +570,4 @@ Python 脚本通常只用标准库，建议 Python 3.12（与 Actions 一致）�
 >
 > 网站是原生单页加两份 JSON，没有 npm 构建，只维护上月、本月、下月的游戏精选和内地院线电影。保持当前的月份目录页头、860px 共用栏宽、460×215 游戏封面、齐线衬线评分，以及手机触摸和可访问性规则。不要恢复旧视觉。
 >
-> 2026-12-02 起由 Kimi 完全负责，包括改动、验收和发布。月度名单只在用户明确要求时更新，不再有每月 1 日或 15 日定时任务。收到名单任务后，Kimi 手动运行 `monthly-prep.yml`，核对候选并只提交 `candidates/publish.json`，由 Actions 统一合并正式 JSON 和电影海报。Kimi 使用本机副本，发布前同步远端，避免覆盖每日机器人的新数据。按改动范围通过现有 GitHub Actions 或本机检查验证，样式改动看真实桌面和手机，配色或字体改动补移动端 WebKit。每日 Actions 会继续更新评分和 Steam 价格，所有写 `main` 的工作流共用互斥组，禁止强推和覆盖新数据。不要自行新建任何月度名单定时任务或扩大清单。
+> 2026-12-02 起由 Kimi 完全负责，包括改动、验收和发布。月度名单只在用户明确要求时更新，不再有每月 1 日或 15 日定时任务。收到名单任务后，Kimi 手动运行 `monthly-prep.yml`；游戏候选在 Wikipedia 失败时降级到 Steam，双源失败必须显式报错。Kimi 核对候选，更新同轮 `review.json` 和 `publish.json`，人工刷新 `base` 后再提交，避免旧清单覆盖每日新数据。Actions 统一合并正式 JSON 和电影海报，检查基准、避免重复 Pages 构建，并用 `verify_live.py` 核对线上数据。Kimi 使用本机副本，发布前同步远端；样式改动看真实桌面和手机，配色或字体改动补移动端 WebKit。每日 Actions 会继续更新评分和 Steam 价格，所有写 `main` 的工作流共用互斥组，禁止强推和覆盖新数据。不要自行新建任何月度名单定时任务或扩大清单。

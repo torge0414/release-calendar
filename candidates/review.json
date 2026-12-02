@@ -1,0 +1,165 @@
+{
+  "version": 1,
+  "reviewed_at": "2026-12-02",
+  "reviewer": "Kimi",
+  "mode": "manual",
+  "window": [
+    {"year": 2026, "month": 11},
+    {"year": 2026, "month": 12},
+    {"year": 2027, "month": 1}
+  ],
+  "preparation_run": 46866825636,
+  "publication_run": 46871970327,
+  "data_commit": "144110dddb527f5a9fbbdcf90bd3563c82fbb157",
+  "games": [
+    {
+      "title": "白银之城",
+      "decision": "add",
+      "reason": "虚幻引擎 5 开放世界侦探动作 RPG，符合大中型新 IP 范围。",
+      "sources": [
+        "https://store.playstation.com/zh-hans-hk/concept/10015692",
+        "https://www.elementagames.com/en-us/newsDetail/?id=14"
+      ]
+    },
+    {
+      "title": "无限大",
+      "decision": "add",
+      "reason": "都市开放世界 RPG，官方展示两座城市、探索与战斗系统；Steam 国区未开放，价格留空。",
+      "sources": [
+        "https://store.steampowered.com/app/4814120/",
+        "https://store.playstation.com/zh-hans-hk/concept/10009022",
+        "https://www.anantagame.com/fab/"
+      ]
+    },
+    {
+      "title": "密特罗德 绝境嗜生",
+      "decision": "add",
+      "reason": "任天堂第一方 2D 系列全新作品，2027-01-28，HKD 449。",
+      "sources": [
+        "https://ec.nintendo.com/HK/zh/titles/70010000135074",
+        "https://www.nintendo.com/hk/topics/article/1TrKPUnUJKUIw4N8NN8iXy"
+      ]
+    },
+    {
+      "title": "勇者斗恶龙怪物仙境4 枯木国的碧安卡与芙萝拉",
+      "decision": "update",
+      "reason": "换用当前 Steam 官方中文头图，尺寸 460×215。",
+      "sources": [
+        "https://store.steampowered.com/app/3681610/"
+      ]
+    },
+    {
+      "title": "雷曼：传奇再叙",
+      "decision": "update",
+      "reason": "Nintendo 港服已标价，补为 HKD 308。",
+      "sources": [
+        "https://ec.nintendo.com/HK/zh/titles/70010000111545"
+      ]
+    },
+    {
+      "title": "超级枪弹辩驳２×２",
+      "decision": "update",
+      "reason": "补 PS 香港入口；UTC 时间换算后仍为 2027-01-14，数字版未标价。",
+      "sources": [
+        "https://store.playstation.com/zh-hans-hk/concept/10016381",
+        "https://www.danganronpa.com/pages/2x2/cn/"
+      ]
+    },
+    {
+      "title": "STRANGER THAN HEAVEN",
+      "decision": "update",
+      "reason": "补 PS 香港入口与 HKD 468；保留发行商全球日期 2027-01-15。",
+      "sources": [
+        "https://store.playstation.com/zh-hans-hk/product/JP0177-PPSA34972_00-MAINGAME00000000",
+        "https://www.sega.co.jp/en/release/260608_3.html"
+      ]
+    },
+    {
+      "title": "Fate/EXTRA Record",
+      "decision": "update",
+      "reason": "补 PS 香港入口与 HKD 388；UTC 时间换算后仍为 2027-01-28。",
+      "sources": [
+        "https://store.playstation.com/zh-hant-hk/concept/10019493"
+      ]
+    },
+    {
+      "title": "战锤40000：黑暗异端",
+      "decision": "update",
+      "reason": "补 PS 香港入口，数字版未标价；保留全中文标题，避免页面显示时丢失系列名。",
+      "sources": [
+        "https://store.playstation.com/zh-hans-hk/concept/10014065",
+        "https://darkheresy.owlcat.games/"
+      ]
+    },
+    {
+      "title": "海岛大亨7",
+      "decision": "update",
+      "reason": "按 Steam 与 PS 官方信息改为 2027-01-28，并补 PS 现价 HKD 346.50。",
+      "sources": [
+        "https://store.steampowered.com/app/1853440/",
+        "https://store.playstation.com/zh-hans-hk/concept/10005193"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "title": "Witchbrook",
+      "decision": "exclude",
+      "reason": "独立生活模拟项目，现有官方资料不足以确认符合本清单的大中型重点项目口径。",
+      "sources": [
+        "https://store.steampowered.com/app/1846700/"
+      ]
+    },
+    {
+      "title": "Armatus",
+      "decision": "exclude",
+      "reason": "第三人称 roguelite 射击新 IP，当前重点项目规模依据不足。",
+      "sources": [
+        "https://store.steampowered.com/app/3660710/"
+      ]
+    },
+    {
+      "title": "Forza Horizon 6 (PS5)",
+      "decision": "exclude",
+      "reason": "原作已于 2026-05 发售，本次属于旧作换平台；首个扩展的名称与内容规模尚未公开。",
+      "sources": [
+        "https://forza.net/news/forza-horizon-6-pre-order-ps5"
+      ]
+    },
+    {
+      "title": "Titan Quest II",
+      "decision": "exclude",
+      "reason": "2025 年已抢先体验，1.0 不作为首次发售。",
+      "sources": [
+        "https://thqnordic.com/news/a-special-delivery-from-hermes-titan-quest-ii-launches-january-2027-on-pc-and-consoles"
+      ]
+    },
+    {
+      "title": "Final Fantasy XIV: Evercold",
+      "decision": "defer",
+      "reason": "只有 2027 年 1 月窗口，没有确切日期，不猜填。",
+      "sources": [
+        "https://press.it.square-enix.com/en-GB/SQUARE-ENIX-ANNOUNCES-EVERCOLD-LATEST-FINAL-FANTASY-XIV-EXPANSION-SET-"
+      ]
+    },
+    {
+      "title": "Attack on Titan 3",
+      "decision": "defer",
+      "reason": "维持此前暂不收、等待用户决定的要求。",
+      "sources": [
+        "https://store.steampowered.com/app/2916700/"
+      ]
+    },
+    {
+      "title": "Professor Layton and the New World of Steam",
+      "decision": "defer",
+      "reason": "维持此前暂不收、等待用户决定的要求，不因例行整理擅自加入。",
+      "sources": []
+    }
+  ],
+  "movies": {
+    "decision": "unchanged",
+    "reason": "12 月五部现有影片日期与热度仍过线，1 月无新增过线影片，上月不改。",
+    "poster_source": "existing"
+  }
+}

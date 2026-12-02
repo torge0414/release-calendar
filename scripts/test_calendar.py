@@ -39,6 +39,26 @@ class CalendarTests(unittest.TestCase):
     def test_published_proposal(self):
         self.assertEqual(check_data.validate(ROOT,False),[])
 
+class ImageSourceTests(unittest.TestCase):
+    def response(self, content, content_type):
+        from unittest.mock import MagicMock
+        response = MagicMock()
+        response.headers = {'Content-Type': content_type}
+        response.read.return_value = content
+        response.__enter__.return_value = response
+        response.__exit__.return_value = False
+        return response
+
+    def test_jpeg_magic_is_accepted_with_octet_stream_mime(self):
+        response = self.response(b'\xff\xd8\xff\xe0' + bytes(28), 'application/octet-stream')
+        with patch.object(check_data, 'urlopen', return_value=response):
+            self.assertTrue(check_data.check_image('https://example.com/image.jpg'))
+
+    def test_image_mime_does_not_accept_non_image_content(self):
+        response = self.response(b'not an image', 'image/jpeg')
+        with patch.object(check_data, 'urlopen', return_value=response):
+            self.assertFalse(check_data.check_image('https://example.com/not-image'))
+
 class SteamPriceTests(unittest.TestCase):
     def package(self,apps=(2054970,2593290),currency='CNY',final=24800):
         return json.dumps({'1686522':{'success':True,'data':{'apps':[{'id':value} for value in apps],'price':{'currency':currency,'final':final}}}})

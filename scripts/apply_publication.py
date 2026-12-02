@@ -1,8 +1,10 @@
 """Apply candidates/publish.json atomically to the two public calendars.
 
-The manifest contains complete entries, not model-generated rewrites of the public
-JSON files. Movie posters move from candidates/posters/ only after the complete
-result passes check_data.validate() in an isolated staging directory.
+The manifest contains complete entries and base SHA-256 hashes of the formal JSON.
+Actual changes require those hashes to match the current files so stale manifests
+cannot overwrite newer daily scores or prices. Idempotent reruns remain valid.
+Movie posters move from candidates/posters/ only after the complete result passes
+check_data.validate() in an isolated staging directory.
 """
 from __future__ import annotations
 
@@ -10,9 +12,11 @@ import argparse
 import copy
 from dataclasses import dataclass
 from datetime import date
+import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import sys
 import tempfile
@@ -46,6 +50,28 @@ def read_json(path: Path):
         raise PublicationError(f"invalid JSON in {path}: {exc}") from exc
 
 
+def manifest_base(root: Path) -> dict[str, str]:
+    return {
+        "releases_sha256": hashlib.sha256((root / "releases.json").read_bytes()).hexdigest(),
+        "movies_sha256": hashlib.sha256((root / "movies.json").read_bytes()).hexdigest(),
+    }
+
+
+def validate_manifest_base(manifest: dict, root: Path, changed: bool) -> None:
+    if not changed:
+        return
+    base = manifest.get("base")
+    if base is None:
+        raise PublicationError("manifest base is required when publication changes data")
+    expected_keys = {"releases_sha256", "movies_sha256"}
+    if not isinstance(base, dict) or set(base) != expected_keys:
+        raise PublicationError("manifest base must contain releases_sha256 and movies_sha256")
+    if any(not isinstance(value, str) or not re.fullmatch(r"[0-9a-f]{64}", value) for value in base.values()):
+        raise PublicationError("manifest base hashes must be lowercase SHA-256 hex")
+    if base != manifest_base(root):
+        raise PublicationError("manifest base is stale; regenerate it from the latest main")
+
+
 def identity(kind: str, item: dict) -> str:
     field = SPECS[kind]["id"]
     value = item.get(field)
@@ -60,7 +86,7 @@ def identity(kind: str, item: dict) -> str:
 def parse_manifest(manifest) -> dict[str, dict[str, list]]:
     if not isinstance(manifest, dict) or type(manifest.get("version")) is not int or manifest["version"] != 1:
         raise PublicationError("manifest version must be integer 1")
-    unknown = set(manifest) - {"version", *SPECS}
+    unknown = set(manifest) - {"version", "base", *SPECS}
     if unknown:
         raise PublicationError(f"unknown manifest section(s): {', '.join(sorted(unknown))}")
     parsed = {}
@@ -146,7 +172,8 @@ def cleared_manifest() -> str:
 def apply(root: Path = ROOT, manifest_path: Path | None = None, clear_manifest: bool = False) -> Result:
     root = root.resolve()
     manifest_path = manifest_path or root / "candidates" / "publish.json"
-    operations = parse_manifest(read_json(manifest_path))
+    manifest = read_json(manifest_path)
+    operations = parse_manifest(manifest)
 
     original = {kind: read_json(root / spec["file"]) for kind, spec in SPECS.items()}
     existing_errors = check_data.validate(root, False)
@@ -209,11 +236,12 @@ def apply(root: Path = ROOT, manifest_path: Path | None = None, clear_manifest: 
             group[spec["key"]].sort(key=lambda item: item["date"])
         data["groups"] = groups
 
-    validate_result(root, datasets, posters)
     changed_data = {
         kind: datasets[spec["file"]] != original[kind]
         for kind, spec in SPECS.items()
     }
+    validate_manifest_base(manifest, root, any(changed_data.values()) or bool(posters))
+    validate_result(root, datasets, posters)
     empty_manifest = cleared_manifest()
     manifest_changed = clear_manifest and manifest_path.read_text(encoding="utf-8") != empty_manifest
     if not any(changed_data.values()) and not posters and not manifest_changed:

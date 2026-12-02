@@ -7,6 +7,7 @@ import unittest
 
 import apply_publication
 import check_data
+import refresh_publication_base
 
 
 class PublicationTests(unittest.TestCase):
@@ -63,12 +64,16 @@ class PublicationTests(unittest.TestCase):
         return {**common, "mc": 80,
                 "plats": [{"key": "steam", "url": f"https://store.steampowered.com/app/{identity}/"}]}
 
-    def publish(self, movies=None, games=None, remove_movies=None, remove_games=None):
+    def publish(self, movies=None, games=None, remove_movies=None, remove_games=None, base="current"):
         manifest = {
             "version": 1,
             "movies": {"upsert": movies or [], "remove": remove_movies or []},
             "games": {"upsert": games or [], "remove": remove_games or []},
         }
+        if base == "current":
+            manifest["base"] = apply_publication.manifest_base(self.root)
+        elif base is not None:
+            manifest["base"] = base
         self.manifest.write_text(json.dumps(manifest, ensure_ascii=False), encoding="utf-8")
         return apply_publication.apply(self.root)
 
@@ -184,6 +189,44 @@ class PublicationTests(unittest.TestCase):
         renamed = self.entry("games", 301, "新名字", 12)
         self.publish(games=[renamed], remove_games=["旧游戏"])
         self.assertEqual([item["title"] for item in self.items("games")], ["新名字"])
+
+    def test_missing_base_rejected_when_changes_are_needed(self):
+        self.assert_rejected("base is required", games=[self.entry("games", 301, "新游戏", 2)], base=None)
+
+    def test_stale_base_rejected_without_writes(self):
+        stale = {"releases_sha256": "0" * 64, "movies_sha256": "0" * 64}
+        self.assert_rejected("base is stale", games=[self.entry("games", 301, "新游戏", 2)], base=stale)
+
+    def test_same_manifest_is_idempotent_even_after_its_base_ages(self):
+        self.publish(games=[self.entry("games", 301, "新游戏", 2)])
+        before = self.snapshot()
+        result = apply_publication.apply(self.root)
+        self.assertEqual(result, apply_publication.Result(False, 0, 0))
+        self.assertEqual(self.snapshot(), before)
+
+    def test_refresh_base_preserves_operations_and_updates_hashes(self):
+        game = self.entry("games", 301, "新游戏", 2)
+        manifest = {
+            "version": 1,
+            "base": {"releases_sha256": "0" * 64, "movies_sha256": "0" * 64},
+            "games": {"upsert": [game], "remove": []},
+            "movies": {"upsert": [], "remove": []},
+        }
+        self.manifest.write_text(json.dumps(manifest, ensure_ascii=False), encoding="utf-8")
+        base = refresh_publication_base.refresh(self.root, self.manifest)
+        self.assertEqual(base, apply_publication.manifest_base(self.root))
+        refreshed = json.loads(self.manifest.read_text(encoding="utf-8"))
+        self.assertEqual(refreshed["games"]["upsert"], [game])
+        self.assertEqual(refreshed["base"], base)
+
+    def test_refresh_base_rejects_empty_manifest(self):
+        self.manifest.write_text(json.dumps({
+            "version": 1,
+            "games": {"upsert": [], "remove": []},
+            "movies": {"upsert": [], "remove": []},
+        }), encoding="utf-8")
+        with self.assertRaisesRegex(apply_publication.PublicationError, "no operations"):
+            refresh_publication_base.refresh(self.root, self.manifest)
 
 
 if __name__ == "__main__":

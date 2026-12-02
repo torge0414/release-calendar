@@ -21,9 +21,8 @@ def check_image(url: str) -> bool:
             "Range": "bytes=0-31",
         })
         with urlopen(request, timeout=20) as response:
-            content_type = response.headers.get("Content-Type", "").lower()
             start = response.read(32)
-        return content_type.startswith("image/") and start.startswith(IMAGE_MAGIC)
+        return start.startswith(IMAGE_MAGIC)
     except (HTTPError, URLError, TimeoutError):
         return False
 

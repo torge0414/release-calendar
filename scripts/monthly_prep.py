@@ -1,7 +1,7 @@
 """Monthly preparation: roll the three-month window and collect candidate data.
 
-Runs in GitHub Actions on the 1st and 15th of each month (00:05 Beijing), before the
-curation task. It only does deterministic work and never chooses titles:
+Runs manually in GitHub Actions when the user requests a monthly-list update.
+It only does deterministic work and never chooses titles:
 
 1. Roll releases.json and movies.json to the new window
    (previous, current, next month). Groups that leave the window are dropped,
@@ -11,15 +11,17 @@ curation task. It only does deterministic work and never chooses titles:
      details for titles inside the window, and posters for titles that pass the
      heat line. TMDB posters are ranked by language and fit to the 2:3 frame.
      Missing posters and download failures are recorded with the candidates.
-   - games: Wikipedia "List of video games released in <year>" (date, title,
-     platforms, type such as new / remaster / port, genre, developer, publisher).
-Every source is optional: a failure is recorded in "errors" and the rest go on.
+   - games: Wikipedia "List of video games released in <year>", with Steam's
+     official upcoming-release list filling any years that Wikipedia fails to provide.
+Individual source failures are recorded in "errors". Empty game candidates after
+Wikipedia and Steam failures are fatal so they cannot look like a successful run.
 Standard library only except Pillow for lossless-ratio poster resizing in Actions.
 """
 from __future__ import annotations
 
 import argparse
 from datetime import date, datetime, timedelta, timezone
+from html import unescape
 from html.parser import HTMLParser
 from io import BytesIO
 import json
@@ -32,6 +34,8 @@ from unicodedata import normalize
 from urllib.error import HTTPError, URLError
 from urllib.parse import quote, urlencode
 from urllib.request import Request, urlopen
+
+from check_candidates import candidate_errors, candidate_warnings
 
 ROOT = Path(__file__).resolve().parents[1]
 CAND = ROOT / "candidates"
@@ -372,9 +376,67 @@ def collect_movies(months, errors) -> list[dict]:
 
 # ---------- 2b. 游戏 ----------
 
-def collect_games(months, errors) -> list[dict]:
+STEAM_MAX_PAGES = 20
+
+
+def steam_rows(page: str) -> list[dict]:
+    rows = []
+    for match in re.finditer(r'<a\b[^>]*data-ds-appid="(\d+)"[^>]*>.*?</a>', page, re.S):
+        appid, row = match.group(1), match.group(0)
+        title = re.search(r'<span class="title">(.*?)</span>', row, re.S)
+        released = re.search(r'<div class="search_released[^"]*">(.*?)</div>', row, re.S)
+        if not title or not released:
+            continue
+        clean = lambda value: unescape(re.sub(r"<[^>]+>", "", value)).strip()
+        try:
+            day = datetime.strptime(clean(released.group(1)), "%b %d, %Y").date()
+        except ValueError:
+            continue
+        rows.append({"appid": appid, "title": clean(title.group(1)), "released": day})
+    return rows
+
+
+def collect_steam_games(months, errors) -> list[dict]:
     window = {(y, m) for y, m in months}
-    out = []
+    last_month = max(window)
+    out, seen = [], set()
+    for start in range(0, STEAM_MAX_PAGES * 100, 100):
+        params = {"query": "", "start": start, "count": 100, "filter": "comingsoon",
+                  "sort_by": "Released_ASC", "l": "english", "cc": "us"}
+        url = "https://store.steampowered.com/search/results/?" + urlencode(params)
+        try:
+            page = fetch(url)
+            rows = steam_rows(page)
+        except (HTTPError, URLError, TimeoutError, ValueError) as exc:
+            errors.append(f"steam upcoming: {exc}")
+            break
+        row_count = len(re.findall(r'<a\b[^>]*data-ds-appid="\d+"[^>]*>', page, re.S))
+        if not rows:
+            errors.append("steam upcoming: no valid release rows")
+            break
+        for row in rows:
+            released = row["released"]
+            if (released.year, released.month) > last_month:
+                return out
+            if (released.year, released.month) not in window or row["appid"] in seen:
+                continue
+            seen.add(row["appid"])
+            out.append({"year": released.year, "month": released.month, "day": released.day,
+                        "title": row["title"], "platforms": "Steam", "type": "store listing",
+                        "genre": "", "developer": "", "publisher": "", "source": "steam",
+                        "steam_appid": row["appid"],
+                        "url": f"https://store.steampowered.com/app/{row['appid']}/"})
+        if row_count < 100:
+            break
+    else:
+        errors.append("steam upcoming: pagination cap reached")
+    return out
+
+
+def collect_games(months, errors) -> tuple[list[dict], dict]:
+    window = {(y, m) for y, m in months}
+    out, failed_years = [], []
+    status = {"primary": "wikipedia", "fallback": "steam", "fallback_used": False}
     for year in sorted({y for y, _ in months}):
         try:
             for r in wiki_rows(f"List of video games released in {year}"):
@@ -387,8 +449,18 @@ def collect_games(months, errors) -> list[dict]:
                 out.append({"year": year, "month": month, "day": day_of(c[0]), "title": c[1], "platforms": c[2],
                             "type": c[3], "genre": c[4], "developer": c[5], "publisher": c[6]})
         except (HTTPError, URLError, TimeoutError, ValueError) as exc:
+            failed_years.append(year)
             errors.append(f"wikipedia games {year}: {exc}")
-    return out
+    if failed_years:
+        status["fallback_used"] = True
+        status["fallback_years"] = failed_years
+        seen = {(poster_title_key(item["title"]), item["year"], item["month"], item["day"]) for item in out}
+        for item in collect_steam_games(months, errors):
+            key = (poster_title_key(item["title"]), item["year"], item["month"], item["day"])
+            if key not in seen:
+                out.append(item)
+                seen.add(key)
+    return out, status
 
 
 def verify_tmdb(sids: list[str]) -> int:
@@ -439,15 +511,23 @@ def main() -> int:
     for old in (CAND / "posters").glob("*.jpg") if (CAND / "posters").exists() else []:
         old.unlink()
     errors: list[str] = []
+    games, game_sources = collect_games(months, errors)
     result = {"generated_at": datetime.now(BJ).strftime("%Y-%m-%d %H:%M:%S"),
+              "run_id": int(os.environ["GITHUB_RUN_ID"]) if os.environ.get("GITHUB_RUN_ID") else None,
               "window": [{"year": y, "month": m} for y, m in months],
               "movies": collect_movies(months, errors),
-              "games": collect_games(months, errors),
+              "games": games,
+              "source_status": {"games": game_sources},
               "errors": errors}
     (CAND / "latest.json").write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps({"movies": len(result["movies"]),
                       "games": len(result["games"]), "errors": errors}, ensure_ascii=False, indent=1))
-    return 0
+    for warning in candidate_warnings(result):
+        print("::warning::" + warning)
+    health_errors = candidate_errors(result)
+    for error in health_errors:
+        print("::error::" + error)
+    return int(bool(health_errors))
 
 
 if __name__ == "__main__":
