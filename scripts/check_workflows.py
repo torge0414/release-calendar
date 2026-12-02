@@ -44,6 +44,9 @@ def validate_document(path: Path, document: dict) -> list[str]:
         paths = triggers.get("push", {}).get("paths") if isinstance(triggers, dict) else None
         if paths != ["candidates/publish.json"]:
             errors.append(f"{path.name}: push must only listen to candidates/publish.json")
+        for text in strings(jobs):
+            if "pages/builds" in text and re.search(r"\|\s*\.id\b", text):
+                errors.append(f"{path.name}: Pages dedup must use the build URL, not the absent id field")
     for job_name, job in jobs.items():
         steps = job.get("steps") if isinstance(job, dict) else None
         if not isinstance(steps, list):

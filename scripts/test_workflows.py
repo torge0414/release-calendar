@@ -43,6 +43,19 @@ class WorkflowRuleTests(unittest.TestCase):
         }
         self.assertEqual(check_workflows.validate_document(Path("daily-scores.yml"), document), [])
 
+    def publish_document(self, field):
+        return {
+            "on": {"push": {"paths": ["candidates/publish.json"]}},
+            "jobs": {"publish": {"steps": [{"run": f"gh api repos/example/pages/builds | .{field}"}]}},
+        }
+
+    def test_pages_dedup_uses_url(self):
+        self.assertEqual(check_workflows.validate_document(Path("publish-selection.yml"), self.publish_document("url")), [])
+
+    def test_pages_dedup_rejects_absent_id_field(self):
+        errors = check_workflows.validate_document(Path("publish-selection.yml"), self.publish_document("id"))
+        self.assertIn("absent id field", errors[0])
+
 
 if __name__ == "__main__":
     unittest.main()

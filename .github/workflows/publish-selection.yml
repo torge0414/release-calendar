@@ -75,7 +75,7 @@ jobs:
         # A user push may already have started one, so do not duplicate it.
         run: |
           set -euo pipefail
-          existing=$(gh api "repos/${{ github.repository }}/pages/builds?per_page=30" --jq ".[] | select(.commit == \"$EXPECTED_COMMIT\" and (.status == \"built\" or .status == \"building\" or .status == \"queued\")) | .id")
+          existing=$(gh api "repos/${{ github.repository }}/pages/builds?per_page=30" --jq ".[] | select(.commit == \"$EXPECTED_COMMIT\" and (.status == \"built\" or .status == \"building\" or .status == \"queued\")) | .url")
           if [ -n "$existing" ]; then
             echo "Pages build already exists for $EXPECTED_COMMIT"
           else
