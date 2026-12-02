@@ -117,6 +117,8 @@
 | SONIC PICO PARK | 多人合作解谜联动小品，不因索尼克授权自动入选 | [Steam 4304060](https://store.steampowered.com/app/4304060/) |
 | 暗影之路／Shadow of the Road | 官方介绍支持剧情驱动的独立回合制 RPG，但当前规模依据不足且未获用户指定，暂不收录 | [Steam 1173980](https://store.steampowered.com/app/1173980/) |
 | Clive Barker's Hellraiser: Revival | 2026-10-07 用户决定剔除（提交 `3944245`）：知名度来自恐怖电影 IP，不是知名游戏系列；体量未公开，与 Remothered 同属影视授权恐怖衍生作 | [Steam 1551980](https://store.steampowered.com/app/1551980/) |
+| Witchbrook（巫奇魔法学院） | 2026-12-02 复审：独立生活模拟项目，官方介绍尚不足以确认符合本清单的大中型重点项目口径；不因高愿望单或全平台发行自动收录 | [Steam 1846700](https://store.steampowered.com/app/1846700/) |
+| Armatus | 2026-12-02 复审：第三人称 roguelite 射击新 IP，当前重点项目规模依据不足，暂不收录，不臆测预算 | [Steam 3660710](https://store.steampowered.com/app/3660710/) |
 
 2026-10-07 用户补充确认：知名 IP 的衍生作（如 Hot Wheels、星球大战：银河赛车手、恶魔城、空之轨迹 2）仍按既有编辑判断保留，只剔除 Hellraiser。10 月清单由 12 款减为 11 款。
 
@@ -141,6 +143,14 @@
 - 本月 3 款日期不变：时之笛 11-05、足球经理27 11-10、GTA VI 11-19（已进厂压盘，官方口径不再延期）。下月 3 款 Steam 日期仍为 12-03（DQM 枯木国、Dawn of War IV、雷曼：传奇再叙）。
 - Attack on Titan 3 的 Steam 页面已上线（[Steam 2916700](https://store.steampowered.com/app/2916700/)，标 2026-12-09）；仍维持 11-01 的「暂不收、等用户决定」，不在月度任务里自行加入。
 - Professor Layton and the New World of Steam 在 Steam 仍无商店条目，维持暂不收。
+
+2026-12-02 月度整理（Kimi）：
+
+- 手动准备 run `46866825636`、统一发布 run `46871970327` 均成功，正式数据提交为 `144110d`。Wikipedia 游戏候选连续两轮返回 429，本轮 `games` 为空，因此按官方商店与发行商资料补查，没有绕过限制；豆瓣 `37522788` 的 404 不影响低热度候选判断。
+- 新增 **白银之城**（虚幻引擎 5 开放世界侦探动作 RPG，[PS 香港 10015692](https://store.playstation.com/zh-hans-hk/concept/10015692)，12-14 11:00 GMT+8）、**无限大**（都市开放世界 RPG，官方展示两座城市与探索、战斗系统，[Steam 4814120](https://store.steampowered.com/app/4814120/) / [PS 香港 10009022](https://store.playstation.com/zh-hans-hk/concept/10009022)，2027-01-15 18:00 GMT+8）和 **密特罗德 绝境嗜生**（任天堂第一方 2D 系列新作，[Nintendo 香港 70010000135074](https://ec.nintendo.com/HK/zh/titles/70010000135074)，2027-01-28，HKD 449）。《无限大》Steam 国区未开放，保留全球日期与港服入口，Steam 价格留空，不伪写国区免费价格。
+- 《雷曼：传奇再叙》Nintendo 港服补为 HKD 308；《海岛大亨7》按 Steam 与 PS 官方日期改为 2027-01-28，并补 PS 现价 HKD 346.50；DQM 换用当前 Steam 官方中文头图。《超级枪弹辩驳２×２》《STRANGER THAN HEAVEN》《Fate/EXTRA Record》《战锤40000：黑暗异端》补充已核实的 PS 入口，其中 Stranger / Fate 分别为 HKD 468 / 388，另外两款未标价。
+- 电影保留 12 月现有五部，日期与热度仍过线；1 月无新增过线影片，上月游戏和电影均未改动，正式电影海报沿用 `existing`，本轮没有电影海报发布。
+- 不加入：Forza Horizon 6 的 PS5 版属于 2026-05 已发售作品的移植；其首个扩展仅公布日期，名称与新内容规模未公开，暂不判断。Titan Quest II 已于 2025 年抢先体验，按既有口径不把 1.0 当成首次发售。FFXIV: Evercold 只有 2027 年 1 月窗口，没有确切日期，不猜填。Witchbrook 与 Armatus 按上表暂不收录。Attack on Titan 3、Professor Layton and the New World of Steam 维持此前「暂不收、等用户决定」，未因本次例行整理擅自加入。
 
 ## 4A. 电影收录口径
 
