@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-01 14:30:04",
+ "generated_at": "2026-12-02 19:00:31",
  "window": [
   {
    "year": 2026,
@@ -20,9 +20,9 @@
    "title": "沙丘2",
    "list": "movie_soon",
    "release_hint": "03.08",
-   "wish": 135273,
+   "wish": 135462,
    "score": 8.1,
-   "votes": 565298,
+   "votes": 565464,
    "pubdate": "2024-03-08(中国大陆)",
    "mainland_date": "2024-03-08",
    "year": "2024",
@@ -50,7 +50,7 @@
     "赞达亚",
     "丽贝卡·弗格森"
    ],
-   "comments": 196183,
+   "comments": 196223,
    "null_rating_reason": "",
    "in_window": false,
    "heat_ok": true
@@ -60,9 +60,9 @@
    "title": "目击者约瑟芬",
    "list": "movie_soon",
    "release_hint": "12.04",
-   "wish": 7705,
+   "wish": 11055,
    "score": 8.3,
-   "votes": 848,
+   "votes": 903,
    "pubdate": "2026-12-04(中国大陆)",
    "mainland_date": "2026-12-04",
    "year": "2026",
@@ -88,33 +88,21 @@
     "嘉玛·陈",
     "梅森·里夫斯"
    ],
-   "comments": 423,
+   "comments": 444,
    "null_rating_reason": "",
    "in_window": true,
    "heat_ok": true,
-   "poster_gallery": {
-    "tmdb_id": 1299329,
-    "page_url": "https://www.themoviedb.org/movie/1299329/images/posters",
-    "status": "ready",
-    "image_url": "https://image.tmdb.org/t/p/original/3Of5Qe3PtNjHxePiy1sKCuCAoJ6.jpg",
-    "language": "zh",
-    "original_width": 2000,
-    "original_height": 2999,
-    "width": 600,
-    "height": 900,
-    "download_failures": []
-   },
-   "poster_file": "candidates/posters/movie_36963105.jpg",
-   "poster_source": "tmdb"
+   "poster_file": "img/movie_36963105.jpg",
+   "poster_source": "existing"
   },
   {
    "sid": "36778103",
    "title": "悲惨世界",
    "list": "movie_soon",
    "release_hint": "12.04",
-   "wish": 5106,
+   "wish": 5990,
    "score": 8.3,
-   "votes": 1982,
+   "votes": 2041,
    "pubdate": "2026-12-04(中国大陆)",
    "mainland_date": "2026-12-04",
    "year": "2026",
@@ -135,33 +123,21 @@
     "塔哈·拉希姆",
     "卡米尔·科坦"
    ],
-   "comments": 1245,
+   "comments": 1270,
    "null_rating_reason": "",
    "in_window": true,
    "heat_ok": true,
-   "poster_gallery": {
-    "tmdb_id": 1241803,
-    "page_url": "https://www.themoviedb.org/movie/1241803/images/posters",
-    "status": "ready",
-    "image_url": "https://image.tmdb.org/t/p/original/4BXPzuodW6MLFbd8WCUugwGnRFW.jpg",
-    "language": "zh",
-    "original_width": 2000,
-    "original_height": 3000,
-    "width": 600,
-    "height": 900,
-    "download_failures": []
-   },
-   "poster_file": "candidates/posters/movie_36778103.jpg",
-   "poster_source": "tmdb"
+   "poster_file": "img/movie_36778103.jpg",
+   "poster_source": "existing"
   },
   {
    "sid": "36886420",
    "title": "蛛楼",
    "list": "movie_soon",
    "release_hint": "12.04",
-   "wish": 1982,
+   "wish": 2064,
    "score": 6.4,
-   "votes": 2449,
+   "votes": 2534,
    "pubdate": "2026-12-04(中国大陆)",
    "mainland_date": "2026-12-04",
    "year": "2026",
@@ -188,7 +164,7 @@
     "加里·安东尼·斯坦内特",
     "埃琳娜·桑兹"
    ],
-   "comments": 1474,
+   "comments": 1519,
    "null_rating_reason": "",
    "in_window": true,
    "heat_ok": false
@@ -198,7 +174,7 @@
    "title": "余生有你",
    "list": "movie_soon",
    "release_hint": "12.04",
-   "wish": 205,
+   "wish": 232,
    "score": 0,
    "votes": 0,
    "pubdate": "2026-12-04(中国大陆)",
@@ -225,7 +201,7 @@
     "黄璐",
     "李虹辰"
    ],
-   "comments": 6,
+   "comments": 16,
    "null_rating_reason": "尚未上映",
    "in_window": true,
    "heat_ok": false
@@ -235,9 +211,9 @@
    "title": "编个丈夫",
    "list": "movie_soon",
    "release_hint": "12.05",
-   "wish": 10357,
+   "wish": 10990,
    "score": 7.4,
-   "votes": 3388,
+   "votes": 4048,
    "pubdate": "2026-12-05(中国大陆)",
    "mainland_date": "2026-12-05",
    "year": "2026",
@@ -268,33 +244,21 @@
     "亚历山大·斯卡斯加德",
     "伊丽莎白·德比齐"
    ],
-   "comments": 1484,
+   "comments": 1934,
    "null_rating_reason": "",
    "in_window": true,
    "heat_ok": true,
-   "poster_gallery": {
-    "tmdb_id": 1195803,
-    "page_url": "https://www.themoviedb.org/movie/1195803/images/posters",
-    "status": "ready",
-    "image_url": "https://image.tmdb.org/t/p/original/2cmkk84vXmcQWtjAurvHuvgD53Z.jpg",
-    "language": "zh",
-    "original_width": 2000,
-    "original_height": 3000,
-    "width": 600,
-    "height": 900,
-    "download_failures": []
-   },
-   "poster_file": "candidates/posters/movie_36618556.jpg",
-   "poster_source": "tmdb"
+   "poster_file": "img/movie_36618556.jpg",
+   "poster_source": "existing"
   },
   {
    "sid": "36208896",
    "title": "火拼",
    "list": "movie_soon",
    "release_hint": "02.10",
-   "wish": 1790,
-   "score": 6,
-   "votes": 4155,
+   "wish": 1813,
+   "score": 6.0,
+   "votes": 4161,
    "pubdate": "2026-02-10(中国大陆网络)",
    "mainland_date": null,
    "year": "2026",
@@ -330,7 +294,7 @@
    "title": "喜欢了你一整个青春",
    "list": "movie_soon",
    "release_hint": "12.05",
-   "wish": 1398,
+   "wish": 1437,
    "score": 6.8,
    "votes": 982,
    "pubdate": "2026-12-05(中国大陆)",
@@ -365,7 +329,7 @@
    "title": "请不走的门神",
    "list": "movie_soon",
    "release_hint": "12.05",
-   "wish": 785,
+   "wish": 878,
    "score": 0,
    "votes": 0,
    "pubdate": "2026-12-05(中国大陆)",
@@ -393,7 +357,7 @@
     "赵轩瑩",
     "梁宗耀"
    ],
-   "comments": 8,
+   "comments": 29,
    "null_rating_reason": "暂无评分",
    "in_window": true,
    "heat_ok": false
@@ -403,7 +367,7 @@
    "title": "西游记之真假美猴王",
    "list": "movie_soon",
    "release_hint": "12.05",
-   "wish": 698,
+   "wish": 739,
    "score": 0,
    "votes": 0,
    "pubdate": "2026-12-05(中国大陆)",
@@ -437,7 +401,7 @@
    "title": "偷偷藏不住",
    "list": "movie_soon",
    "release_hint": "12.12",
-   "wish": 851,
+   "wish": 860,
    "score": 0,
    "votes": 0,
    "pubdate": "2026-12-12(中国大陆)",
@@ -473,7 +437,7 @@
    "title": "灰耳朵也是勇士",
    "list": "movie_soon",
    "release_hint": "12.12",
-   "wish": 42,
+   "wish": 50,
    "score": 0,
    "votes": 0,
    "pubdate": "2026-12-12(中国大陆)",
@@ -495,7 +459,7 @@
     "李康"
    ],
    "actors": [],
-   "comments": 4,
+   "comments": 5,
    "null_rating_reason": "尚未上映",
    "in_window": true,
    "heat_ok": false
@@ -505,7 +469,7 @@
    "title": "园长妈妈",
    "list": "movie_soon",
    "release_hint": "12.12",
-   "wish": 6,
+   "wish": 16,
    "score": 0,
    "votes": 0,
    "pubdate": "2026-12-12(中国大陆)",
@@ -537,7 +501,7 @@
    "title": "复仇者联盟5",
    "list": "movie_soon",
    "release_hint": "12.16",
-   "wish": 101875,
+   "wish": 103030,
    "score": 0,
    "votes": 0,
    "pubdate": "2026-12-16(中国大陆)",
@@ -572,7 +536,7 @@
     "克里斯·埃文斯",
     "克里斯·海姆斯沃斯"
    ],
-   "comments": 2020,
+   "comments": 2041,
    "null_rating_reason": "尚未上映",
    "in_window": true,
    "heat_ok": true,
@@ -584,7 +548,7 @@
    "title": "师生",
    "list": "movie_soon",
    "release_hint": "12.18",
-   "wish": 123,
+   "wish": 136,
    "score": 0,
    "votes": 0,
    "pubdate": "2026-12-18(中国大陆)",
@@ -616,7 +580,7 @@
    "title": "沙丘3",
    "list": "movie_soon",
    "release_hint": "12.31",
-   "wish": 86064,
+   "wish": 86842,
    "score": 0,
    "votes": 0,
    "pubdate": "2026-12-31(中国大陆)",
@@ -647,7 +611,7 @@
     "赞达亚",
     "杰森·莫玛"
    ],
-   "comments": 1398,
+   "comments": 1405,
    "null_rating_reason": "尚未上映",
    "in_window": true,
    "heat_ok": true,
@@ -659,7 +623,7 @@
    "title": "愤怒的小鸟3",
    "list": "movie_soon",
    "release_hint": "12.31",
-   "wish": 2782,
+   "wish": 2835,
    "score": 0,
    "votes": 0,
    "pubdate": "2026-12-31(中国大陆)",
@@ -698,7 +662,7 @@
    "title": "活久久",
    "list": "movie_soon",
    "release_hint": "12.31",
-   "wish": 648,
+   "wish": 678,
    "score": 0,
    "votes": 0,
    "pubdate": "2026-12-31(中国大陆)",
@@ -731,7 +695,7 @@
    "title": "狼牙行动",
    "list": "movie_soon",
    "release_hint": "12.31",
-   "wish": 198,
+   "wish": 205,
    "score": 0,
    "votes": 0,
    "pubdate": "2026-12-31(中国大陆)",
@@ -766,7 +730,7 @@
    "title": "花谢花又开",
    "list": "movie_soon",
    "release_hint": "12.31",
-   "wish": 17,
+   "wish": 22,
    "score": 0,
    "votes": 0,
    "pubdate": "2026-12-31(中国大陆)",
@@ -798,33 +762,9 @@
    "title": "我们的太空",
    "list": "movie_soon",
    "release_hint": "01.19",
-   "wish": 50,
-   "score": 0,
-   "votes": 0,
-   "pubdate": "2027-01-19(中国大陆)",
-   "mainland_date": "2027-01-19",
-   "year": "2026",
-   "original_title": "",
-   "aka": [],
-   "genres": [
-    "家庭",
-    "儿童",
-    "奇幻"
-   ],
-   "countries": [
-    "中国大陆"
-   ],
-   "directors": [
-    "王鲁娜"
-   ],
-   "actors": [
-    "林永健",
-    "保剑锋",
-    "巴德玛"
-   ],
-   "comments": 0,
-   "null_rating_reason": "暂无评分",
-   "in_window": true,
+   "wish": 57,
+   "score": null,
+   "votes": null,
    "heat_ok": false
   },
   {
@@ -832,7 +772,7 @@
    "title": "流浪地球3(上)",
    "list": "movie_soon",
    "release_hint": "02.06",
-   "wish": 105042,
+   "wish": 105141,
    "score": 0,
    "votes": 0,
    "pubdate": "2027-02-06(中国大陆)",
@@ -859,7 +799,7 @@
     "沈腾",
     "刘德华"
    ],
-   "comments": 4707,
+   "comments": 4710,
    "null_rating_reason": "尚未上映",
    "in_window": false,
    "heat_ok": true
@@ -871,7 +811,7 @@
    "release_hint": "11.27",
    "wish": null,
    "score": 7.7,
-   "votes": 45223,
+   "votes": 52101,
    "pubdate": "2026-11-27(中国大陆)",
    "mainland_date": "2026-11-27",
    "year": "2026",
@@ -895,7 +835,7 @@
     "娜奥米·阿基",
     "大卫·丹席克"
    ],
-   "comments": 18297,
+   "comments": 21028,
    "null_rating_reason": "",
    "in_window": true,
    "heat_ok": true,
@@ -909,7 +849,7 @@
    "release_hint": "11.20",
    "wish": null,
    "score": 6.3,
-   "votes": 41499,
+   "votes": 42694,
    "pubdate": "2026-11-20(中国大陆)",
    "mainland_date": "2026-11-20",
    "year": "2026",
@@ -935,7 +875,7 @@
     "杰西·普莱蒙",
     "拉尔夫·费因斯"
    ],
-   "comments": 19351,
+   "comments": 19860,
    "null_rating_reason": "",
    "in_window": true,
    "heat_ok": true,
@@ -949,7 +889,7 @@
    "release_hint": "11.27",
    "wish": null,
    "score": 6.9,
-   "votes": 6348,
+   "votes": 7057,
    "pubdate": "2026-11-27(中国大陆)",
    "mainland_date": "2026-11-27",
    "year": "2026",
@@ -977,7 +917,7 @@
     "拉什达·琼斯",
     "朱迪·福斯特"
    ],
-   "comments": 3276,
+   "comments": 3639,
    "null_rating_reason": "",
    "in_window": true,
    "heat_ok": true,
@@ -1003,7 +943,7 @@
    "release_hint": "11.06",
    "wish": null,
    "score": 8.6,
-   "votes": 26945,
+   "votes": 27543,
    "pubdate": "2026-11-06(中国大陆)",
    "mainland_date": "2026-11-06",
    "year": "2026",
@@ -1031,7 +971,7 @@
     "希拉莉·尼尔森",
     "金国威"
    ],
-   "comments": 11452,
+   "comments": 11703,
    "null_rating_reason": "",
    "in_window": true,
    "heat_ok": true,
@@ -1051,13 +991,49 @@
    "poster_source": "tmdb"
   },
   {
+   "sid": "37028707",
+   "title": "指尖谋杀",
+   "list": "movie_showing",
+   "release_hint": "11.28",
+   "wish": null,
+   "score": 6.5,
+   "votes": 1870,
+   "pubdate": "2026-11-28(中国大陆)",
+   "mainland_date": "2026-11-28",
+   "year": "2026",
+   "original_title": "",
+   "aka": [
+    "在她身后",
+    "Tag Her"
+   ],
+   "genres": [
+    "悬疑",
+    "犯罪"
+   ],
+   "countries": [
+    "中国大陆"
+   ],
+   "directors": [
+    "郭容非"
+   ],
+   "actors": [
+    "周依然",
+    "梁靖康",
+    "周放"
+   ],
+   "comments": 1096,
+   "null_rating_reason": "",
+   "in_window": true,
+   "heat_ok": false
+  },
+  {
    "sid": "36313679",
    "title": "时间里的爱人",
    "list": "movie_showing",
    "release_hint": "11.28",
    "wish": null,
    "score": 6.4,
-   "votes": 6659,
+   "votes": 6857,
    "pubdate": "2026-11-28(中国大陆)",
    "mainland_date": "2026-11-28",
    "year": "2024",
@@ -1082,48 +1058,12 @@
     "弗洛伦丝·皮尤",
     "格瑞斯·德兰妮"
    ],
-   "comments": 2876,
+   "comments": 2964,
    "null_rating_reason": "",
    "in_window": true,
    "heat_ok": true,
    "poster_file": "img/movie_36313679.jpg",
    "poster_source": "existing"
-  },
-  {
-   "sid": "37028707",
-   "title": "指尖谋杀",
-   "list": "movie_showing",
-   "release_hint": "11.28",
-   "wish": null,
-   "score": 0,
-   "votes": 0,
-   "pubdate": "2026-11-28(中国大陆)",
-   "mainland_date": "2026-11-28",
-   "year": "2026",
-   "original_title": "",
-   "aka": [
-    "在她身后",
-    "Tag Her"
-   ],
-   "genres": [
-    "悬疑",
-    "犯罪"
-   ],
-   "countries": [
-    "中国大陆"
-   ],
-   "directors": [
-    "郭容非"
-   ],
-   "actors": [
-    "周依然",
-    "梁靖康",
-    "周放"
-   ],
-   "comments": 1005,
-   "null_rating_reason": "暂无评分",
-   "in_window": true,
-   "heat_ok": false
   },
   {
    "sid": "36098322",
@@ -1157,7 +1097,43 @@
     "李沐风",
     "兰西雅"
    ],
-   "comments": 196,
+   "comments": 215,
+   "null_rating_reason": "暂无评分",
+   "in_window": true,
+   "heat_ok": false
+  },
+  {
+   "sid": "36754344",
+   "title": "乌龙镇",
+   "list": "movie_showing",
+   "release_hint": "11.28",
+   "wish": null,
+   "score": 0,
+   "votes": 0,
+   "pubdate": "2026-11-28(中国大陆)",
+   "mainland_date": "2026-11-28",
+   "year": "2025",
+   "original_title": "",
+   "aka": [
+    "Wulong Town"
+   ],
+   "genres": [
+    "剧情",
+    "喜剧",
+    "历史"
+   ],
+   "countries": [
+    "中国大陆"
+   ],
+   "directors": [
+    "阿年"
+   ],
+   "actors": [
+    "李梦",
+    "宇文秋实",
+    "赵燕国彰"
+   ],
+   "comments": 108,
    "null_rating_reason": "暂无评分",
    "in_window": true,
    "heat_ok": false
@@ -1169,7 +1145,7 @@
    "release_hint": "10.23",
    "wish": null,
    "score": 8.9,
-   "votes": 39721,
+   "votes": 39862,
    "skipped": "release month outside window",
    "heat_ok": true
   },
@@ -1206,43 +1182,7 @@
     "钟镇涛",
     "袁澧林"
    ],
-   "comments": 359,
-   "null_rating_reason": "暂无评分",
-   "in_window": true,
-   "heat_ok": false
-  },
-  {
-   "sid": "36754344",
-   "title": "乌龙镇",
-   "list": "movie_showing",
-   "release_hint": "11.28",
-   "wish": null,
-   "score": 0,
-   "votes": 0,
-   "pubdate": "2026-11-28(中国大陆)",
-   "mainland_date": "2026-11-28",
-   "year": "2025",
-   "original_title": "",
-   "aka": [
-    "Wulong Town"
-   ],
-   "genres": [
-    "剧情",
-    "喜剧",
-    "历史"
-   ],
-   "countries": [
-    "中国大陆"
-   ],
-   "directors": [
-    "阿年"
-   ],
-   "actors": [
-    "李梦",
-    "宇文秋实",
-    "赵燕国彰"
-   ],
-   "comments": 87,
+   "comments": 381,
    "null_rating_reason": "暂无评分",
    "in_window": true,
    "heat_ok": false
@@ -1276,42 +1216,7 @@
     "黄梦莹",
     "牛犇"
    ],
-   "comments": 210,
-   "null_rating_reason": "暂无评分",
-   "in_window": true,
-   "heat_ok": false
-  },
-  {
-   "sid": "36146246",
-   "title": "世界日出时",
-   "list": "movie_showing",
-   "release_hint": "11.28",
-   "wish": null,
-   "score": 0,
-   "votes": 0,
-   "pubdate": "2026-11-28(中国大陆)",
-   "mainland_date": "2026-11-28",
-   "year": "2025",
-   "original_title": "",
-   "aka": [
-    "All Quiet at Sunrise"
-   ],
-   "genres": [
-    "剧情",
-    "奇幻"
-   ],
-   "countries": [
-    "中国大陆"
-   ],
-   "directors": [
-    "祝新"
-   ],
-   "actors": [
-    "陈燕",
-    "王科",
-    "王音洁"
-   ],
-   "comments": 605,
+   "comments": 216,
    "null_rating_reason": "暂无评分",
    "in_window": true,
    "heat_ok": false
@@ -1343,7 +1248,7 @@
     "张大环",
     "龚隐雷"
    ],
-   "comments": 20,
+   "comments": 106,
    "null_rating_reason": "暂无评分",
    "in_window": true,
    "heat_ok": false
@@ -1355,7 +1260,7 @@
    "release_hint": "10.05",
    "wish": null,
    "score": 7.3,
-   "votes": 264560,
+   "votes": 265482,
    "skipped": "release month outside window",
    "heat_ok": true
   },
@@ -1394,10 +1299,21 @@
     "卡里姆·阿卜杜勒·阿齐兹",
     "莫妮卡·贝鲁奇"
    ],
-   "comments": 38,
+   "comments": 61,
    "null_rating_reason": "暂无评分",
    "in_window": true,
    "heat_ok": false
+  },
+  {
+   "sid": "36808876",
+   "title": "奥德赛",
+   "list": "movie_showing",
+   "release_hint": "08.14",
+   "wish": null,
+   "score": 8.6,
+   "votes": 605091,
+   "skipped": "release month outside window",
+   "heat_ok": true
   },
   {
    "sid": "35068655",
@@ -1406,7 +1322,7 @@
    "release_hint": "11.21",
    "wish": null,
    "score": 4.8,
-   "votes": 1537,
+   "votes": 1563,
    "pubdate": "2026-11-21(中国大陆)",
    "mainland_date": "2026-11-21",
    "year": "2026",
@@ -1431,7 +1347,7 @@
     "陈雨锶",
     "李梦"
    ],
-   "comments": 931,
+   "comments": 940,
    "null_rating_reason": "",
    "in_window": true,
    "heat_ok": false
@@ -1467,21 +1383,10 @@
     "俞智元",
     "李玉姬"
    ],
-   "comments": 2372,
+   "comments": 2556,
    "null_rating_reason": "暂无评分",
    "in_window": true,
    "heat_ok": false
-  },
-  {
-   "sid": "36808876",
-   "title": "奥德赛",
-   "list": "movie_showing",
-   "release_hint": "08.14",
-   "wish": null,
-   "score": 8.6,
-   "votes": 604278,
-   "skipped": "release month outside window",
-   "heat_ok": true
   },
   {
    "sid": "25798131",
@@ -1490,7 +1395,7 @@
    "release_hint": "10.30",
    "wish": null,
    "score": 7.8,
-   "votes": 279021,
+   "votes": 279105,
    "skipped": "release month outside window",
    "heat_ok": true
   },
@@ -1501,7 +1406,7 @@
    "release_hint": "11.07",
    "wish": null,
    "score": 5.9,
-   "votes": 6220,
+   "votes": 6241,
    "pubdate": "2026-11-07(中国大陆)",
    "mainland_date": "2026-11-07",
    "year": "2026",
@@ -1525,12 +1430,44 @@
     "杜光祎",
     "顾鑫"
    ],
-   "comments": 3485,
+   "comments": 3490,
    "null_rating_reason": "",
    "in_window": true,
    "heat_ok": true,
    "poster_file": "img/movie_37295792.jpg",
    "poster_source": "existing"
+  },
+  {
+   "sid": "37388286",
+   "title": "夫妻一场",
+   "list": "movie_showing",
+   "release_hint": "11.13",
+   "wish": null,
+   "score": 0,
+   "votes": 0,
+   "pubdate": "2026-11-13(中国大陆)",
+   "mainland_date": "2026-11-13",
+   "year": "2025",
+   "original_title": "",
+   "aka": [
+    "爱",
+    "For Better or Worse",
+    "A Love Relation"
+   ],
+   "genres": [
+    "纪录片"
+   ],
+   "countries": [
+    "中国大陆"
+   ],
+   "directors": [
+    "秦潇越"
+   ],
+   "actors": [],
+   "comments": 860,
+   "null_rating_reason": "暂无评分",
+   "in_window": true,
+   "heat_ok": false
   },
   {
    "sid": "35211934",
@@ -1539,7 +1476,7 @@
    "release_hint": "11.19",
    "wish": null,
    "score": 6.8,
-   "votes": 5181,
+   "votes": 5225,
    "pubdate": "2026-11-19(中国大陆)",
    "mainland_date": "2026-11-19",
    "year": "2025",
@@ -1562,12 +1499,47 @@
     "林依晨",
     "金士杰"
    ],
-   "comments": 2470,
+   "comments": 2488,
    "null_rating_reason": "",
    "in_window": true,
    "heat_ok": true,
    "poster_file": "img/movie_35211934.jpg",
    "poster_source": "existing"
+  },
+  {
+   "sid": "36146246",
+   "title": "世界日出时",
+   "list": "movie_showing",
+   "release_hint": "11.28",
+   "wish": null,
+   "score": 0,
+   "votes": 0,
+   "pubdate": "2026-11-28(中国大陆)",
+   "mainland_date": "2026-11-28",
+   "year": "2025",
+   "original_title": "",
+   "aka": [
+    "All Quiet at Sunrise"
+   ],
+   "genres": [
+    "剧情",
+    "奇幻"
+   ],
+   "countries": [
+    "中国大陆"
+   ],
+   "directors": [
+    "祝新"
+   ],
+   "actors": [
+    "陈燕",
+    "王科",
+    "王音洁"
+   ],
+   "comments": 609,
+   "null_rating_reason": "暂无评分",
+   "in_window": true,
+   "heat_ok": false
   },
   {
    "sid": "3001114",
@@ -1576,18 +1548,7 @@
    "release_hint": "10.22",
    "wish": null,
    "score": 7.7,
-   "votes": 793942,
-   "skipped": "release month outside window",
-   "heat_ok": true
-  },
-  {
-   "sid": "37344902",
-   "title": "小羊肖恩3：怪兽来袭",
-   "list": "movie_showing",
-   "release_hint": "10.24",
-   "wish": null,
-   "score": 8,
-   "votes": 9437,
+   "votes": 794334,
    "skipped": "release month outside window",
    "heat_ok": true
   },
@@ -1598,7 +1559,7 @@
    "release_hint": "11.07",
    "wish": null,
    "score": 5.8,
-   "votes": 7798,
+   "votes": 7842,
    "pubdate": "2026-11-07(中国大陆)",
    "mainland_date": "2026-11-07",
    "year": "2026",
@@ -1622,23 +1583,12 @@
     "文淇",
     "祖峰"
    ],
-   "comments": 4857,
+   "comments": 4874,
    "null_rating_reason": "",
    "in_window": true,
    "heat_ok": true,
    "poster_file": "img/movie_36424371.jpg",
    "poster_source": "existing"
-  },
-  {
-   "sid": "37388286",
-   "title": "夫妻一场",
-   "list": "movie_showing",
-   "release_hint": "11.13",
-   "wish": null,
-   "score": null,
-   "votes": null,
-   "skipped": "douban rate limit / detail cap",
-   "heat_ok": false
   },
   {
    "sid": "37450627",
@@ -1647,7 +1597,18 @@
    "release_hint": "07.24",
    "wish": null,
    "score": 7.6,
-   "votes": 313243,
+   "votes": 313665,
+   "skipped": "release month outside window",
+   "heat_ok": true
+  },
+  {
+   "sid": "37344902",
+   "title": "小羊肖恩3：怪兽来袭",
+   "list": "movie_showing",
+   "release_hint": "10.24",
+   "wish": null,
+   "score": 8.0,
+   "votes": 9489,
    "skipped": "release month outside window",
    "heat_ok": true
   },
@@ -1657,19 +1618,8 @@
    "list": "movie_showing",
    "release_hint": "11.06",
    "wish": null,
-   "score": 7.2,
-   "votes": 1835,
-   "skipped": "douban rate limit / detail cap",
-   "heat_ok": false
-  },
-  {
-   "sid": "37409137",
-   "title": "我没错！",
-   "list": "movie_showing",
-   "release_hint": "11.14",
-   "wish": null,
-   "score": 5.3,
-   "votes": 3130,
+   "score": 7.3,
+   "votes": 1850,
    "skipped": "douban rate limit / detail cap",
    "heat_ok": false
   },
@@ -1680,18 +1630,18 @@
    "release_hint": "10.01",
    "wish": null,
    "score": 6.6,
-   "votes": 98231,
+   "votes": 98436,
    "skipped": "release month outside window",
    "heat_ok": true
   },
   {
-   "sid": "35622269",
-   "title": "霹雳英雄：素还真",
+   "sid": "37409137",
+   "title": "我没错！",
    "list": "movie_showing",
-   "release_hint": "11.20",
+   "release_hint": "11.14",
    "wish": null,
-   "score": 6.8,
-   "votes": 1840,
+   "score": 5.3,
+   "votes": 3150,
    "skipped": "douban rate limit / detail cap",
    "heat_ok": false
   },
@@ -1707,21 +1657,54 @@
    "heat_ok": false
   },
   {
+   "sid": "35622269",
+   "title": "霹雳英雄：素还真",
+   "list": "movie_showing",
+   "release_hint": "11.20",
+   "wish": null,
+   "score": 6.8,
+   "votes": 1854,
+   "skipped": "douban rate limit / detail cap",
+   "heat_ok": false
+  },
+  {
    "sid": "1292001",
    "title": "海上钢琴师",
    "list": "movie_showing",
    "release_hint": "11.15",
    "wish": null,
    "score": 9.3,
-   "votes": 1916081,
+   "votes": 1916308,
    "skipped": "douban rate limit / detail cap",
    "heat_ok": true
+  },
+  {
+   "sid": "38230962",
+   "title": "我的身后是祖国",
+   "list": "movie_showing",
+   "release_hint": "10.25",
+   "wish": null,
+   "score": null,
+   "votes": null,
+   "skipped": "release month outside window",
+   "heat_ok": false
   },
   {
    "sid": "27661975",
    "title": "像风一样自由",
    "list": "movie_showing",
    "release_hint": "11.27",
+   "wish": null,
+   "score": null,
+   "votes": null,
+   "skipped": "douban rate limit / detail cap",
+   "heat_ok": false
+  },
+  {
+   "sid": "35211543",
+   "title": "无可替代的你",
+   "list": "movie_showing",
+   "release_hint": "11.11",
    "wish": null,
    "score": null,
    "votes": null,
@@ -1740,39 +1723,6 @@
    "heat_ok": false
   },
   {
-   "sid": "38230962",
-   "title": "我的身后是祖国",
-   "list": "movie_showing",
-   "release_hint": "10.25",
-   "wish": null,
-   "score": null,
-   "votes": null,
-   "skipped": "release month outside window",
-   "heat_ok": false
-  },
-  {
-   "sid": "36154853",
-   "title": "好东西",
-   "list": "movie_showing",
-   "release_hint": "11.22",
-   "wish": null,
-   "score": 8.9,
-   "votes": 1254701,
-   "skipped": "douban rate limit / detail cap",
-   "heat_ok": true
-  },
-  {
-   "sid": "1298759",
-   "title": "狗镇",
-   "list": "movie_showing",
-   "release_hint": "05.19",
-   "wish": null,
-   "score": 8.4,
-   "votes": 174321,
-   "skipped": "release month outside window",
-   "heat_ok": true
-  },
-  {
    "sid": "37509917",
    "title": "三星堆：未来往事",
    "list": "movie_showing",
@@ -1784,15 +1734,15 @@
    "heat_ok": false
   },
   {
-   "sid": "35211543",
-   "title": "无可替代的你",
+   "sid": "1298759",
+   "title": "狗镇",
    "list": "movie_showing",
-   "release_hint": "11.11",
+   "release_hint": "05.19",
    "wish": null,
-   "score": null,
-   "votes": null,
-   "skipped": "douban rate limit / detail cap",
-   "heat_ok": false
+   "score": 8.4,
+   "votes": 174360,
+   "skipped": "release month outside window",
+   "heat_ok": true
   },
   {
    "sid": "37667015",
@@ -1801,20 +1751,9 @@
    "release_hint": "10.01",
    "wish": null,
    "score": 6.3,
-   "votes": 31145,
+   "votes": 31188,
    "skipped": "release month outside window",
    "heat_ok": true
-  },
-  {
-   "sid": "39073366",
-   "title": "彩色的明天",
-   "list": "movie_showing",
-   "release_hint": "11.29",
-   "wish": null,
-   "score": null,
-   "votes": null,
-   "skipped": "douban rate limit / detail cap",
-   "heat_ok": false
   },
   {
    "sid": "1301897",
@@ -1822,10 +1761,21 @@
    "list": "movie_showing",
    "release_hint": "02.01",
    "wish": null,
-   "score": 9,
-   "votes": 57110,
+   "score": 9.0,
+   "votes": 57166,
    "skipped": "release month outside window",
    "heat_ok": true
+  },
+  {
+   "sid": "36171702",
+   "title": "清气满乾坤",
+   "list": "movie_showing",
+   "release_hint": "11.08",
+   "wish": null,
+   "score": null,
+   "votes": null,
+   "skipped": "douban rate limit / detail cap",
+   "heat_ok": false
   },
   {
    "sid": "37516928",
@@ -1839,24 +1789,68 @@
    "heat_ok": false
   },
   {
-   "sid": "1302542",
-   "title": "血迷宫",
-   "list": "movie_showing",
-   "release_hint": null,
-   "wish": null,
-   "score": 7.8,
-   "votes": 56038,
-   "skipped": "douban rate limit / detail cap",
-   "heat_ok": true
-  },
-  {
    "sid": "1294531",
    "title": "牺牲",
    "list": "movie_showing",
    "release_hint": "05.09",
    "wish": null,
    "score": 8.5,
-   "votes": 27833,
+   "votes": 27865,
+   "skipped": "release month outside window",
+   "heat_ok": true
+  },
+  {
+   "sid": "1295452",
+   "title": "子弹横飞百老汇",
+   "list": "movie_showing",
+   "release_hint": "09.06",
+   "wish": null,
+   "score": 8.5,
+   "votes": 37947,
+   "skipped": "release month outside window",
+   "heat_ok": true
+  },
+  {
+   "sid": "35409362",
+   "title": "接近终点",
+   "list": "movie_showing",
+   "release_hint": "05.15",
+   "wish": null,
+   "score": 7.4,
+   "votes": 23677,
+   "skipped": "release month outside window",
+   "heat_ok": true
+  },
+  {
+   "sid": "36449264",
+   "title": "一个夜晚与三个夏天",
+   "list": "movie_showing",
+   "release_hint": "10.13",
+   "wish": null,
+   "score": 7.3,
+   "votes": 5188,
+   "skipped": "release month outside window",
+   "heat_ok": true
+  },
+  {
+   "sid": "3285632",
+   "title": "都灵之马",
+   "list": "movie_showing",
+   "release_hint": "02.15",
+   "wish": null,
+   "score": 8.4,
+   "votes": 40761,
+   "skipped": "release month outside window",
+   "heat_ok": true
+  },
+  {
+   "sid": "26764928",
+   "title": "脸庞，村庄",
+   "list": "movie_showing",
+   "release_hint": "05.19",
+   "wish": null,
+   "score": 9.1,
+   "votes": 102897,
    "skipped": "release month outside window",
    "heat_ok": true
   },
@@ -1867,41 +1861,8 @@
    "release_hint": "11.17",
    "wish": null,
    "score": 8.6,
-   "votes": 621302,
+   "votes": 621376,
    "skipped": "douban rate limit / detail cap",
-   "heat_ok": true
-  },
-  {
-   "sid": "26764928",
-   "title": "脸庞，村庄",
-   "list": "movie_showing",
-   "release_hint": "05.19",
-   "wish": null,
-   "score": 9.1,
-   "votes": 102873,
-   "skipped": "release month outside window",
-   "heat_ok": true
-  },
-  {
-   "sid": "1323746",
-   "title": "小城之春",
-   "list": "movie_showing",
-   "release_hint": null,
-   "wish": null,
-   "score": 8.7,
-   "votes": 79656,
-   "skipped": "douban rate limit / detail cap",
-   "heat_ok": true
-  },
-  {
-   "sid": "3285632",
-   "title": "都灵之马",
-   "list": "movie_showing",
-   "release_hint": "02.15",
-   "wish": null,
-   "score": 8.4,
-   "votes": 40732,
-   "skipped": "release month outside window",
    "heat_ok": true
   },
   {
@@ -1911,13 +1872,14 @@
    "release_hint": "09.04",
    "wish": null,
    "score": 8.7,
-   "votes": 130847,
+   "votes": 130916,
    "skipped": "release month outside window",
    "heat_ok": true
   }
  ],
  "games": [],
  "errors": [
+  "douban movie 37522788: HTTP Error 404: Not Found",
   "wikipedia games 2026: HTTP Error 429: We suspect this request is automated: if so, please respect our robot policy. If you think you were incorrectly blocked, please contact noc@wikimedia.org reporting this message (01f0bde)",
   "wikipedia games 2027: HTTP Error 429: We suspect this request is automated: if so, please respect our robot policy. If you think you were incorrectly blocked, please contact noc@wikimedia.org reporting this message (01f0bde)"
  ]
