@@ -1,6 +1,6 @@
 # Release Calendar 维护手册
 
-更新日期：2026-12-01。本文合并了原来的 `HANDOVER.md`、`MAINTENANCE.md`、`AGENT_COLLABORATION.md` 和 `GAME_SELECTION.md`，是这个项目唯一的维护、协作与收录说明。
+更新日期：2026-12-02。本文合并了原来的 `HANDOVER.md`、`MAINTENANCE.md`、`AGENT_COLLABORATION.md` 和 `GAME_SELECTION.md`，是这个项目唯一的维护、协作与收录说明。
 
 所有面向用户的日期和时间用北京时间（Asia/Shanghai，UTC+8）。
 
@@ -17,7 +17,7 @@
 | 主分支 | `main` |
 | 部署 | GitHub Pages，`main` 分支根目录，legacy 构建；推送 `main` 即触发构建 |
 | 技术 | 单个 `index.html`（内联 CSS / JS）直接读取同目录的 `releases.json`、`movies.json`；Python 脚本维护数据；GitHub Actions 每日刷新。没有 npm 构建、前端框架或后端数据库 |
-| 工作仓库 | Codex 直接操作 GitHub 远端仓库。Kimi 的本机副本位于 `H:\Release Calendar\release-calendar`（见 §2、§12、§13） |
+| 工作仓库 | Kimi 负责维护，本机副本位于 `H:\Release Calendar\release-calendar`；GitHub 远端 `main` 是发布基准（见 §2、§12、§13） |
 | 内容窗口 | 上月、本月、下月，共三个连续月份 |
 | 页面分类 | 游戏、电影 |
 | 用户 | Torge，设计师。视觉细节要逐项对着真实页面看，不能只看代码 |
@@ -36,32 +36,32 @@
 
 ## 2. 负责人与协作
 
-Codex 和 Kimi 两位 agent 都可以按用户要求修改、验收并发布。2026-11-20 用户确认由 **Codex 总负责**，接手 Claude 的项目维护职责，包括统筹分工、维护本文、按用户已确认的要求协调冲突，以及对整体线上状态负责。改变收录口径、产品范围或权限仍由用户决定。
+2026-12-02 用户确认由 **Kimi 完全负责** Release Calendar，包括维护本文、游戏和电影名单、功能与视觉修改、验收及发布。此前 Codex 总负责的安排终止；原 Codex 定时任务「Release Calendar 月度名单整理」取消，不再运行。改变收录口径、产品范围或权限仍由用户决定。
 
 | 事项 | 负责方 |
 | --- | --- |
-| 每月 1 日精选与每月 15 日中途更新（名单整理） | Codex 定时任务「Release Calendar 月度名单整理」（2026-11-20 从 Claude 接手，见 §10） |
-| 用户交给某一位的具体任务 | 接到任务的一方，从改动、验证到发布全程负责 |
-| 每日评分与 Steam 价格 | 现有 GitHub Actions，两位都不另建 |
+| 月度名单 | Kimi；只在用户明确要求时手动更新，不设每月 1 日或 15 日定时任务（§10） |
+| 网站具体任务 | Kimi，从改动、验证到发布全程负责 |
+| 每日评分与 Steam 价格 | 现有 GitHub Actions，不另建 |
 
-协作规则：
+协作与发布规则：
 
-- 谁改动，谁负责验收和发布。发布前同步远端，确认没有覆盖另一位或每日机器人的提交。
+- Kimi 负责改动、验收和发布。发布前同步远端，确认没有覆盖每日机器人或其他协作者的提交。
 - 每项任务开始时明确：目标、基准提交、允许改动的文件或函数、验收标准、是否涉及数据与发布。
-- `index.html` 是主要冲突点。两位都要改它时，先后进行；确需并行，就在独立分支或 `git worktree` 里做范围明确的补丁，由后完成的一方负责合并并告知对方。
-- 2026-11-20 用户要求 Codex 直接在 GitHub 远端仓库读取、修改、提交和验收，使用最新远端基准。Kimi 在本机副本工作前先查看 `git status`，确认未提交改动的归属，保留其他人的工作。
-- Kimi 需要本地修改时，**动手前先同步远端基准**：先 `git fetch origin`，核对 `HEAD` 与 `origin/main`；工作区干净且本地没有未推送提交时，先 `git pull --ff-only` 再改。已有未提交改动时先辨认归属并备份，不能为了拉取而覆盖。发布后或隔了一段时间再继续改，也要重新 fetch，不能假定本地仍是最新。
+- `index.html` 是主要冲突点。若用户安排其他协作者同时参与，改动要先后进行；确需并行，就在独立分支或 `git worktree` 里做范围明确的补丁，由后完成的一方负责合并并告知对方。
+- Kimi 在本机副本工作前先查看 `git status`，确认未提交改动的归属，保留其他人的工作。
+- 需要本地修改时，**动手前先同步远端基准**：先 `git fetch origin`，核对 `HEAD` 与 `origin/main`；工作区干净且本地没有未推送提交时，先 `git pull --ff-only` 再改。已有未提交改动时先辨认归属并备份，不能为了拉取而覆盖。发布后或隔了一段时间再继续改，也要重新 fetch，不能假定本地仍是最新。
 - `candidates/latest.json` 只是候选快照，不是线上正式名单。判断作品是否已发布必须查远端 `releases.json`、`movies.json`；不能因为本地旧 HEAD 或本地 `img/` 缺文件，就认定线上也没有。2026-11-16 曾因此重复补入线上已有的《饥饿游戏：收获日出》，此后先核对远端再动手。
-- 前端任务尽量不碰 JSON；数据任务只提交发布清单；采集任务分清每日字段刷新和月度名单编辑。每日机器人仍会写 `main`，分工不能消除这个并发来源。
-- 每月名单由 Codex 定时任务整理。Kimi 的旧任务已关闭，Claude 的任务已由用户确认暂停，月度名单只由 Codex 的这一项定时任务写入。Kimi 发现名单问题时记录下来，交给 Codex 或用户。
+- 前端任务尽量不碰 JSON；月度名单任务只提交发布清单；采集任务分清每日字段刷新和月度名单编辑。每日机器人仍会写 `main`，发布前必须核对其新提交。
+- 月度名单只在用户明确要求时更新。没有请求时，不运行常规月度准备、不提交 `candidates/publish.json`、不改两份正式 JSON；发现名单问题时记录下来并报告用户，等待用户决定。
 - 每次交付说明：基准和成果提交、改了哪些文件或函数、实际行为变化、运行过的检查、浏览器证据、未验证的事项和已知限制。遇到规格冲突，先描述具体差异，不静默改回旧版本。
 
-只读本文不产生新的产品需求。除每月精选由 Codex 负责外，其他具体事项等用户分配；没有任务时可以先检查环境、理解代码、记录问题，但不要就此提交、推送或新建定时任务。
+只读本文不产生新的产品需求。没有任务时可以先检查环境、理解代码、记录问题，但不要就此提交、推送、更新月度名单或新建定时任务。
 
 ## 3. 用户已确认的要求
 
 - 游戏和电影都只显示上月、本月、下月，按时间升序，跨年也必须成立。月份页签永远只有 3 个，写「上月 / 本月 / 下月」，不要改成更多月份，也不要在页签上再写一遍月份名。
-- 每月 1 日北京时间 09:00：保留上月已发布清单，重新核对本月和下月（§10）。用户明确要求的清理可以动上月。
+- 2026-12-02 起，月度名单不再按每月 1 日或 15 日自动更新，只有用户明确要求时才由 Kimi 手动更新。常规更新保留上月已发布清单，重新核对本月和下月（§10）；用户指定的更新范围和清理优先。
 - 每天更新保留条目的现有评分。下月游戏如果提前有媒体评分也要更新，不要按「已发售」过滤。
 - 日常刷新不得增删清单、改发行日期或平台。Steam 国区现价由现有自动任务更新。
 - 来源失败、未开放评分或价格时保留有效旧值。不能清空，也不能用未评分的 0 覆盖有效的电影评分或人数。
@@ -344,7 +344,7 @@ release-calendar/
 ├─ .github/workflows/
 │  ├─ daily-scores.yml     每日数据刷新，实际变化才提交
 │  ├─ check-images.yml     手动图片检查
-│  ├─ monthly-prep.yml     每月 1 日、15 日滚动窗口并准备候选数据（§10）
+│  ├─ monthly-prep.yml     仅在用户要求更新月度名单时手动滚动窗口并准备候选数据（§10）
 │  ├─ publish-selection.yml 发布清单变化后统一合并数据、搬海报、测试并提交（§10、§12）
 │  └─ publish-movie-poster.yml 后备：手动把指定 sid 的候选 JPEG 海报移入 img/（§12）
 ├─ .nojekyll               GitHub Pages 静态资源标记
@@ -397,23 +397,19 @@ release-calendar/
 
 只能手动触发（Actions 页面的「Check displayed images」），运行 `check_data.py --images`，不修改内容。图片检测只能发现疑似失效链接，不能代替浏览器里的视觉检查。
 
-## 10. 每月 1 日精选与月中更新（Codex 负责）
+## 10. 月度名单手动更新（仅用户要求时）
 
-北京时间每月 1 日 09:00 保留上月已发布清单，重新整理本月与下月的游戏和电影（游戏按 §4、电影按 §4A）。2026-11-12 起分三步：
+2026-12-02 起取消每月 1 日与 15 日的定时准备和名单整理。只有用户明确要求更新月度名单时，Kimi 才执行本节流程；每日评分与 Steam 价格更新不受此限制。常规更新保留上月已发布清单，重新整理本月与下月的游戏和电影（游戏按 §4、电影按 §4A），用户指定的更新范围优先。流程分三步：
 
-1. **GitHub Actions 准备**（`.github/workflows/monthly-prep.yml` → `scripts/monthly_prep.py`，每月 1 日和 15 日 00:05 北京时间，也可手动触发）：把两份 JSON 滚动到新的三个月窗口，去掉过期月份、补空的新下月并保留已有条目。把豆瓣上映 / 即将上映的电影候选和 Wikipedia 的游戏候选写入 `candidates/latest.json`。热度过线的影片按 §6 从 TMDB 下载海报，依次选严格 2:3 中文、接近 2:3 中文和合适比例的英文，文件存入 `candidates/posters/`。单个来源失败记入 `errors`，其余来源照常收集。收录名单由下一步的 Codex 定时任务决定。
-2. **Codex 定时任务挑选并提交清单**（Codex 的「Release Calendar 月度名单整理」，由 Codex 本机项目调度，通过 GitHub 直接读写远端仓库，完成后向用户汇报）：每月 1 日、15 日 09:00 读 `candidates/latest.json`，按 §4 / §4A 挑选、补查并补齐完整字段，只提交 `candidates/publish.json` 里的本次变化。电影发布前必须打开候选海报复核画面，并查看 `poster_source` / `poster_gallery`，不能假定 Actions 已识别旧片名或错片。不要直接改两份正式 JSON，不要在本地下载或提交电影海报，也不要删除候选海报。月中只核对本月和下月，不动上月。
+1. **手动运行 GitHub Actions 准备**（`.github/workflows/monthly-prep.yml` → `scripts/monthly_prep.py`，仅 `workflow_dispatch`）：把两份 JSON 滚动到新的三个月窗口，去掉过期月份、补空的新下月并保留已有条目。把豆瓣上映 / 即将上映的电影候选和 Wikipedia 的游戏候选写入 `candidates/latest.json`。热度过线的影片按 §6 从 TMDB 下载海报，依次选严格 2:3 中文、接近 2:3 中文和合适比例的英文，文件存入 `candidates/posters/`。单个来源失败记入 `errors`，其余来源照常收集。收录名单由下一步的 Kimi 决定。
+2. **Kimi 手动挑选并提交清单**：读本次生成的 `candidates/latest.json`，按 §4 / §4A 挑选、补查并补齐完整字段，只提交 `candidates/publish.json` 里的本次变化。电影发布前必须打开候选海报复核画面，并查看 `poster_source` / `poster_gallery`，不能假定 Actions 已识别旧片名或错片。不要直接改两份正式 JSON，不要在本地下载或提交电影海报，也不要删除候选海报。常规更新只核对本月和下月，不动上月。
 3. **GitHub Actions 统一发布**：`publish-selection.yml` 监听 `main` 上 `candidates/publish.json` 的变化，也可手动 `workflow_dispatch` 重跑。它调用 `scripts/apply_publication.py`，合并条目、移动海报、运行确定性回归检查，然后只用一个提交同时写入正式数据、必要图片和已清空的清单。失败不提交；成功后的空清单变化可能再触发一次无改动复核，这是正常保护。
 
-调整 Codex 本机定时任务时，当前调度器按 UTC 解释小时。北京时间 09:00 对应 UTC 01:00。保存后核对下一次实际触发时间。到点时电脑须保持开机，ChatGPT 桌面应用须保持运行，项目目录须可访问。
-
-09:00 名单任务先判断候选是否就绪。`candidates/latest.json` 的 `generated_at` 须达到本轮 1 日或 15 日的北京时间 00:00，`window` 须覆盖本轮所在月的上月、本月、下月。两项均符合就直接整理。
-
-候选缺失、过期或窗口不符时，先查看 `main` 的 `monthly-prep` 是否已排队或运行。有运行就等它完成并重新读取。候选仍未就绪且没有运行时，刷新状态，在已登录 GitHub 的内置浏览器打开 [准备工作流](https://github.com/torge0414/release-calendar/actions/workflows/monthly-prep.yml)，选择 `main`，留空 `tmdb_test_sids`，用 `Run workflow` 触发一次。每次名单任务最多补跑一次。用新运行记录跟踪到结束，重新读取并核对候选。补跑失败或浏览器会话不可用时，报告阻塞和能取得的运行链接。
+收到月度名单任务后，先同步远端，再在已登录 GitHub 的内置浏览器打开 [准备工作流](https://github.com/torge0414/release-calendar/actions/workflows/monthly-prep.yml)，选择 `main`，留空 `tmdb_test_sids`，用 `Run workflow` 手动触发一次并跟踪到结束。准备完成后，`candidates/latest.json` 的 `generated_at` 须对应本次运行，`window` 须覆盖当时的上月、本月、下月，再开始整理。准备失败或浏览器会话不可用时，报告阻塞和能取得的运行链接，不要使用过期候选猜测名单。
 
 发布工作流声明 `pages: write`，并在推送步骤后无条件调用 `POST /repos/{owner}/{repo}/pages/builds`。`GITHUB_TOKEN` 推送本身不会触发 legacy Pages，所以常规数据更新不能再依赖伴随的手册提交顺带部署；空清单手动重跑也会请求 Pages 构建。2026-11-12 在工作流提交 `2400589` 上实测：手动发布 run `43166576285` 全部步骤成功（包括 `Request GitHub Pages build`），随后独立 Pages run `43166591814` 成功，`head_sha` 为 `24005893e16d3c952311d337ce635fd278f22cd3`。
 
-仓库里没有能自己判断收录作品的程序，也不要加。挑选由 Codex 的定时任务完成，确定性合并和发布由 Actions 完成。2026-10-06 曾加过 `.github/workflows/monthly-curate.yml`，用户随即要求回退（`66f63e4` → `0cd00ce`）；不要恢复它，也不要另建第二套月度写入任务。
+仓库里没有能自己判断收录作品的程序，也不要加。挑选由 Kimi 在收到用户明确要求后完成，确定性合并和发布由 Actions 完成。2026-10-06 曾加过 `.github/workflows/monthly-curate.yml`，用户随即要求回退（`66f63e4` → `0cd00ce`）；不要恢复它，也不要新建任何月度名单定时任务。
 
 ### 发布清单格式
 
@@ -466,9 +462,8 @@ Python 脚本通常只用标准库，建议 Python 3.12（与 Actions 一致）�
 
 ## 12. 提交与发布
 
-- Codex 的操作方式（2026-11-20 用户确认）：通过 GitHub 直接在远端仓库读写，提交前核对目标分支和文件的最新版本，提交后回读远端。按改动范围利用现有 GitHub Actions 和线上页面验收。远端工具或权限不足时报告具体阻塞。
-- Kimi 的远端写入方式（2026-11-12 核实）：账号的 Authorized OAuth Apps 中是 MoonshotAI 的 `Kimi GitHub Plugin`，不是 Installed GitHub Apps；现有权限为仓库和用户资料，没有 `workflow`。普通文本文件通过 Kimi GitHub 插件读写；不要回退到本机 GitHub CLI 的个人 OAuth / PAT 或个人 SSH 凭据。此要求不改变其他 agent 和现有 Actions 的授权方式。
-- 远端仓库为协作基准。Kimi 可以通过 GitHub 插件完成普通文本的读取、提交和验证。使用本机副本时，按 §2 同步后再操作。
+- Kimi 的远端写入方式（2026-11-12 核实）：账号的 Authorized OAuth Apps 中是 MoonshotAI 的 `Kimi GitHub Plugin`，不是 Installed GitHub Apps；现有权限为仓库和用户资料，没有 `workflow`。普通文本文件通过 Kimi GitHub 插件读写；不要回退到本机 GitHub CLI 的个人 OAuth / PAT 或个人 SSH 凭据。此要求不改变现有 Actions 的授权方式。
+- 远端仓库为发布基准。Kimi 可以通过 GitHub 插件完成普通文本的读取、提交和验证。使用本机副本时，按 §2 同步后再操作。
 - 使用本机副本时，只暂存任务相关的文件，不要 `git add .`。
 - 从本机副本推送前 `git fetch origin`，看远端有没有每日机器人或另一位 agent 的新提交；有就 `git merge` 接上，解决冲突后再推。
 - 不要强推、`reset --hard`，也不要用旧 JSON 覆盖机器人刚写入的数据。需要旧实现时用 git 历史查看。
@@ -488,10 +483,10 @@ Python 脚本通常只用标准库，建议 Python 3.12（与 Actions 一致）�
   - `browser-qa/` 是本机浏览器文件（含 WebKit）；
   - `build-*`、`style-*`、`fix-*`、`publish-*` 等是历史操作脚本，先读再判断用途，不要当成标准构建或发布命令直接运行；
   - `qa-temp/` 是可写临时目录。
-- 本机 `python` 指向不可运行的 WindowsApps 别名。可用的运行时：
+- 本机 `python` 指向不可运行的 WindowsApps 别名。2026-12-02 核实当前使用 Python 3.13；旧的 Codex 运行时路径已不存在：
 
   ```powershell
-  $projectPython = 'C:\Users\Torge\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe'
+  $projectPython = 'C:\Users\Torge\AppData\Local\Programs\Python\Python313\python.exe'
   Set-Location 'H:\Release Calendar\release-calendar'
   $env:PYTHONUTF8 = '1'
   & $projectPython -m http.server 8765 --bind 127.0.0.1
@@ -539,4 +534,4 @@ Python 脚本通常只用标准库，建议 Python 3.12（与 Actions 一致）�
 >
 > 网站是原生单页加两份 JSON，没有 npm 构建，只维护上月、本月、下月的游戏精选和内地院线电影。保持当前的月份目录页头、860px 共用栏宽、460×215 游戏封面、齐线衬线评分，以及手机触摸和可访问性规则。不要恢复旧视觉。
 >
-> Codex 总负责，Kimi 继续参与。谁改动谁负责验收发布。每月精选和月中更新由 Codex 的定时任务负责。Codex 直接操作 GitHub 远端仓库，Kimi 可以使用本机副本。先分清任务和文件，避免同时改 `index.html`。名单任务只提交 `candidates/publish.json`，由 Actions 统一合并正式 JSON 和电影海报。按改动范围通过现有 GitHub Actions 或本机检查验证，样式改动看真实桌面和手机，配色或字体改动补移动端 WebKit。每日 Actions 会提交评分和 Steam 价格，所有写 `main` 的工作流共用互斥组，禁止强推和覆盖新数据。不要自行新建第二套月度任务或扩大清单。
+> 2026-12-02 起由 Kimi 完全负责，包括改动、验收和发布。月度名单只在用户明确要求时更新，不再有每月 1 日或 15 日定时任务。收到名单任务后，Kimi 手动运行 `monthly-prep.yml`，核对候选并只提交 `candidates/publish.json`，由 Actions 统一合并正式 JSON 和电影海报。Kimi 使用本机副本，发布前同步远端，避免覆盖每日机器人的新数据。按改动范围通过现有 GitHub Actions 或本机检查验证，样式改动看真实桌面和手机，配色或字体改动补移动端 WebKit。每日 Actions 会继续更新评分和 Steam 价格，所有写 `main` 的工作流共用互斥组，禁止强推和覆盖新数据。不要自行新建任何月度名单定时任务或扩大清单。
