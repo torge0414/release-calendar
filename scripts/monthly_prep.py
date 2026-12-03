@@ -11,10 +11,10 @@ It only does deterministic work and never chooses titles:
      details for titles inside the window, and posters for titles that pass the
      heat line. TMDB posters are ranked by language and fit to the 2:3 frame.
      Missing posters and download failures are recorded with the candidates.
-   - games: Wikipedia "List of video games released in <year>", with Steam and
-     Game Informer schedules filling any years Wikipedia fails to provide.
+   - games: Steam's official upcoming-release list and Game Informer's annual
+     cross-platform release schedules. Wikipedia is not requested.
 Individual source failures are recorded in "errors". Empty game candidates after
-Wikipedia and Steam failures are fatal so they cannot look like a successful run.
+all game-source failures are fatal so they cannot look like a successful run.
 Standard library only except Pillow for lossless-ratio poster resizing in Actions.
 """
 from __future__ import annotations
@@ -22,7 +22,6 @@ from __future__ import annotations
 import argparse
 from datetime import date, datetime, timedelta, timezone
 from html import unescape
-from html.parser import HTMLParser
 from io import BytesIO
 import json
 import os
@@ -32,7 +31,7 @@ from tempfile import TemporaryDirectory
 import time
 from unicodedata import normalize
 from urllib.error import HTTPError, URLError
-from urllib.parse import quote, urlencode
+from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 from check_candidates import candidate_errors, candidate_warnings
@@ -78,105 +77,6 @@ def roll(data: dict, key: str, months: list[tuple[int, int]]) -> bool:
     changed = [(g["year"], g["month"]) for g in old] != months
     data["groups"] = groups
     return changed
-
-
-# ---------- HTML 表格解析（带 rowspan） ----------
-
-class Tables(HTMLParser):
-    """Collect wikitable rows as {"section", "cells", "linked"}; rowspan cells are repeated."""
-
-    def __init__(self):
-        super().__init__(convert_charrefs=True)
-        self.rows, self.section, self.heading = [], "", None
-        self.in_table = 0
-        self.row = None
-        self.cell = None
-        self.span = {}  # column -> [remaining, text, linked]
-        self.skip = 0
-
-    def handle_starttag(self, tag, attrs):
-        a = dict(attrs)
-        if tag in ("h2", "h3", "h4"):
-            self.heading = ""
-        elif tag == "table" and "wikitable" in (a.get("class") or ""):
-            self.in_table += 1
-            self.span = {}
-        elif self.in_table and tag == "tr":
-            self.row = []
-        elif self.in_table and self.row is not None and tag in ("td", "th"):
-            self.cell = {"text": "", "linked": False, "rowspan": int(re.sub(r"\D", "", a.get("rowspan") or "1") or 1)}
-        elif self.cell is not None and tag == "a":
-            self.cell["linked"] = True
-        elif self.cell is not None and tag == "br":
-            self.cell["text"] += " "
-        elif tag in ("sup", "style"):
-            self.skip += 1
-
-    def handle_endtag(self, tag):
-        if tag in ("h2", "h3", "h4") and self.heading is not None:
-            self.section = re.sub(r"\s*\[edit\]\s*$", "", self.heading.strip())
-            self.heading = None
-        elif tag in ("sup", "style") and self.skip:
-            self.skip -= 1
-        elif tag in ("td", "th") and self.cell is not None and self.row is not None:
-            self.row.append(self.cell)
-            self.cell = None
-        elif tag == "tr" and self.row is not None:
-            cells, col, it = [], 0, iter(self.row)
-            pending = list(self.row)
-            while pending or any(c >= col for c in self.span):
-                if col in self.span:
-                    left, text, linked = self.span[col]
-                    cells.append((text, linked))
-                    if left <= 1:
-                        del self.span[col]
-                    else:
-                        self.span[col] = [left - 1, text, linked]
-                elif pending:
-                    c = pending.pop(0)
-                    text = re.sub(r"\s+", " ", c["text"]).strip()
-                    cells.append((text, c["linked"]))
-                    if c["rowspan"] > 1:
-                        self.span[col] = [c["rowspan"] - 1, text, c["linked"]]
-                else:
-                    break
-                col += 1
-            if cells:
-                self.rows.append({"section": self.section, "cells": [t for t, _ in cells], "linked": [l for _, l in cells]})
-            self.row = None
-        elif tag == "table" and self.in_table:
-            self.in_table -= 1
-
-    def handle_data(self, data):
-        if self.skip:
-            return
-        if self.heading is not None:
-            self.heading += data
-        if self.cell is not None:
-            self.cell["text"] += data
-
-
-def wiki_rows(title: str) -> list[dict]:
-    page = fetch("https://en.wikipedia.org/api/rest_v1/page/html/" + quote(title.replace(" ", "_")))
-    parser = Tables()
-    parser.feed(page)
-    return parser.rows
-
-
-MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August",
-          "September", "October", "November", "December"]
-
-
-def month_of(section: str, cell0: str) -> int | None:
-    for i, name in enumerate(MONTHS, 1):
-        if section.startswith(name) or cell0.startswith(name) or cell0.startswith(name[:3] + " "):
-            return i
-    return None
-
-
-def day_of(text: str) -> int | None:
-    m = re.search(r"\b(\d{1,2})\b", text)
-    return int(m.group(1)) if m else None
 
 
 # ---------- 2a. 电影（豆瓣） ----------
@@ -376,7 +276,7 @@ def collect_movies(months, errors) -> list[dict]:
 
 # ---------- 2b. 游戏 ----------
 
-STEAM_MAX_PAGES = 20
+STEAM_MAX_PAGES = 5
 
 
 def steam_rows(page: str) -> list[dict]:
@@ -428,8 +328,6 @@ def collect_steam_games(months, errors) -> list[dict]:
                         "url": f"https://store.steampowered.com/app/{row['appid']}/"})
         if row_count < 100:
             break
-    else:
-        errors.append("steam upcoming: pagination cap reached")
     return out
 
 
@@ -475,33 +373,15 @@ def collect_gameinformer_games(months, errors) -> list[dict]:
 
 
 def collect_games(months, errors) -> tuple[list[dict], dict]:
-    window = {(y, m) for y, m in months}
-    out, failed_years = [], []
-    status = {"primary": "wikipedia", "fallback": ["steam", "gameinformer"], "fallback_used": False}
-    for year in sorted({y for y, _ in months}):
-        try:
-            for r in wiki_rows(f"List of video games released in {year}"):
-                c = r["cells"]
-                if len(c) < 7 or c[1] == "Title":
-                    continue
-                month = month_of("", c[0])
-                if not month or (year, month) not in window:
-                    continue
-                out.append({"year": year, "month": month, "day": day_of(c[0]), "title": c[1], "platforms": c[2],
-                            "type": c[3], "genre": c[4], "developer": c[5], "publisher": c[6]})
-        except (HTTPError, URLError, TimeoutError, ValueError) as exc:
-            failed_years.append(year)
-            errors.append(f"wikipedia games {year}: {exc}")
-    if failed_years:
-        status["fallback_used"] = True
-        status["fallback_years"] = failed_years
-        seen = {(poster_title_key(item["title"]), item["year"], item["month"], item["day"]) for item in out}
-        for collect in (collect_steam_games, collect_gameinformer_games):
-            for item in collect(months, errors):
-                key = (poster_title_key(item["title"]), item["year"], item["month"], item["day"])
-                if key not in seen:
-                    out.append(item)
-                    seen.add(key)
+    out, seen = [], set()
+    status = {"primary": ["steam", "gameinformer"], "steam_page_cap": STEAM_MAX_PAGES}
+    for collect in (collect_steam_games, collect_gameinformer_games):
+        for item in collect(months, errors):
+            key = (poster_title_key(item["title"]), item["year"], item["month"], item["day"])
+            if key not in seen:
+                out.append(item)
+                seen.add(key)
+    out.sort(key=lambda item: (item["year"], item["month"], item["day"], item["title"]))
     return out, status
 
 

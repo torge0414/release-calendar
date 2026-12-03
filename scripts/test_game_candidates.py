@@ -2,7 +2,6 @@
 from datetime import date
 import unittest
 from unittest.mock import patch
-from urllib.error import HTTPError
 
 import check_candidates
 import monthly_prep
@@ -55,42 +54,47 @@ class GameCandidateTests(unittest.TestCase):
         self.assertEqual(result[0]["steam_appid"], "100")
         self.assertEqual(result[0]["source"], "steam")
 
-    def test_wikipedia_failure_uses_steam_fallback(self):
-        candidate = {"year": 2026, "month": 12, "day": 14, "title": "Fallback"}
-        with patch.object(monthly_prep, "wiki_rows", side_effect=HTTPError("url", 429, "limited", {}, None)), \
-                patch.object(monthly_prep, "collect_steam_games", return_value=[candidate]) as fallback, \
-                patch.object(monthly_prep, "collect_gameinformer_games", return_value=[]):
-            games, status = monthly_prep.collect_games([(2026, 12)], [])
-        self.assertEqual(games, [candidate])
-        self.assertTrue(status["fallback_used"])
-        fallback.assert_called_once()
+    def test_steam_page_cap_is_not_a_source_failure(self):
+        page = "".join(row(str(index), f"Game {index}", "Dec 14, 2026") for index in range(100))
+        errors = []
+        with patch.object(monthly_prep, "STEAM_MAX_PAGES", 1), \
+                patch.object(monthly_prep, "fetch", return_value=page):
+            result = monthly_prep.collect_steam_games([(2026, 12)], errors)
+        self.assertEqual(len(result), 100)
+        self.assertEqual(errors, [])
 
-    def test_wikipedia_candidates_do_not_call_fallback(self):
-        wiki = [{"cells": ["Dec 14", "Example", "PC", "New", "RPG", "Dev", "Publisher"]}]
-        with patch.object(monthly_prep, "wiki_rows", return_value=wiki), \
-                patch.object(monthly_prep, "collect_steam_games") as fallback, \
-                patch.object(monthly_prep, "collect_gameinformer_games") as gameinformer:
-            games, status = monthly_prep.collect_games([(2026, 12)], [])
-        self.assertEqual(games[0]["title"], "Example")
-        self.assertFalse(status["fallback_used"])
-        fallback.assert_not_called()
-        gameinformer.assert_not_called()
-
-    def test_partial_wikipedia_failure_merges_steam_candidates(self):
-        wiki = [{"cells": ["Dec 14", "Existing", "PC", "New", "RPG", "Dev", "Publisher"]}]
-        fallback_candidate = {"year": 2027, "month": 1, "day": 15, "title": "Fallback"}
-
-        def fake_wiki(title):
-            if "2027" in title:
-                raise HTTPError("url", 429, "limited", {}, None)
-            return wiki
-
-        with patch.object(monthly_prep, "wiki_rows", side_effect=fake_wiki), \
-                patch.object(monthly_prep, "collect_steam_games", return_value=[fallback_candidate]), \
-                patch.object(monthly_prep, "collect_gameinformer_games", return_value=[]):
+    def test_dual_sources_always_merge(self):
+        steam = {"year": 2026, "month": 12, "day": 14, "title": "PC Game"}
+        informer = {"year": 2027, "month": 1, "day": 15, "title": "Console Game"}
+        with patch.object(monthly_prep, "collect_steam_games", return_value=[steam]) as steam_call, \
+                patch.object(monthly_prep, "collect_gameinformer_games", return_value=[informer]) as informer_call:
             games, status = monthly_prep.collect_games([(2026, 12), (2027, 1)], [])
-        self.assertEqual([game["title"] for game in games], ["Existing", "Fallback"])
-        self.assertEqual(status["fallback_years"], [2027])
+        self.assertEqual([game["title"] for game in games], ["PC Game", "Console Game"])
+        self.assertEqual(status["primary"], ["steam", "gameinformer"])
+        steam_call.assert_called_once()
+        informer_call.assert_called_once()
+
+    def test_duplicate_candidates_are_deduped(self):
+        steam = {"year": 2026, "month": 12, "day": 14, "title": "Same Game"}
+        informer = {"year": 2026, "month": 12, "day": 14, "title": "Same Game"}
+        with patch.object(monthly_prep, "collect_steam_games", return_value=[steam]), \
+                patch.object(monthly_prep, "collect_gameinformer_games", return_value=[informer]):
+            games, _ = monthly_prep.collect_games([(2026, 12)], [])
+        self.assertEqual(len(games), 1)
+
+    def test_partial_source_failure_warns_but_keeps_other_source(self):
+        informer = {"year": 2027, "month": 1, "day": 15, "title": "Console Game"}
+
+        def fail_steam(months, errors):
+            errors.append("steam upcoming: HTTP 503")
+            return []
+
+        with patch.object(monthly_prep, "collect_steam_games", side_effect=fail_steam), \
+                patch.object(monthly_prep, "collect_gameinformer_games", return_value=[informer]):
+            games, _ = monthly_prep.collect_games([(2027, 1)], [])
+        self.assertEqual(games, [informer])
+        snapshot = {"games": games, "errors": ["steam upcoming: HTTP 503"]}
+        self.assertIn("remaining sources", check_candidates.candidate_warnings(snapshot)[0])
 
     def test_empty_after_both_source_failures_is_fatal(self):
         snapshot = {"games": [], "errors": ["wikipedia games 2026: 429", "steam upcoming: failed"]}

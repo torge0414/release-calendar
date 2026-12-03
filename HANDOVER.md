@@ -146,7 +146,7 @@
 
 2026-12-02 月度整理（Kimi）：
 
-- 手动准备 run `46866825636`、统一发布 run `46871970327` 均成功，正式数据提交为 `144110d`。Wikipedia 游戏候选连续两轮返回 429，本轮 `games` 为空，因此按官方商店与发行商资料补查，没有绕过限制；豆瓣 `37522788` 的 404 不影响低热度候选判断。
+- 手动准备 run `46866825636`、统一发布 run `46871970327` 均成功，正式数据提交为 `144110d`。Wikipedia 游戏候选连续两轮返回 429，本轮 `games` 为空，因此按官方商店与发行商资料补查，没有绕过限制；豆瓣 `37522788` 的 404 不影响低热度候选判断。2026-12-03 起正式弃用 Wikipedia，游戏候选改为直接合并 Steam 与 Game Informer。
 - 新增 **白银之城**（虚幻引擎 5 开放世界侦探动作 RPG，[PS 香港 10015692](https://store.playstation.com/zh-hans-hk/concept/10015692)，12-14 11:00 GMT+8）、**无限大**（都市开放世界 RPG，官方展示两座城市与探索、战斗系统，[Steam 4814120](https://store.steampowered.com/app/4814120/) / [PS 香港 10009022](https://store.playstation.com/zh-hans-hk/concept/10009022)，2027-01-15 18:00 GMT+8）和 **密特罗德 绝境嗜生**（任天堂第一方 2D 系列新作，[Nintendo 香港 70010000135074](https://ec.nintendo.com/HK/zh/titles/70010000135074)，2027-01-28，HKD 449）。《无限大》Steam 国区未开放，保留全球日期与港服入口，Steam 价格留空，不伪写国区免费价格。
 - 《雷曼：传奇再叙》Nintendo 港服补为 HKD 308；《海岛大亨7》按 Steam 与 PS 官方日期改为 2027-01-28，并补 PS 现价 HKD 346.50；DQM 换用当前 Steam 官方中文头图。《超级枪弹辩驳２×２》《STRANGER THAN HEAVEN》《Fate/EXTRA Record》《战锤40000：黑暗异端》补充已核实的 PS 入口，其中 Stranger / Fate 分别为 HKD 468 / 388，另外两款未标价。
 - 电影保留 12 月现有五部，日期与热度仍过线；1 月无新增过线影片，上月游戏和电影均未改动，正式电影海报沿用 `existing`，本轮没有电影海报发布。
@@ -420,7 +420,7 @@ release-calendar/
 
 2026-12-02 起取消每月 1 日与 15 日的定时准备和名单整理。只有用户明确要求更新月度名单时，Kimi 才执行本节流程；每日评分与各平台价格更新不受此限制。常规更新保留上月已发布清单，重新整理本月与下月的游戏和电影（游戏按 §4、电影按 §4A），用户指定的更新范围优先。流程分三步：
 
-1. **手动运行 GitHub Actions 准备**（`.github/workflows/monthly-prep.yml` → `scripts/monthly_prep.py`，仅 `workflow_dispatch`）：把两份 JSON 滚动到新的三个月窗口，去掉过期月份、补空的新下月并保留已有条目。把豆瓣电影候选写入 `candidates/latest.json`，并记录本次 `run_id`。游戏优先取 Wikipedia；任一年度失败时同时用 Steam 官方即将发行页和 Game Informer 年度发行表补足，候选覆盖 Steam、PlayStation 与 Nintendo，不能用空候选冒充成功。各来源都无法提供游戏候选时，`check_candidates.py` 和月度准备都会失败；使用降级源会产生明确警告。热度过线的影片按 §6 从 TMDB 下载海报，单个来源失败记入 `errors`，其余来源照常收集。收录名单由下一步的 Kimi 决定。
+1. **手动运行 GitHub Actions 准备**（`.github/workflows/monthly-prep.yml` → `scripts/monthly_prep.py`，仅 `workflow_dispatch`）：把两份 JSON 滚动到新的三个月窗口，去掉过期月份、补空的新下月并保留已有条目。把豆瓣电影候选写入 `candidates/latest.json`，并记录本次 `run_id`。游戏直接合并 Steam 官方即将发行页（按日期最多前 500 条，作为补充）和 Game Informer 年度完整发行表，**2026-12-03 起正式弃用 Wikipedia，不再发起请求**，候选覆盖 Steam、PlayStation 与 Nintendo，不能用空候选冒充成功。500 条只是采集上限，不是收录上限；人工仍须按官方来源补查重点作品。任一来源失败但另一来源有候选时给出明确警告；各来源都无法提供游戏候选时，`check_candidates.py` 和月度准备都会失败。热度过线的影片按 §6 从 TMDB 下载海报，单个来源失败记入 `errors`，其余来源照常收集。收录名单由下一步的 Kimi 决定。
 2. **Kimi 手动挑选、记录并提交清单**：读本次生成的 `candidates/latest.json`，按 §4 / §4A 挑选、补查并补齐完整字段，只提交 `candidates/publish.json` 里的本次变化。同步更新同轮 `candidates/review.json`，记录 `preparation_run`、每个新增 / 更新 / 排除 / 暂缓决定、官方来源和理由；旧审核不能掩盖新一轮来源失败。电影发布前必须打开候选海报复核画面，并查看 `poster_source` / `poster_gallery`。不要直接改两份正式 JSON，不要在本地下载或提交电影海报，也不要删除候选海报。常规更新只核对本月和下月，不动上月。清单审阅后运行 `python scripts/refresh_publication_base.py`，把当时两份正式 JSON 的 SHA-256 写入 `base`；这个脚本只能在人工发布前运行，不能放到发布工作流里自动重定基准。
 3. **GitHub Actions 统一发布并验收**：`publish-selection.yml` 监听 `main` 上 `candidates/publish.json` 的变化，也可手动 `workflow_dispatch` 重跑。`apply_publication.py` 在实际数据有变化时要求 `base` 与当前正式 JSON 一致，避免旧清单覆盖每日机器人刚更新的评分或价格；无实际变化的幂等重跑不受旧基准影响。随后移动海报、运行确定性回归检查，只用一个提交写入正式数据、必要图片和已清空的清单。Pages 构建已存在时不重复请求，最后运行 `verify_live.py` 等待目标提交构建成功并比较线上与本地正式 JSON。任一步失败都不能算发布完成。
 
@@ -571,4 +571,4 @@ Node 检查不需要 npm 或第三方包。
 >
 > 网站是原生单页加两份 JSON，没有 npm 构建，只维护上月、本月、下月的游戏精选和内地院线电影。保持当前的月份目录页头、860px 共用栏宽、460×215 游戏封面、齐线衬线评分，以及手机触摸和可访问性规则。不要恢复旧视觉。
 >
-> 2026-12-02 起由 Kimi 完全负责，包括改动、验收和发布。月度名单只在用户明确要求时更新，不再有每月 1 日或 15 日定时任务。收到名单任务后，Kimi 手动运行 `monthly-prep.yml`；游戏候选在 Wikipedia 失败时降级到 Steam 和 Game Informer，各来源均失败必须显式报错。Kimi 核对候选，更新同轮 `review.json` 和 `publish.json`，人工刷新 `base` 后再提交，避免旧清单覆盖每日新数据。Actions 统一合并正式 JSON 和电影海报，检查基准、避免重复 Pages 构建，并用 `verify_live.py` 核对线上数据。Kimi 使用本机副本，发布前同步远端；样式改动看真实桌面和手机，配色或字体改动补移动端 WebKit。每日 Actions 会继续更新评分和各平台价格，所有写 `main` 的工作流共用互斥组，禁止强推和覆盖新数据。不要自行新建任何月度名单定时任务或扩大清单。
+> 2026-12-02 起由 Kimi 完全负责，包括改动、验收和发布。月度名单只在用户明确要求时更新，不再有每月 1 日或 15 日定时任务。收到名单任务后，Kimi 手动运行 `monthly-prep.yml`；游戏候选直接合并 Steam 和 Game Informer，Wikipedia 已弃用，各来源均失败必须显式报错。Kimi 核对候选，更新同轮 `review.json` 和 `publish.json`，人工刷新 `base` 后再提交，避免旧清单覆盖每日新数据。Actions 统一合并正式 JSON 和电影海报，检查基准、避免重复 Pages 构建，并用 `verify_live.py` 核对线上数据。Kimi 使用本机副本，发布前同步远端；样式改动看真实桌面和手机，配色或字体改动补移动端 WebKit。每日 Actions 会继续更新评分和各平台价格，所有写 `main` 的工作流共用互斥组，禁止强推和覆盖新数据。不要自行新建任何月度名单定时任务或扩大清单。

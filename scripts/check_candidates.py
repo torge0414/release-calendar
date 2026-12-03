@@ -7,14 +7,18 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def game_source_errors(snapshot: dict) -> list[str]:
+    return [
+        error for error in snapshot.get("errors", [])
+        if error.startswith(("wikipedia games", "steam upcoming", "gameinformer schedule"))
+    ]
+
+
 def candidate_errors(snapshot: dict, review: dict | None = None) -> list[str]:
     games = snapshot.get("games")
     if not isinstance(games, list):
         return ["candidate games must be a list"]
-    source_errors = [
-        error for error in snapshot.get("errors", [])
-        if error.startswith(("wikipedia games", "steam upcoming", "gameinformer schedule"))
-    ]
+    source_errors = game_source_errors(snapshot)
     if not games and source_errors:
         if (review and review.get("games")
                 and review.get("preparation_run") == snapshot.get("run_id")):
@@ -31,6 +35,12 @@ def candidate_warnings(snapshot: dict, review: dict | None = None) -> list[str]:
         return [
             "Wikipedia game collection was incomplete; Steam and Game Informer fallbacks brought the candidate "
             f"list to {len(snapshot['games'])} entries. Review the original errors in candidates/latest.json."
+        ]
+    source_errors = game_source_errors(snapshot)
+    if snapshot.get("games") and source_errors:
+        return [
+            f"Some game sources failed; using {len(snapshot['games'])} candidates "
+            f"from the remaining sources: {'; '.join(source_errors)}"
         ]
     if (not snapshot.get("games") and review and review.get("games")
             and review.get("preparation_run") == snapshot.get("run_id")):
