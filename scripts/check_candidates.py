@@ -13,7 +13,7 @@ def candidate_errors(snapshot: dict, review: dict | None = None) -> list[str]:
         return ["candidate games must be a list"]
     source_errors = [
         error for error in snapshot.get("errors", [])
-        if error.startswith(("wikipedia games", "steam upcoming"))
+        if error.startswith(("wikipedia games", "steam upcoming", "gameinformer schedule"))
     ]
     if not games and source_errors:
         if (review and review.get("games")
@@ -29,7 +29,7 @@ def candidate_warnings(snapshot: dict, review: dict | None = None) -> list[str]:
     status = snapshot.get("source_status", {}).get("games", {})
     if status.get("fallback_used") and snapshot.get("games"):
         return [
-            "Wikipedia game collection was incomplete; Steam fallback brought the candidate "
+            "Wikipedia game collection was incomplete; Steam and Game Informer fallbacks brought the candidate "
             f"list to {len(snapshot['games'])} entries. Review the original errors in candidates/latest.json."
         ]
     if (not snapshot.get("games") and review and review.get("games")

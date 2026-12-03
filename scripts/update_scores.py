@@ -1,4 +1,4 @@
-"""Refresh scores and Steam prices without changing the monthly selection."""
+"""Refresh scores and Steam, PlayStation and Nintendo prices without changing the selection."""
 from __future__ import annotations
 
 import argparse
@@ -115,6 +115,74 @@ def steam_price(item: dict) -> tuple[str, float | None]:
         return (f"error: {exc}", None)
 
 
+def price_number(value: str) -> int | float:
+    number = float(value)
+    return int(number) if number.is_integer() else number
+
+
+def playstation_price(item: dict) -> tuple[str, float | None]:
+    url = item.get("ps_url") or ""
+    if not re.fullmatch(r"https://store\.playstation\.com/[a-z-]+/(product|concept)/[A-Za-z0-9_-]+/?", url):
+        return ("no_url", None)
+    try:
+        page = fetch(url, {"User-Agent": "Mozilla/5.0"})
+        match = re.search(
+            r'"price":\{"__typename":"Price","basePrice":"HK\$([0-9]+(?:\.[0-9]{1,2})?)",'
+            r'"discountedPrice":"HK\$([0-9]+(?:\.[0-9]{1,2})?)"',
+            page,
+        )
+        if match:
+            return ("ok", price_number(match.group(2)))
+        match = re.search(r'"priceOrText":"HK\$([0-9]+(?:\.[0-9]{1,2})?)"', page)
+        if match:
+            return ("ok", price_number(match.group(1)))
+        match = re.search(
+            r'"offers":\{"@type":"Offer","price":(?:"([0-9]+(?:\.[0-9]{1,2})?)"|([0-9]+(?:\.[0-9]{1,2})?)),'
+            r'"priceCurrency":"HKD"',
+            page,
+        )
+        if match:
+            return ("ok", price_number(match.group(1) or match.group(2)))
+        return ("unavailable", None)
+    except (HTTPError, URLError, TimeoutError, ValueError, TypeError) as exc:
+        return (f"error: {exc}", None)
+
+
+def nintendo_price(item: dict) -> tuple[str, float | None]:
+    url = item.get("ns_url") or ""
+    if not re.fullmatch(r"https://ec\.nintendo\.com/HK/zh/titles/\d+/?", url):
+        return ("no_url", None)
+    try:
+        page = fetch(url, {"User-Agent": "Mozilla/5.0"}).replace('\\"', '"')
+        regular = re.search(r'"regularPrice":\{"rawValue":"([0-9]+(?:\.[0-9]{1,2})?)","currency":"HKD"', page)
+        if regular:
+            discount = re.search(
+                r'"discountPrice":(null|\{"rawValue":"([0-9]+(?:\.[0-9]{1,2})?)","currency":"HKD")',
+                page[regular.end():regular.end() + 400],
+            )
+            if discount:
+                return ("ok", price_number(discount.group(2) if discount.group(2) else regular.group(1)))
+        match = re.search(
+            r'"offers":\{"@type":"Offer","price":(?:"([0-9]+(?:\.[0-9]{1,2})?)"|([0-9]+(?:\.[0-9]{1,2})?)),'
+            r'"priceCurrency":"HKD"',
+            page,
+        )
+        if match:
+            return ("ok", price_number(match.group(1) or match.group(2)))
+        return ("unavailable", None)
+    except (HTTPError, URLError, TimeoutError, ValueError, TypeError) as exc:
+        return (f"error: {exc}", None)
+
+
+def store_price(job: tuple[str, dict]) -> tuple[str, str, float | None]:
+    kind, item = job
+    if kind == "steam":
+        return (kind, *steam_price(item))
+    if kind == "ps":
+        return (kind, *playstation_price(item))
+    return (kind, *nintendo_price(item))
+
+
 def write_json(path: Path, data: dict) -> None:
     path.write_text(
         json.dumps(data, ensure_ascii=False, separators=(", ", ": ")),
@@ -168,21 +236,27 @@ def main() -> int:
                 item["votes"] = count
                 movie_changed = True
 
-    steam_games = [item for item in games if item.get("steam_url")]
+    price_jobs = [
+        (kind, item)
+        for item in games
+        for kind in ("steam", "ps", "ns")
+        if item.get(f"{kind}_url")
+    ]
     with ThreadPoolExecutor(max_workers=5) as pool:
-        price_results = list(pool.map(steam_price, steam_games))
-    for item, (status, price) in zip(steam_games, price_results):
+        price_results = list(pool.map(store_price, price_jobs))
+    labels = {"steam": "Steam 国区", "ps": "PS 港服", "ns": "Nintendo 港服"}
+    for (kind, item), (source, status, price) in zip(price_jobs, price_results):
         if status.startswith("error:"):
-            errors.append(f"Steam {item['title']}: {status}")
+            errors.append(f"{labels[source]} {item['title']}: {status}")
         if status != "ok":
             continue
-        old_price = item.get("steam_price")
+        old_price = item.get(f"{source}_price")
         if old_price != price:
-            changes.append(f"游戏 {item['title']} Steam 国区现价: {old_price} → {price}")
-            item["steam_price"] = price
+            changes.append(f"游戏 {item['title']} {labels[source]}现价: {old_price} → {price}")
+            item[f"{source}_price"] = price
             game_changed = True
         for platform in item.get("plats", []):
-            if platform.get("key") == "steam" and platform.get("price") != price:
+            if platform.get("key") == source and platform.get("price") != price:
                 platform["price"] = price
                 game_changed = True
 

@@ -93,6 +93,10 @@ def validate(root: Path, check_images: bool) -> list[str]:
                                 fail(errors, f"{label}: unknown platform")
                             if not str(platform.get("url") or "").startswith("https://"):
                                 fail(errors, f"{label}: invalid platform URL")
+                    for key in ("steam", "ps", "ns"):
+                        platform = next((p for p in (platforms or []) if p.get("key") == key), None)
+                        if platform and platform.get("price") != item.get(f"{key}_price"):
+                            fail(errors, f"{label}: {key} price mismatch between top-level and plats")
                     candidates = [item.get("cover_img")] if item.get("cover_img") else []
                     candidates += [p.get("img") for p in (platforms or []) if p.get("img")]
                     if candidates:

@@ -36,6 +36,15 @@ class CalendarTests(unittest.TestCase):
         _,movies=self.data([(2026,10),(2026,11),(2026,12)])
         self.assertIn('game/movie month groups disagree',self.validate(games,movies))
 
+    def test_platform_price_mismatch_rejected(self):
+        games,movies=self.data([(2026,11),(2026,12),(2027,1)])
+        games['groups'][0]['games']=[{
+            'title':'Mismatch','date':'2026-11-01','year':2026,'month':11,'day':1,
+            'mc':None,'ps_price':100,
+            'plats':[{'key':'ps','url':'https://store.playstation.com/zh-hans-hk/concept/10005193','price':90}],
+        }]
+        self.assertIn('game Mismatch: ps price mismatch between top-level and plats',self.validate(games,movies))
+
     def test_published_proposal(self):
         self.assertEqual(check_data.validate(ROOT,False),[])
 
@@ -93,5 +102,46 @@ class SteamPriceTests(unittest.TestCase):
         body=json.dumps({'2288340':{'success':True,'data':{'steam_appid':2288340,'type':'game','price_overview':{'currency':'CNY','final':29800}}}})
         with patch.object(update_scores,'fetch',return_value=body):
             self.assertEqual(update_scores.steam_price({'steam_url':'https://store.steampowered.com/app/2288340/'}),('ok',298.0))
+
+class PlayStationPriceTests(unittest.TestCase):
+    def test_discounted_hkd_price(self):
+        body = '"price":{"__typename":"Price","basePrice":"HK$385.00","discountedPrice":"HK$346.50"}'
+        with patch.object(update_scores, 'fetch', return_value=body):
+            self.assertEqual(update_scores.playstation_price({'ps_url':'https://store.playstation.com/zh-hans-hk/concept/10005193'}), ('ok',346.5))
+
+    def test_json_ld_price_fallback(self):
+        body = '"offers":{"@type":"Offer","price":398,"priceCurrency":"HKD"}'
+        with patch.object(update_scores, 'fetch', return_value=body):
+            self.assertEqual(update_scores.playstation_price({'ps_url':'https://store.playstation.com/zh-hans-hk/product/EP0001-PPSA34056_00-STBSTD0000000000'}), ('ok',398))
+
+    def test_non_hkd_or_missing_price_is_unavailable(self):
+        with patch.object(update_scores, 'fetch', return_value='"priceCurrency":"USD"'):
+            self.assertEqual(update_scores.playstation_price({'ps_url':'https://store.playstation.com/zh-hans-hk/concept/10005193'}), ('unavailable',None))
+
+    def test_invalid_playstation_url(self):
+        self.assertEqual(update_scores.playstation_price({'ps_url':'https://example.com/game'}), ('no_url',None))
+
+class NintendoPriceTests(unittest.TestCase):
+    def test_regular_hkd_price(self):
+        body = '{\\"regularPrice\\":{\\"rawValue\\":\\"449\\",\\"currency\\":\\"HKD\\"},\\"discountPrice\\":null}'
+        with patch.object(update_scores, 'fetch', return_value=body):
+            self.assertEqual(update_scores.nintendo_price({'ns_url':'https://ec.nintendo.com/HK/zh/titles/70010000135074'}), ('ok',449))
+
+    def test_discounted_hkd_price(self):
+        body = '{\\"regularPrice\\":{\\"rawValue\\":\\"449\\",\\"currency\\":\\"HKD\\"},\\"discountPrice\\":{\\"rawValue\\":\\"399.50\\",\\"currency\\":\\"HKD\\"}}'
+        with patch.object(update_scores, 'fetch', return_value=body):
+            self.assertEqual(update_scores.nintendo_price({'ns_url':'https://ec.nintendo.com/HK/zh/titles/70010000135074'}), ('ok',399.5))
+
+    def test_json_ld_price_fallback(self):
+        body = '"offers":{"@type":"Offer","price":"449","priceCurrency":"HKD"}'
+        with patch.object(update_scores, 'fetch', return_value=body):
+            self.assertEqual(update_scores.nintendo_price({'ns_url':'https://ec.nintendo.com/HK/zh/titles/70010000135074'}), ('ok',449))
+
+    def test_non_hkd_or_missing_price_is_unavailable(self):
+        with patch.object(update_scores, 'fetch', return_value='"priceCurrency":"USD"'):
+            self.assertEqual(update_scores.nintendo_price({'ns_url':'https://ec.nintendo.com/HK/zh/titles/70010000135074'}), ('unavailable',None))
+
+    def test_invalid_nintendo_url(self):
+        self.assertEqual(update_scores.nintendo_price({'ns_url':'https://example.com/game'}), ('no_url',None))
 
 if __name__=='__main__':unittest.main()

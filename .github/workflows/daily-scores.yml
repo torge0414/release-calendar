@@ -1,4 +1,4 @@
-name: Daily score and Steam price update
+name: Daily score and store price update
 
 on:
   schedule:
@@ -25,18 +25,18 @@ jobs:
           python-version: "3.12"
       - name: Validate existing data
         run: python scripts/check_data.py
-      - name: Refresh existing scores and Steam prices
+      - name: Refresh existing scores and store prices
         run: python scripts/update_scores.py
       - name: Validate updated data
         run: python scripts/check_data.py
       - name: Commit only actual changes
         run: |
           if git diff --quiet -- releases.json movies.json; then
-            echo "No score or price changes."
+            echo "No score or store price changes."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add releases.json movies.json
-          git commit -m "自动更新评分和 Steam 价格"
+          git commit -m "自动更新评分和各平台价格"
           git push origin HEAD:main

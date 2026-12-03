@@ -42,7 +42,7 @@
 | --- | --- |
 | 月度名单 | Kimi；只在用户明确要求时手动更新，不设每月 1 日或 15 日定时任务（§10） |
 | 网站具体任务 | Kimi，从改动、验证到发布全程负责 |
-| 每日评分与 Steam 价格 | 现有 GitHub Actions，不另建 |
+| 每日评分与各平台价格 | 现有 GitHub Actions，不另建 |
 
 协作与发布规则：
 
@@ -63,7 +63,7 @@
 - 游戏和电影都只显示上月、本月、下月，按时间升序，跨年也必须成立。月份页签永远只有 3 个，写「上月 / 本月 / 下月」，不要改成更多月份，也不要在页签上再写一遍月份名。
 - 2026-12-02 起，月度名单不再按每月 1 日或 15 日自动更新，只有用户明确要求时才由 Kimi 手动更新。常规更新保留上月已发布清单，重新核对本月和下月（§10）；用户指定的更新范围和清理优先。
 - 每天更新保留条目的现有评分。下月游戏如果提前有媒体评分也要更新，不要按「已发售」过滤。
-- 日常刷新不得增删清单、改发行日期或平台。Steam 国区现价由现有自动任务更新。
+- 日常刷新不得增删清单、改发行日期或平台。Steam 国区、PS 港服、Nintendo 港服现价由现有自动任务更新。
 - 来源失败、未开放评分或价格时保留有效旧值。不能清空，也不能用未评分的 0 覆盖有效的电影评分或人数。
 - 游戏是重点精选，不是所有新发售作品。旧作换平台上市要剔除（§4）。
 - 2026-12-01 用户移除音乐分类。月度名单从此只整理游戏和电影。
@@ -200,7 +200,7 @@
 
 顶层是 `fetched_at`、`updated`、`groups`。每个 group 有 `year`、`month`、`label`、`games`。游戏字段主要是 `title`、`date`、`year/month/day`、`dev`、`mc`、`mc_url`、`plats`、`cover_img`，以及顶层 `steam/ps/ns` 和对应的 `_url/_img/_price`。
 
-`plats[].key` 只用 `steam`、`ps`、`ns`，配套 `name/date/url/img/price`。页面平台按钮和价格读 `plats`，所以顶层 `steam_price` 必须和 `plats` 里的 Steam 价格一致。
+`plats[].key` 只用 `steam`、`ps`、`ns`，配套 `name/date/url/img/price`。页面平台按钮和价格读 `plats`，所以顶层 `steam_price`、`ps_price`、`ns_price` 必须与 `plats` 里对应平台的价格一致。
 
 `dev`、中英双语标题和括号说明都可以留在 JSON 里供维护时辨认。页面不显示开发商，标题在显示时处理（§7），不要为了对齐页面改 JSON。
 
@@ -355,7 +355,7 @@ release-calendar/
 │  ├─ test_movie_posters.py TMDB 影片匹配、语言和比例优先级、缺图、等比缩放测试（需要 Pillow）
 │  ├─ verify_live.py      等待目标 Pages 构建并比较线上与本地正式 JSON
 │  ├─ test_verify_live.py  Pages 状态、线上数据与只读 API 后备测试
-│  ├─ update_scores.py     现有评分及 Steam 国区价格刷新；--dry-run 不写文件
+│  ├─ update_scores.py     现有评分及 Steam / PS / Nintendo 价格刷新；--dry-run 不写文件
 │  ├─ monthly_prep.py      手动月度准备：滚动窗口、抓候选、从 TMDB 下载海报
 │  └─ requirements-workflows.txt 工作流校验专用 PyYAML 版本
 ├─ candidates/             latest.json、review.json、posters/ 和 publish.json，不被页面读取
@@ -394,17 +394,18 @@ release-calendar/
 
 ## 9. 每日自动化
 
-### 评分和 Steam 现价：`.github/workflows/daily-scores.yml`
+### 评分和各平台现价：`.github/workflows/daily-scores.yml`
 
 计划时间每天两次：UTC 00:00 和 10:00（北京时间 08:00 和 18:00，2026-10-23 用户同意从每天一次改成两次，因为大作的评分常在发售前一天才出，一天一次会空档近一天），也可手动 `workflow_dispatch`。scheduled run 经常晚点（实测晚 1～7 小时），不要向用户承诺固定时间一定更新完。
 
-用 Python 3.12 跑 `scripts/update_scores.py`，前后各跑一次 `check_data.py`。只有 `releases.json` 或 `movies.json` 真有变化才提交并推 `main`，提交说明是「自动更新评分和 Steam 价格」。用仓库 `GITHUB_TOKEN`，不需要私人 token。
+用 Python 3.12 跑 `scripts/update_scores.py`，前后各跑一次 `check_data.py`。只有 `releases.json` 或 `movies.json` 真有变化才提交并推 `main`，提交说明是「自动更新评分和各平台价格」。用仓库 `GITHUB_TOKEN`，不需要私人 token。
 
 脚本行为：
 
 - 只读取现有 `mc_url`、电影 `sid` 和 Steam 链接，遍历全部保留月份，不区分已发售或未发售。不增删作品，不改日期或平台。
 - 游戏更新 `mc`，电影更新 `score` 和 `votes`。没有游戏媒体评论数量字段，不要承诺这个功能存在。
-- Steam 更新顶层 `steam_price` 和 `plats` 内价格（中国区人民币现价，含折扣）；编号或币种不符、价格未开放、接口失败时保留旧价。套装先核对 `steam_package_apps` 再接受价格。不刷新 PS / Nintendo 价格。
+- Steam 更新顶层 `steam_price` 和 `plats` 内价格（中国区人民币现价，含折扣）；编号或币种不符、价格未开放、接口失败时保留旧价。套装先核对 `steam_package_apps` 再接受价格。
+- PS 与 Nintendo 分别更新顶层 `ps_price`、`ns_price` 及 `plats` 内价格，只接受港服 HKD。PS 优先读 `discountedPrice`，Nintendo 优先读 `discountPrice`，没有折扣时用常规价；未标价、币种不符、页面结构无法确认或请求失败时保留旧值，不猜测免费价格。
 - 豆瓣没有评分或人数时，不用空或 0 覆盖旧值。
 - 评分来源请求错误超过计入来源的一半时，整次失败且不写文件。Steam 错误不计入这个门槛；这只保护评分请求，不是所有外部失败的总开关。
 - Metacritic 页面打开了但解析不到分数时记为 `unrated`，不算请求错误。页面改版后旧分数可能一直留着、也没有失败报警，要看日志。来源改版时需更新 `update_scores.py`。
@@ -417,9 +418,9 @@ release-calendar/
 
 ## 10. 月度名单手动更新（仅用户要求时）
 
-2026-12-02 起取消每月 1 日与 15 日的定时准备和名单整理。只有用户明确要求更新月度名单时，Kimi 才执行本节流程；每日评分与 Steam 价格更新不受此限制。常规更新保留上月已发布清单，重新整理本月与下月的游戏和电影（游戏按 §4、电影按 §4A），用户指定的更新范围优先。流程分三步：
+2026-12-02 起取消每月 1 日与 15 日的定时准备和名单整理。只有用户明确要求更新月度名单时，Kimi 才执行本节流程；每日评分与各平台价格更新不受此限制。常规更新保留上月已发布清单，重新整理本月与下月的游戏和电影（游戏按 §4、电影按 §4A），用户指定的更新范围优先。流程分三步：
 
-1. **手动运行 GitHub Actions 准备**（`.github/workflows/monthly-prep.yml` → `scripts/monthly_prep.py`，仅 `workflow_dispatch`）：把两份 JSON 滚动到新的三个月窗口，去掉过期月份、补空的新下月并保留已有条目。把豆瓣电影候选写入 `candidates/latest.json`，并记录本次 `run_id`。游戏优先取 Wikipedia；任一年度失败时再用 Steam 官方即将发行页补足，不能用空候选冒充成功。两个来源都无法提供游戏候选时，`check_candidates.py` 和月度准备都会失败；使用降级源会产生明确警告。热度过线的影片按 §6 从 TMDB 下载海报，单个来源失败记入 `errors`，其余来源照常收集。收录名单由下一步的 Kimi 决定。
+1. **手动运行 GitHub Actions 准备**（`.github/workflows/monthly-prep.yml` → `scripts/monthly_prep.py`，仅 `workflow_dispatch`）：把两份 JSON 滚动到新的三个月窗口，去掉过期月份、补空的新下月并保留已有条目。把豆瓣电影候选写入 `candidates/latest.json`，并记录本次 `run_id`。游戏优先取 Wikipedia；任一年度失败时同时用 Steam 官方即将发行页和 Game Informer 年度发行表补足，候选覆盖 Steam、PlayStation 与 Nintendo，不能用空候选冒充成功。各来源都无法提供游戏候选时，`check_candidates.py` 和月度准备都会失败；使用降级源会产生明确警告。热度过线的影片按 §6 从 TMDB 下载海报，单个来源失败记入 `errors`，其余来源照常收集。收录名单由下一步的 Kimi 决定。
 2. **Kimi 手动挑选、记录并提交清单**：读本次生成的 `candidates/latest.json`，按 §4 / §4A 挑选、补查并补齐完整字段，只提交 `candidates/publish.json` 里的本次变化。同步更新同轮 `candidates/review.json`，记录 `preparation_run`、每个新增 / 更新 / 排除 / 暂缓决定、官方来源和理由；旧审核不能掩盖新一轮来源失败。电影发布前必须打开候选海报复核画面，并查看 `poster_source` / `poster_gallery`。不要直接改两份正式 JSON，不要在本地下载或提交电影海报，也不要删除候选海报。常规更新只核对本月和下月，不动上月。清单审阅后运行 `python scripts/refresh_publication_base.py`，把当时两份正式 JSON 的 SHA-256 写入 `base`；这个脚本只能在人工发布前运行，不能放到发布工作流里自动重定基准。
 3. **GitHub Actions 统一发布并验收**：`publish-selection.yml` 监听 `main` 上 `candidates/publish.json` 的变化，也可手动 `workflow_dispatch` 重跑。`apply_publication.py` 在实际数据有变化时要求 `base` 与当前正式 JSON 一致，避免旧清单覆盖每日机器人刚更新的评分或价格；无实际变化的幂等重跑不受旧基准影响。随后移动海报、运行确定性回归检查，只用一个提交写入正式数据、必要图片和已清空的清单。Pages 构建已存在时不重复请求，最后运行 `verify_live.py` 等待目标提交构建成功并比较线上与本地正式 JSON。任一步失败都不能算发布完成。
 
@@ -490,7 +491,7 @@ Node 检查不需要 npm 或第三方包。
 - 候选来源或月度准备变化：`python scripts/test_game_candidates.py`；只运行模拟测试，不为了测试而更新正式名单。
 - 工作流变化：安装校验依赖后运行 `python scripts/check_workflows.py` 和 `python scripts/test_workflows.py`，并在对应的 Actions 中确认真实运行。
 - 发布验收：`python scripts/verify_live.py --commit <完整提交SHA>`，等待 Pages 成功并比较线上 JSON。
-- 评分采集变化：`python scripts/update_scores.py --dry-run`，只访问来源并打印差异，不写文件。要实际写入就去掉 `--dry-run`，之后再跑 `check_data.py`，确认差异只涉及评分、人数、Steam 价格和更新时间。
+- 评分采集变化：`python scripts/update_scores.py --dry-run`，只访问来源并打印差异，不写文件。要实际写入就去掉 `--dry-run`，之后再跑 `check_data.py`，确认差异只涉及评分、人数、Steam / PS / Nintendo 价格和更新时间。
 - 月度电影海报匹配、筛选或缩放变化：`python scripts/test_movie_posters.py`，使用模拟响应。需要核对实际下载时，再按 §6 手动试跑工作流。
 - 图片检查与评分采集要联网。网络阻断或源站拦截要逐条复核，不要把网络失败当成图片坏了，也不要因此删条目。普通界面调整不需要刷新评分。
 
@@ -570,4 +571,4 @@ Node 检查不需要 npm 或第三方包。
 >
 > 网站是原生单页加两份 JSON，没有 npm 构建，只维护上月、本月、下月的游戏精选和内地院线电影。保持当前的月份目录页头、860px 共用栏宽、460×215 游戏封面、齐线衬线评分，以及手机触摸和可访问性规则。不要恢复旧视觉。
 >
-> 2026-12-02 起由 Kimi 完全负责，包括改动、验收和发布。月度名单只在用户明确要求时更新，不再有每月 1 日或 15 日定时任务。收到名单任务后，Kimi 手动运行 `monthly-prep.yml`；游戏候选在 Wikipedia 失败时降级到 Steam，双源失败必须显式报错。Kimi 核对候选，更新同轮 `review.json` 和 `publish.json`，人工刷新 `base` 后再提交，避免旧清单覆盖每日新数据。Actions 统一合并正式 JSON 和电影海报，检查基准、避免重复 Pages 构建，并用 `verify_live.py` 核对线上数据。Kimi 使用本机副本，发布前同步远端；样式改动看真实桌面和手机，配色或字体改动补移动端 WebKit。每日 Actions 会继续更新评分和 Steam 价格，所有写 `main` 的工作流共用互斥组，禁止强推和覆盖新数据。不要自行新建任何月度名单定时任务或扩大清单。
+> 2026-12-02 起由 Kimi 完全负责，包括改动、验收和发布。月度名单只在用户明确要求时更新，不再有每月 1 日或 15 日定时任务。收到名单任务后，Kimi 手动运行 `monthly-prep.yml`；游戏候选在 Wikipedia 失败时降级到 Steam 和 Game Informer，各来源均失败必须显式报错。Kimi 核对候选，更新同轮 `review.json` 和 `publish.json`，人工刷新 `base` 后再提交，避免旧清单覆盖每日新数据。Actions 统一合并正式 JSON 和电影海报，检查基准、避免重复 Pages 构建，并用 `verify_live.py` 核对线上数据。Kimi 使用本机副本，发布前同步远端；样式改动看真实桌面和手机，配色或字体改动补移动端 WebKit。每日 Actions 会继续更新评分和各平台价格，所有写 `main` 的工作流共用互斥组，禁止强推和覆盖新数据。不要自行新建任何月度名单定时任务或扩大清单。

@@ -11,8 +11,8 @@ It only does deterministic work and never chooses titles:
      details for titles inside the window, and posters for titles that pass the
      heat line. TMDB posters are ranked by language and fit to the 2:3 frame.
      Missing posters and download failures are recorded with the candidates.
-   - games: Wikipedia "List of video games released in <year>", with Steam's
-     official upcoming-release list filling any years that Wikipedia fails to provide.
+   - games: Wikipedia "List of video games released in <year>", with Steam and
+     Game Informer schedules filling any years Wikipedia fails to provide.
 Individual source failures are recorded in "errors". Empty game candidates after
 Wikipedia and Steam failures are fatal so they cannot look like a successful run.
 Standard library only except Pillow for lossless-ratio poster resizing in Actions.
@@ -433,10 +433,51 @@ def collect_steam_games(months, errors) -> list[dict]:
     return out
 
 
+def gameinformer_rows(page: str) -> list[dict]:
+    rows = []
+    for match in re.finditer(r'<span class="calendar_entry">(.*?)</span>', page, re.S):
+        entry = match.group(1)
+        title = re.search(r'<a\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>', entry, re.S)
+        platforms = re.search(r'<em>(.*?)</em>', entry, re.S)
+        released = re.search(r'<time[^>]*datetime="(\d{4}-\d{2}-\d{2})[^"]*"', entry)
+        if not title or not platforms or not released:
+            continue
+        clean = lambda value: unescape(re.sub(r"<[^>]+>", "", value)).strip()
+        rows.append({
+            "title": clean(title.group(2)),
+            "platforms": clean(platforms.group(1)),
+            "released": date.fromisoformat(released.group(1)),
+            "url": "https://gameinformer.com" + title.group(1),
+        })
+    return rows
+
+
+def collect_gameinformer_games(months, errors) -> list[dict]:
+    window = {(y, m) for y, m in months}
+    out = []
+    for year in sorted({y for y, _ in months}):
+        try:
+            rows = gameinformer_rows(fetch(f"https://gameinformer.com/{year}"))
+        except (HTTPError, URLError, TimeoutError, ValueError) as exc:
+            errors.append(f"gameinformer schedule {year}: {exc}")
+            continue
+        if not rows:
+            errors.append(f"gameinformer schedule {year}: no valid release entries")
+        for row in rows:
+            released = row["released"]
+            if (released.year, released.month) not in window:
+                continue
+            out.append({"year": released.year, "month": released.month, "day": released.day,
+                        "title": row["title"], "platforms": row["platforms"], "type": "release schedule",
+                        "genre": "", "developer": "", "publisher": "", "source": "gameinformer",
+                        "url": row["url"]})
+    return out
+
+
 def collect_games(months, errors) -> tuple[list[dict], dict]:
     window = {(y, m) for y, m in months}
     out, failed_years = [], []
-    status = {"primary": "wikipedia", "fallback": "steam", "fallback_used": False}
+    status = {"primary": "wikipedia", "fallback": ["steam", "gameinformer"], "fallback_used": False}
     for year in sorted({y for y, _ in months}):
         try:
             for r in wiki_rows(f"List of video games released in {year}"):
@@ -455,11 +496,12 @@ def collect_games(months, errors) -> tuple[list[dict], dict]:
         status["fallback_used"] = True
         status["fallback_years"] = failed_years
         seen = {(poster_title_key(item["title"]), item["year"], item["month"], item["day"]) for item in out}
-        for item in collect_steam_games(months, errors):
-            key = (poster_title_key(item["title"]), item["year"], item["month"], item["day"])
-            if key not in seen:
-                out.append(item)
-                seen.add(key)
+        for collect in (collect_steam_games, collect_gameinformer_games):
+            for item in collect(months, errors):
+                key = (poster_title_key(item["title"]), item["year"], item["month"], item["day"])
+                if key not in seen:
+                    out.append(item)
+                    seen.add(key)
     return out, status
 
 

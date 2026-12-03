@@ -24,6 +24,29 @@ class GameCandidateTests(unittest.TestCase):
     def test_steam_rows_skip_undated_entries(self):
         self.assertEqual(monthly_prep.steam_rows(row("100", "Undated", "Coming soon")), [])
 
+    def test_gameinformer_rows_include_playstation_and_nintendo(self):
+        page = (
+            '<span class="calendar_entry"><a href="/product/metroid-ravenous">Metroid Ravenous</a>'
+            '(<em>Switch 2</em>) – <time datetime="2027-01-28T12:00:00Z">January 28</time></span>'
+            '<span class="calendar_entry"><a href="/product/until-dawn-2">Until Dawn 2</a>'
+            '(<em>PlayStation 5</em>) – <time datetime="2027-01-28T12:00:00Z">January 28</time></span>'
+        )
+        rows = monthly_prep.gameinformer_rows(page)
+        self.assertEqual([row["platforms"] for row in rows], ["Switch 2", "PlayStation 5"])
+        self.assertEqual(rows[0]["released"].isoformat(), "2027-01-28")
+
+    def test_gameinformer_collection_keeps_cross_platform_candidates(self):
+        page = (
+            '<span class="calendar_entry"><a href="/product/fateextra-record">Fate/Extra Record</a>'
+            '(<em>PlayStation 5, PlayStation 4, Switch, PC</em>) – '
+            '<time datetime="2027-01-28T12:00:00Z">January 28</time></span>'
+        )
+        with patch.object(monthly_prep, "fetch", return_value=page):
+            result = monthly_prep.collect_gameinformer_games([(2027, 1)], [])
+        self.assertEqual(result[0]["source"], "gameinformer")
+        self.assertIn("PlayStation 5", result[0]["platforms"])
+        self.assertIn("Switch", result[0]["platforms"])
+
     def test_steam_collection_filters_window_and_stops_after_it(self):
         page = row("100", "Current", "Dec 14, 2026") + row("101", "Later", "Feb 1, 2027")
         with patch.object(monthly_prep, "fetch", return_value=page):
@@ -35,7 +58,8 @@ class GameCandidateTests(unittest.TestCase):
     def test_wikipedia_failure_uses_steam_fallback(self):
         candidate = {"year": 2026, "month": 12, "day": 14, "title": "Fallback"}
         with patch.object(monthly_prep, "wiki_rows", side_effect=HTTPError("url", 429, "limited", {}, None)), \
-                patch.object(monthly_prep, "collect_steam_games", return_value=[candidate]) as fallback:
+                patch.object(monthly_prep, "collect_steam_games", return_value=[candidate]) as fallback, \
+                patch.object(monthly_prep, "collect_gameinformer_games", return_value=[]):
             games, status = monthly_prep.collect_games([(2026, 12)], [])
         self.assertEqual(games, [candidate])
         self.assertTrue(status["fallback_used"])
@@ -44,11 +68,13 @@ class GameCandidateTests(unittest.TestCase):
     def test_wikipedia_candidates_do_not_call_fallback(self):
         wiki = [{"cells": ["Dec 14", "Example", "PC", "New", "RPG", "Dev", "Publisher"]}]
         with patch.object(monthly_prep, "wiki_rows", return_value=wiki), \
-                patch.object(monthly_prep, "collect_steam_games") as fallback:
+                patch.object(monthly_prep, "collect_steam_games") as fallback, \
+                patch.object(monthly_prep, "collect_gameinformer_games") as gameinformer:
             games, status = monthly_prep.collect_games([(2026, 12)], [])
         self.assertEqual(games[0]["title"], "Example")
         self.assertFalse(status["fallback_used"])
         fallback.assert_not_called()
+        gameinformer.assert_not_called()
 
     def test_partial_wikipedia_failure_merges_steam_candidates(self):
         wiki = [{"cells": ["Dec 14", "Existing", "PC", "New", "RPG", "Dev", "Publisher"]}]
@@ -60,7 +86,8 @@ class GameCandidateTests(unittest.TestCase):
             return wiki
 
         with patch.object(monthly_prep, "wiki_rows", side_effect=fake_wiki), \
-                patch.object(monthly_prep, "collect_steam_games", return_value=[fallback_candidate]):
+                patch.object(monthly_prep, "collect_steam_games", return_value=[fallback_candidate]), \
+                patch.object(monthly_prep, "collect_gameinformer_games", return_value=[]):
             games, status = monthly_prep.collect_games([(2026, 12), (2027, 1)], [])
         self.assertEqual([game["title"] for game in games], ["Existing", "Fallback"])
         self.assertEqual(status["fallback_years"], [2027])
