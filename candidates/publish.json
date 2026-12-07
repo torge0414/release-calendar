@@ -1,11 +1,52 @@
 {
   "version": 1,
   "games": {
-    "upsert": [],
+    "upsert": [
+      {
+        "title": "STAGE TOUR",
+        "date": "2026-12-10",
+        "year": 2026,
+        "month": 12,
+        "day": 10,
+        "dev": "RedOctane Games",
+        "mc": null,
+        "mc_url": "https://www.metacritic.com/game/stage-tour/",
+        "steam": "2026-12-10",
+        "steam_url": "https://store.steampowered.com/app/4452700/",
+        "steam_img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4452700/7074777401ca32c928e7702567ee08c282ff7393/header.jpg?t=1795002091",
+        "steam_price": 153,
+        "ps": "2026-12-10",
+        "ps_url": "https://store.playstation.com/zh-hans-hk/concept/10019110",
+        "ps_img": "https://image.api.playstation.com/vulcan/ap/rnd/202608/1619/99ee34791b1a80fe6aec3009f72e776eb69930605e89b496.png",
+        "ps_price": 277.2,
+        "plats": [
+          {
+            "key": "steam",
+            "name": "Steam",
+            "date": "2026-12-10",
+            "url": "https://store.steampowered.com/app/4452700/",
+            "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4452700/7074777401ca32c928e7702567ee08c282ff7393/header.jpg?t=1795002091",
+            "price": 153
+          },
+          {
+            "key": "ps",
+            "name": "PS",
+            "date": "2026-12-10",
+            "url": "https://store.playstation.com/zh-hans-hk/concept/10019110",
+            "img": "https://image.api.playstation.com/vulcan/ap/rnd/202608/1619/99ee34791b1a80fe6aec3009f72e776eb69930605e89b496.png",
+            "price": 277.2
+          }
+        ]
+      }
+    ],
     "remove": []
   },
   "movies": {
     "upsert": [],
     "remove": []
+  },
+  "base": {
+    "releases_sha256": "36fec11d943caaf258c3921c5e8c305d6f89b84daa9eaa8fd9ab0a53705f49c4",
+    "movies_sha256": "e1c2b514331802e9efcefcc9e454b6c6683ff49a472746fa3e12e0b5e8867eab"
   }
 }

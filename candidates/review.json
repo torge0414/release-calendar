@@ -3,31 +3,140 @@
   "reviewed_at": "2026-12-07",
   "reviewer": "Kimi",
   "mode": "manual",
-  "scope": "2027-01 movies only",
+  "scope": "保留 2026-11；复核 2026-12 与 2027-01 游戏和电影",
   "window": [
-    {"year": 2026, "month": 11},
-    {"year": 2026, "month": 12},
-    {"year": 2027, "month": 1}
+    {
+      "year": 2026,
+      "month": 11
+    },
+    {
+      "year": 2026,
+      "month": 12
+    },
+    {
+      "year": 2027,
+      "month": 1
+    }
   ],
-  "preparation_run": 47775837339,
-  "games": [],
+  "preparation_run": 47793186723,
+  "games": [
+    {
+      "title": "STAGE TOUR",
+      "decision": "add",
+      "reason": "RedOctane Games 的节奏动作新作，官方确认 2026-12-10 发售；95 首授权曲目、完整巡演模式、多人与多种乐器玩法足以支持重点项目收录。Steam 国区现价 ¥153，PS 港服当前折扣价 HK$277.20；PS UTC 时间换算为北京时间 12 月 10 日。Steam 官方 460×215 头图已打开复核。Nintendo 港服未找到可核对条目，不填链接或价格。其他本月与下月已收录条目经官方商店及发行商公告复核后保持不变。",
+      "sources": [
+        "https://store.steampowered.com/app/4452700/",
+        "https://stagetour.com/blogs/newsroom/getting-ready-for-december-10",
+        "https://store.playstation.com/zh-hans-hk/concept/10019110"
+      ]
+    }
+  ],
   "excluded": [
+    {
+      "title": "Nioh 3 / Nioh 3: Complete Edition",
+      "decision": "exclude",
+      "reason": "《仁王3》已于 2026-02-06 正式发售；2027-01-28 是完整版与 Xbox 换平台发行，不按新作收录。",
+      "sources": [
+        "https://teamninja-studio.com/nioh3/sch/news/",
+        "https://store.steampowered.com/app/3681010/"
+      ]
+    },
+    {
+      "title": "Terranigma",
+      "decision": "exclude",
+      "reason": "1995 年旧作的现代回归版，不是首次发售的新作或符合口径的完全重制新作。",
+      "sources": [
+        "https://store.steampowered.com/app/4193690/",
+        "https://shop.clearrivergames.com/collections/terranigma"
+      ]
+    },
+    {
+      "title": "STARDUST: Wish of Witch",
+      "decision": "exclude",
+      "reason": "Steam 版已于 2026 年 5 月发售，本轮 2026-12-14 是 PS5 与 Switch 2 换平台发行。",
+      "sources": [
+        "https://store.steampowered.com/app/3936730/",
+        "https://store.playstation.com/concept/10020787"
+      ]
+    },
+    {
+      "title": "Attack on Titan 3",
+      "decision": "defer",
+      "reason": "维持手册中既有暂缓决定，本轮不因候选再次出现而擅自加入。",
+      "sources": [
+        "https://store.steampowered.com/app/2916700/"
+      ]
+    },
+    {
+      "title": "Professor Layton and the New World of Steam",
+      "decision": "defer",
+      "reason": "维持手册中既有暂缓决定，本轮不因 Game Informer 档期而擅自加入。",
+      "sources": []
+    },
+    {
+      "title": "Edge of Memories",
+      "decision": "defer",
+      "reason": "维持手册中重点项目规模依据不足的暂不收录决定。",
+      "sources": [
+        "https://store.steampowered.com/app/2738170/"
+      ]
+    },
+    {
+      "title": "Armatus",
+      "decision": "defer",
+      "reason": "维持 2026-12-02 的暂不收录决定，不臆测项目规模。",
+      "sources": [
+        "https://store.steampowered.com/app/3660710/"
+      ]
+    },
+    {
+      "title": "Witchbrook",
+      "decision": "defer",
+      "reason": "维持 2026-12-02 的暂不收录决定，不因全平台发行或候选再次出现而加入。",
+      "sources": [
+        "https://store.steampowered.com/app/1846700/"
+      ]
+    },
+    {
+      "title": "戴高乐之战：淬炼时代",
+      "decision": "exclude",
+      "reason": "本轮豆瓣想看 4837，低于上映前 5000 的收录门槛。",
+      "sources": [
+        "https://movie.douban.com/subject/35524329/"
+      ]
+    },
+    {
+      "title": "愤怒的小鸟3",
+      "decision": "exclude",
+      "reason": "本轮豆瓣想看 3030，低于上映前 5000 的收录门槛。",
+      "sources": [
+        "https://movie.douban.com/subject/35060143/"
+      ]
+    },
+    {
+      "title": "五月天5525大电影：昨日重现",
+      "decision": "exclude",
+      "reason": "属于演唱会影像且热度未过线，符合既有排除范围。",
+      "sources": [
+        "https://movie.douban.com/subject/39065432/"
+      ]
+    },
     {
       "title": "我们的太空",
       "decision": "exclude",
-      "reason": "2027-01 候选，豆瓣想看仅 64，热度不足。",
+      "reason": "本轮豆瓣想看 64，远低于上映前 5000 的收录门槛。",
       "sources": [
         "https://movie.douban.com/subject/37522788/"
       ]
     }
   ],
   "movies": {
-    "decision": "add",
-    "reason": "仅更新 2027 年 1 月电影：新增《勇敢者游戏3：失控世界》，内地 2027-01-09，豆瓣想看 6274；游戏名单与 12 月电影不变。",
+    "decision": "unchanged",
+    "reason": "同轮候选确认 12 月与 1 月现有过线影片继续保留；其余新候选未达到热度门槛或属于纪录片、演唱会影像等排除范围。上月名单不动，本轮没有新增或替换电影海报，现有海报沿用 existing。",
     "sources": [
-      "https://movie.douban.com/subject/34927979/",
-      "https://www.themoviedb.org/movie/1260649"
+      "https://movie.douban.com/coming",
+      "https://movie.douban.com/cinema/nowplaying/beijing/"
     ],
-    "poster_source": "tmdb"
+    "poster_source": "existing"
   }
 }
