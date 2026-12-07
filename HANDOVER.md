@@ -1,6 +1,6 @@
 # Release Calendar 维护手册
 
-更新日期：2026-12-03。本文合并了原来的 `HANDOVER.md`、`MAINTENANCE.md`、`AGENT_COLLABORATION.md` 和 `GAME_SELECTION.md`，是这个项目唯一的维护、协作与收录说明。
+更新日期：2026-12-07。本文合并了原来的 `HANDOVER.md`、`MAINTENANCE.md`、`AGENT_COLLABORATION.md` 和 `GAME_SELECTION.md`，是这个项目唯一的维护、协作与收录说明。
 
 所有面向用户的日期和时间用北京时间（Asia/Shanghai，UTC+8）。
 
@@ -40,7 +40,7 @@
 
 | 事项 | 负责方 |
 | --- | --- |
-| 月度名单 | Kimi；只在用户明确要求时手动更新，不设每月 1 日或 15 日定时任务（§10） |
+| 月度名单 | Kimi；2026-12-07 起由 Orca 自动化在每周一 08:00（Asia/Shanghai）启动完整更新与发布；用户也可明确要求手动更新（§10） |
 | 网站具体任务 | Kimi，从改动、验证到发布全程负责 |
 | 每日评分与各平台价格 | 现有 GitHub Actions，不另建 |
 
@@ -53,7 +53,7 @@
 - 需要本地修改时，**动手前先同步远端基准**：先 `git fetch origin`，核对 `HEAD` 与 `origin/main`；工作区干净且本地没有未推送提交时，先 `git pull --ff-only` 再改。已有未提交改动时先辨认归属并备份，不能为了拉取而覆盖。发布后或隔了一段时间再继续改，也要重新 fetch，不能假定本地仍是最新。
 - `candidates/latest.json` 只是候选快照，不是线上正式名单。判断作品是否已发布必须查远端 `releases.json`、`movies.json`；不能因为本地旧 HEAD 或本地 `img/` 缺文件，就认定线上也没有。2026-11-16 曾因此重复补入线上已有的《饥饿游戏：收获日出》，此后先核对远端再动手。
 - 前端任务尽量不碰 JSON；月度名单任务提交发布清单和同轮 `candidates/review.json` 结构化审核；采集任务分清每日字段刷新和月度名单编辑。每日机器人仍会写 `main`，发布前必须核对其新提交。
-- 月度名单只在用户明确要求时更新。没有请求时，不运行常规月度准备、不提交 `candidates/publish.json`、不改两份正式 JSON；发现名单问题时记录下来并报告用户，等待用户决定。
+- 月度名单由 Orca 自动化在每周一 08:00（Asia/Shanghai）启动更新，用户也可另行明确要求手动更新。除每周定时运行或用户另行明确要求外，不运行常规月度准备、不提交 `candidates/publish.json`、不改两份正式 JSON；发现名单问题时记录下来并报告用户，等待用户决定。
 - 每次交付说明：基准和成果提交、改了哪些文件或函数、实际行为变化、运行过的检查、浏览器证据、未验证的事项和已知限制。遇到规格冲突，先描述具体差异，不静默改回旧版本。
 
 只读本文不产生新的产品需求。没有任务时可以先检查环境、理解代码、记录问题，但不要就此提交、推送、更新月度名单或新建定时任务。
@@ -61,7 +61,7 @@
 ## 3. 用户已确认的要求
 
 - 游戏和电影都只显示上月、本月、下月，按时间升序，跨年也必须成立。月份页签永远只有 3 个，写「上月 / 本月 / 下月」，不要改成更多月份，也不要在页签上再写一遍月份名。
-- 2026-12-02 起，月度名单不再按每月 1 日或 15 日自动更新，只有用户明确要求时才由 Kimi 手动更新。常规更新保留上月已发布清单，重新核对本月和下月（§10）；用户指定的更新范围和清理优先。
+- 2026-12-02 起取消每月 1 日和 15 日的自动更新；2026-12-07 用户明确授权改为由 Orca 自动化在每周一 08:00（Asia/Shanghai）启动 §10 的完整名单更新与发布。用户也可明确要求手动更新。常规更新保留上月已发布清单，重新核对本月和下月；用户指定的更新范围和清理优先。
 - 每天更新保留条目的现有评分。下月游戏如果提前有媒体评分也要更新，不要按「已发售」过滤。
 - 日常刷新不得增删清单、改发行日期或平台。Steam 国区、PS 港服、Nintendo 港服现价由现有自动任务更新。
 - 来源失败、未开放评分或价格时保留有效旧值。不能清空，也不能用未评分的 0 覆盖有效的电影评分或人数。
@@ -362,7 +362,7 @@ release-calendar/
 ├─ .github/workflows/
 │  ├─ daily-scores.yml     每日数据刷新，实际变化才提交
 │  ├─ check-images.yml     手动图片检查
-│  ├─ monthly-prep.yml     仅在用户要求更新月度名单时手动滚动窗口并准备候选数据（§10）
+│  ├─ monthly-prep.yml     每周名单更新或用户手动请求时，通过 workflow_dispatch 滚动窗口并准备候选数据（§10）
 │  ├─ publish-selection.yml 发布清单变化后统一合并数据、搬海报、测试并提交（§10、§12）
 │  └─ publish-movie-poster.yml 后备：手动把指定 sid 的候选 JPEG 海报移入 img/（§12）
 ├─ .nojekyll               GitHub Pages 静态资源标记
@@ -416,19 +416,19 @@ release-calendar/
 
 只能手动触发（Actions 页面的「Check displayed images」），运行 `check_data.py --images`，不修改内容。图片检测只能发现疑似失效链接，不能代替浏览器里的视觉检查。
 
-## 10. 月度名单手动更新（仅用户要求时）
+## 10. 月度名单更新（每周定时，亦可手动请求）
 
-2026-12-02 起取消每月 1 日与 15 日的定时准备和名单整理。只有用户明确要求更新月度名单时，Kimi 才执行本节流程；每日评分与各平台价格更新不受此限制。常规更新保留上月已发布清单，重新整理本月与下月的游戏和电影（游戏按 §4、电影按 §4A），用户指定的更新范围优先。流程分三步：
+2026-12-02 起取消每月 1 日与 15 日的定时准备和名单整理。2026-12-07 用户明确授权通过 Orca 自动化「Release Calendar 每周名单更新」在每周一 08:00（Asia/Shanghai）启动本节完整流程并发布；它每次在新对话中运行，结果发送到 RC主理人的 Chat。这不是给 GitHub Actions 新增 `schedule`，不修改 `.github/workflows`。用户另行明确要求时也可手动运行同一流程；每日评分与各平台价格更新不受此限制。常规更新保留上月已发布清单，重新整理本月与下月的游戏和电影（游戏按 §4、电影按 §4A），用户指定的更新范围优先。流程分三步：
 
 1. **手动运行 GitHub Actions 准备**（`.github/workflows/monthly-prep.yml` → `scripts/monthly_prep.py`，仅 `workflow_dispatch`）：把两份 JSON 滚动到新的三个月窗口，去掉过期月份、补空的新下月并保留已有条目。把豆瓣电影候选写入 `candidates/latest.json`，并记录本次 `run_id`。游戏直接合并 Steam 官方即将发行页（按日期最多前 500 条，作为补充）和 Game Informer 年度完整发行表，**2026-12-03 起正式弃用 Wikipedia，不再发起请求**，候选覆盖 Steam、PlayStation 与 Nintendo，不能用空候选冒充成功。500 条只是采集上限，不是收录上限；人工仍须按官方来源补查重点作品。任一来源失败但另一来源有候选时给出明确警告；各来源都无法提供游戏候选时，`check_candidates.py` 和月度准备都会失败。热度过线的影片按 §6 从 TMDB 下载海报，单个来源失败记入 `errors`，其余来源照常收集。收录名单由下一步的 Kimi 决定。
 2. **Kimi 手动挑选、记录并提交清单**：读本次生成的 `candidates/latest.json`，按 §4 / §4A 挑选、补查并补齐完整字段，只提交 `candidates/publish.json` 里的本次变化。同步更新同轮 `candidates/review.json`，记录 `preparation_run`、每个新增 / 更新 / 排除 / 暂缓决定、官方来源和理由；旧审核不能掩盖新一轮来源失败。电影发布前必须打开候选海报复核画面，并查看 `poster_source` / `poster_gallery`。不要直接改两份正式 JSON，不要在本地下载或提交电影海报，也不要删除候选海报。常规更新只核对本月和下月，不动上月。清单审阅后运行 `python scripts/refresh_publication_base.py`，把当时两份正式 JSON 的 SHA-256 写入 `base`；这个脚本只能在人工发布前运行，不能放到发布工作流里自动重定基准。
 3. **GitHub Actions 统一发布并验收**：`publish-selection.yml` 监听 `main` 上 `candidates/publish.json` 的变化，也可手动 `workflow_dispatch` 重跑。`apply_publication.py` 在实际数据有变化时要求 `base` 与当前正式 JSON 一致，避免旧清单覆盖每日机器人刚更新的评分或价格；无实际变化的幂等重跑不受旧基准影响。随后移动海报、运行确定性回归检查，只用一个提交写入正式数据、必要图片和已清空的清单。Pages 构建已存在时不重复请求，最后运行 `verify_live.py` 等待目标提交构建成功并比较线上与本地正式 JSON。任一步失败都不能算发布完成。
 
-收到月度名单任务后，先同步远端，再在已登录 GitHub 的内置浏览器打开 [准备工作流](https://github.com/torge0414/release-calendar/actions/workflows/monthly-prep.yml)，选择 `main`，留空 `tmdb_test_sids`，用 `Run workflow` 手动触发一次并跟踪到结束。准备完成后，`candidates/latest.json` 的 `generated_at` 须对应本次运行，`window` 须覆盖当时的上月、本月、下月，再开始整理。准备失败或浏览器会话不可用时，报告阻塞和能取得的运行链接，不要使用过期候选猜测名单。
+每次定时或手动名单任务开始后，先同步远端，再在已登录 GitHub 的内置浏览器打开 [准备工作流](https://github.com/torge0414/release-calendar/actions/workflows/monthly-prep.yml)，选择 `main`，留空 `tmdb_test_sids`，用 `Run workflow` 手动触发一次并跟踪到结束。准备完成后，`candidates/latest.json` 的 `generated_at` 须对应本次运行，`window` 须覆盖当时的上月、本月、下月，再开始整理。准备失败或浏览器会话不可用时，报告阻塞和能取得的运行链接，不要使用过期候选猜测名单。
 
 发布工作流声明 `pages: write`。`GITHUB_TOKEN` 推送本身不会触发 legacy Pages，所以工作流会在目标提交没有构建记录时调用 `POST /repos/{owner}/{repo}/pages/builds`；用户推送已触发构建时不重复请求。空清单手动重跑也会执行统一验收。2026-11-12 在工作流提交 `2400589` 上实测：手动发布 run `43166576285` 全部步骤成功（包括 `Request GitHub Pages build`），随后独立 Pages run `43166591814` 成功，`head_sha` 为 `24005893e16d3c952311d337ce635fd278f22cd3`。
 
-仓库里没有能自己判断收录作品的程序，也不要加。挑选由 Kimi 在收到用户明确要求后完成，确定性合并和发布由 Actions 完成。2026-10-06 曾加过 `.github/workflows/monthly-curate.yml`，用户随即要求回退（`66f63e4` → `0cd00ce`）；不要恢复它，也不要新建任何月度名单定时任务。
+仓库里没有能自己判断收录作品的程序，也不要加。挑选由 Kimi 在每周定时任务或用户另行明确要求后完成，确定性合并和发布由 Actions 完成。2026-10-06 曾加过 `.github/workflows/monthly-curate.yml`，用户随即要求回退（`66f63e4` → `0cd00ce`）；不要恢复它。除已获授权的 Orca 每周任务外，不要自行新建其他名单定时任务。
 
 ### 发布清单格式
 
@@ -571,4 +571,4 @@ Node 检查不需要 npm 或第三方包。
 >
 > 网站是原生单页加两份 JSON，没有 npm 构建，只维护上月、本月、下月的游戏精选和内地院线电影。保持当前的月份目录页头、860px 共用栏宽、460×215 游戏封面、齐线衬线评分，以及手机触摸和可访问性规则。不要恢复旧视觉。
 >
-> 2026-12-02 起由 Kimi 完全负责，包括改动、验收和发布。月度名单只在用户明确要求时更新，不再有每月 1 日或 15 日定时任务。收到名单任务后，Kimi 手动运行 `monthly-prep.yml`；游戏候选直接合并 Steam 和 Game Informer，Wikipedia 已弃用，各来源均失败必须显式报错。Kimi 核对候选，更新同轮 `review.json` 和 `publish.json`，人工刷新 `base` 后再提交，避免旧清单覆盖每日新数据。Actions 统一合并正式 JSON 和电影海报，检查基准、避免重复 Pages 构建，并用 `verify_live.py` 核对线上数据。Kimi 使用本机副本，发布前同步远端；样式改动看真实桌面和手机，配色或字体改动补移动端 WebKit。每日 Actions 会继续更新评分和各平台价格，所有写 `main` 的工作流共用互斥组，禁止强推和覆盖新数据。不要自行新建任何月度名单定时任务或扩大清单。
+> 2026-12-02 起由 Kimi 完全负责，包括改动、验收和发布。2026-12-07 用户明确授权 Orca 自动化在每周一 08:00（Asia/Shanghai）启动完整名单更新与发布；用户也可另行明确要求手动运行。每次任务由 Kimi 手动触发 `monthly-prep.yml`；游戏候选直接合并 Steam 和 Game Informer，Wikipedia 已弃用，各来源均失败必须显式报错。Kimi 核对候选，更新同轮 `review.json` 和 `publish.json`，人工刷新 `base` 后再提交，避免旧清单覆盖每日新数据。Actions 统一合并正式 JSON 和电影海报，检查基准、避免重复 Pages 构建，并用 `verify_live.py` 核对线上数据。Kimi 使用本机副本，发布前同步远端；样式改动看真实桌面和手机，配色或字体改动补移动端 WebKit。每日 Actions 会继续更新评分和各平台价格，所有写 `main` 的工作流共用互斥组，禁止强推和覆盖新数据。除已获授权的 Orca 每周任务外，不要自行新建其他名单定时任务或扩大清单。
