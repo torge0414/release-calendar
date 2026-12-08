@@ -815,7 +815,13 @@ async function captureShareCard(card){
   const cardCanvas = await window.html2canvas(card, {
     backgroundColor, scale, useCORS: true, logging: false, imageTimeout: 7000,
     ignoreElements: element=>element.tagName === 'IMG' && !card.contains(element),
-    onclone: (_, clone)=>{
+    onclone: (clonedDocument, clone)=>{
+      const title = clone.querySelector('.t');
+      if(title){
+        const fontFamily = clonedDocument.defaultView.getComputedStyle(title).fontFamily;
+        // Canvas 重绘不应用齐线数字特性；手机的无衬线标题保持原字体栈。
+        if(fontFamily.startsWith('Georgia,')) title.style.fontFamily = '"Times New Roman",' + fontFamily;
+      }
       if(clone.classList.contains('mv')){
         // 去掉同排较高卡片撑出的空白。
         clone.style.alignSelf = 'start';
