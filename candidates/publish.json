@@ -2,10 +2,18 @@
   "version": 1,
   "games": {
     "upsert": [],
-    "remove": []
+    "remove": [
+      "末世神枪",
+      "《战争传说》扩展包：法登萨骑士",
+      "Arizona Sunshine"
+    ]
   },
   "movies": {
     "upsert": [],
     "remove": []
+  },
+  "base": {
+    "releases_sha256": "5193e45bc5d370c98c1ac7316082b09181700c90d9afcf2a671afe8ec3c97db6",
+    "movies_sha256": "27ee13dded4e1c63ac4e78ea977611e08c319ab9509ed73202a437b4b6cf8fd4"
   }
 }

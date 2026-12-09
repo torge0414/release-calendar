@@ -119,6 +119,9 @@
 | Clive Barker's Hellraiser: Revival | 2026-10-07 用户决定剔除（提交 `3944245`）：知名度来自恐怖电影 IP，不是知名游戏系列；体量未公开，与 Remothered 同属影视授权恐怖衍生作 | [Steam 1551980](https://store.steampowered.com/app/1551980/) |
 | Witchbrook（巫奇魔法学院） | 2026-12-02 复审：独立生活模拟项目，官方介绍尚不足以确认符合本清单的大中型重点项目口径；不因高愿望单或全平台发行自动收录 | [Steam 1846700](https://store.steampowered.com/app/1846700/) |
 | Armatus | 2026-12-02 复审：第三人称 roguelite 射击新 IP，当前重点项目规模依据不足，暂不收录，不臆测预算 | [Steam 3660710](https://store.steampowered.com/app/3660710/) |
+| 末世神枪 | 2026-12-09 同轮复审移出，暂缓收录。开发团队的发售公告明确说明团队规模较小。官方资料确认完整单人及联机战役，目前缺少足够的中大型项目规模依据。 | [开发者公告](https://store.steampowered.com/news/app/3734220/view/1851095567592534) |
+| 《战争传说》扩展包：法登萨骑士 | 2026-12-09 同轮复审移出，暂缓收录。付费扩展包含法登萨新区域、分支剧情和地域首领。同期免费更新包含骑兵职业、骑战和育马等机制，现有资料不足以确认付费剧情扩展达到大型 DLC 的体量。 | [Shiro Games 公告](https://store.steampowered.com/news/app/1527950/view/1848557880479483) |
+| Arizona Sunshine（2027 第三人称重制版） | 2026-12-09 同轮复审移出，暂缓收录。官方确认是基于 VR 2 故事的第三人称重制，新增分屏合作及可操控的 Buddy，目前缺少大中型重制项目的规模依据。 | [Vertigo Games 官方项目页](https://arizona-sunshine.com/) |
 
 2026-10-07 用户补充确认：知名 IP 的衍生作（如 Hot Wheels、星球大战：银河赛车手、恶魔城、空之轨迹 2）仍按既有编辑判断保留，只剔除 Hellraiser。10 月清单由 12 款减为 11 款。
 

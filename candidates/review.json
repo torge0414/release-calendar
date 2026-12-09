@@ -3,7 +3,7 @@
   "reviewed_at": "2026-12-09",
   "reviewer": "Codex",
   "mode": "manual",
-  "scope": "保留 2026-11；复核 2026-12 与 2027-01 游戏和电影",
+  "scope": "同轮复审 2026-12 与 2027-01 游戏，撤回三项收录；电影沿用同轮审核",
   "window": [
     {
       "year": 2026,
@@ -19,38 +19,35 @@
     }
   ],
   "preparation_run": 48260396844,
-  "games": [
+  "games": [],
+  "excluded": [
     {
       "title": "末世神枪",
-      "decision": "add",
-      "reason": "末世西部类魂射击新作。Steam 官方介绍确认完整单人和联机战役、探索与角色构筑，按重点新 IP 收录。Steam 解锁时间与 PS 港服档期换算后均为北京时间 12 月 8 日。已核对国区和港服现价、中文头图及 Metacritic 媒体评分。",
+      "decision": "defer",
+      "reason": "开发团队的发售公告明确说明团队规模较小。官方资料确认完整单人及联机战役，目前缺少足够的中大型项目规模依据。",
       "sources": [
-        "https://store.steampowered.com/app/3734220/",
-        "https://store.playstation.com/zh-hans-hk/product/UB0874-PPSA31608_00-0159496427397455",
-        "https://www.metacritic.com/game/guns-of-eschaton/",
-        "https://www.4divinity.com/gunsofeschaton"
+        "https://store.steampowered.com/news/app/3734220/view/1851095567592534",
+        "https://store.steampowered.com/app/3734220/"
       ]
     },
     {
       "title": "《战争传说》扩展包：法登萨骑士",
-      "decision": "add",
-      "reason": "大型剧情扩展。Shiro 公布全新法登萨地区、贵族阵营分支剧情、骑士试炼和由选择决定的决战。Steam 预计北京时间 12 月 9 日 23:00 解锁，国区未标价。已核对扩展商店页和 460×215 头图。",
+      "decision": "defer",
+      "reason": "付费扩展包含法登萨新区域、分支剧情和地域首领。同期免费更新包含骑兵职业、骑战和育马等机制，现有资料不足以确认付费剧情扩展达到大型 DLC 的体量。",
       "sources": [
+        "https://store.steampowered.com/news/app/1527950/view/1848557880479483",
         "https://store.steampowered.com/app/5473430/"
       ]
     },
     {
       "title": "Arizona Sunshine",
-      "decision": "add",
-      "reason": "Vertigo 将 VR 2 的故事完整改编为第三人称动作游戏，加入分屏合作、可操作的 Buddy 和新的战斗形式。按重制作品收录。PS 港服北京时间 1 月 21 日 18:00，Steam 北京时间 1 月 22 日 02:00，主档期取已核实的平台较早日期。",
+      "decision": "defer",
+      "reason": "官方确认是基于 VR 2 故事的第三人称重制，新增分屏合作及可操控的 Buddy，目前缺少大中型重制项目的规模依据。",
       "sources": [
         "https://arizona-sunshine.com/",
-        "https://store.steampowered.com/app/4308420/",
-        "https://store.playstation.com/zh-hans-hk/product/EP3392-PPSA38251_00-0316275811660370"
+        "https://store.steampowered.com/app/4308420/"
       ]
-    }
-  ],
-  "excluded": [
+    },
     {
       "title": "雷顿教授与蒸汽新世界",
       "decision": "defer",
