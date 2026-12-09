@@ -1,11 +1,140 @@
 {
   "version": 1,
   "games": {
-    "upsert": [],
+    "upsert": [
+      {
+        "title": "末世神枪",
+        "date": "2026-12-08",
+        "year": 2026,
+        "month": 12,
+        "day": 8,
+        "dev": "Eschatology Entertainment",
+        "mc": 77,
+        "mc_url": "https://www.metacritic.com/game/guns-of-eschaton/",
+        "steam": "2026-12-08",
+        "steam_img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3734220/5a60319590f92352f3598879ffe10f0d98b79a36/header_schinese.jpg?t=1796772741",
+        "steam_url": "https://store.steampowered.com/app/3734220/",
+        "steam_price": 143.1,
+        "ps": "2026-12-08",
+        "ps_img": "https://image.api.playstation.com/vulcan/ap/rnd/202607/0114/b1ac4a232ee4c4c2669ae0e025d87f14140a3177ea3157a9.png",
+        "ps_url": "https://store.playstation.com/zh-hans-hk/product/UB0874-PPSA31608_00-0159496427397455",
+        "ps_price": 199,
+        "plats": [
+          {
+            "key": "steam",
+            "name": "Steam",
+            "date": "2026-12-08",
+            "url": "https://store.steampowered.com/app/3734220/",
+            "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3734220/5a60319590f92352f3598879ffe10f0d98b79a36/header_schinese.jpg?t=1796772741",
+            "price": 143.1
+          },
+          {
+            "key": "ps",
+            "name": "PS",
+            "date": "2026-12-08",
+            "url": "https://store.playstation.com/zh-hans-hk/product/UB0874-PPSA31608_00-0159496427397455",
+            "img": "https://image.api.playstation.com/vulcan/ap/rnd/202607/0114/b1ac4a232ee4c4c2669ae0e025d87f14140a3177ea3157a9.png",
+            "price": 199
+          }
+        ]
+      },
+      {
+        "title": "《战争传说》扩展包：法登萨骑士",
+        "date": "2026-12-09",
+        "year": 2026,
+        "month": 12,
+        "day": 9,
+        "dev": "Shiro Games",
+        "mc": null,
+        "mc_url": null,
+        "steam": "2026-12-09",
+        "steam_img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5473430/17083a1d6b3b84be880b4fa14db3c0ab06ce828c/header.jpg?t=1794926820",
+        "steam_url": "https://store.steampowered.com/app/5473430/",
+        "steam_price": null,
+        "plats": [
+          {
+            "key": "steam",
+            "name": "Steam",
+            "date": "2026-12-09",
+            "url": "https://store.steampowered.com/app/5473430/",
+            "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5473430/17083a1d6b3b84be880b4fa14db3c0ab06ce828c/header.jpg?t=1794926820",
+            "price": null
+          }
+        ]
+      },
+      {
+        "title": "Arizona Sunshine",
+        "date": "2027-01-21",
+        "year": 2027,
+        "month": 1,
+        "day": 21,
+        "dev": "Vertigo Games",
+        "mc": null,
+        "mc_url": null,
+        "steam": "2027-01-22",
+        "steam_img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4308420/efdd952517dca2bbe84428c381d023ce71cc3c1d/header.jpg?t=1796652552",
+        "steam_url": "https://store.steampowered.com/app/4308420/",
+        "steam_price": 78.4,
+        "ps": "2027-01-21",
+        "ps_img": "https://image.api.playstation.com/vulcan/ap/rnd/202606/0321/c39e42b89f8757dc264a134c2552d9b1eae8df5f236d7d78.png",
+        "ps_url": "https://store.playstation.com/zh-hans-hk/product/EP3392-PPSA38251_00-0316275811660370",
+        "ps_price": 158.4,
+        "plats": [
+          {
+            "key": "steam",
+            "name": "Steam",
+            "date": "2027-01-22",
+            "url": "https://store.steampowered.com/app/4308420/",
+            "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4308420/efdd952517dca2bbe84428c381d023ce71cc3c1d/header.jpg?t=1796652552",
+            "price": 78.4
+          },
+          {
+            "key": "ps",
+            "name": "PS",
+            "date": "2027-01-21",
+            "url": "https://store.playstation.com/zh-hans-hk/product/EP3392-PPSA38251_00-0316275811660370",
+            "img": "https://image.api.playstation.com/vulcan/ap/rnd/202606/0321/c39e42b89f8757dc264a134c2552d9b1eae8df5f236d7d78.png",
+            "price": 158.4
+          }
+        ]
+      }
+    ],
     "remove": []
   },
   "movies": {
-    "upsert": [],
+    "upsert": [
+      {
+        "title": "戴高乐之战：淬炼时代",
+        "sid": "35524329",
+        "url": "https://movie.douban.com/subject/35524329/",
+        "date": "2026-12-11",
+        "year": 2026,
+        "month": 12,
+        "day": 11,
+        "score": 7.7,
+        "votes": 2496,
+        "poster": "img/movie_35524329.jpg",
+        "info": "2026 / 法国 / 剧情 传记 历史 / 安东·鲍德里 / 西蒙·阿布卡瑞安 西蒙·拉塞尔·比尔",
+        "directors": [
+          "安东·鲍德里"
+        ],
+        "actors": [
+          "西蒙·阿布卡瑞安",
+          "西蒙·拉塞尔·比尔",
+          "弗洛里安·莱西耶"
+        ],
+        "genres": [
+          "剧情",
+          "传记",
+          "历史"
+        ],
+        "director": "安东·鲍德里"
+      }
+    ],
     "remove": []
+  },
+  "base": {
+    "releases_sha256": "c8aab0dfa1bef7ba9c1c243833ad0faae35ddb6d93a38820b8d5117675e0352a",
+    "movies_sha256": "1f86f043bd246f55b0ed2b6576e7e2a03a8cdc6632b39294292759c800938cc2"
   }
 }

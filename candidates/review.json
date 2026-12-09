@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "reviewed_at": "2026-12-07",
-  "reviewer": "Kimi",
+  "reviewed_at": "2026-12-09",
+  "reviewer": "Codex",
   "mode": "manual",
   "scope": "保留 2026-11；复核 2026-12 与 2027-01 游戏和电影",
   "window": [
@@ -18,24 +18,151 @@
       "month": 1
     }
   ],
-  "preparation_run": 47793186723,
+  "preparation_run": 48260396844,
   "games": [
     {
-      "title": "STAGE TOUR",
+      "title": "末世神枪",
       "decision": "add",
-      "reason": "RedOctane Games 的节奏动作新作，官方确认 2026-12-10 发售；95 首授权曲目、完整巡演模式、多人与多种乐器玩法足以支持重点项目收录。Steam 国区现价 ¥153，PS 港服当前折扣价 HK$277.20；PS UTC 时间换算为北京时间 12 月 10 日。Steam 官方 460×215 头图已打开复核。Nintendo 港服未找到可核对条目，不填链接或价格。其他本月与下月已收录条目经官方商店及发行商公告复核后保持不变。",
+      "reason": "末世西部类魂射击新作。Steam 官方介绍确认完整单人和联机战役、探索与角色构筑，按重点新 IP 收录。Steam 解锁时间与 PS 港服档期换算后均为北京时间 12 月 8 日。已核对国区和港服现价、中文头图及 Metacritic 媒体评分。",
       "sources": [
-        "https://store.steampowered.com/app/4452700/",
-        "https://stagetour.com/blogs/newsroom/getting-ready-for-december-10",
-        "https://store.playstation.com/zh-hans-hk/concept/10019110"
+        "https://store.steampowered.com/app/3734220/",
+        "https://store.playstation.com/zh-hans-hk/product/UB0874-PPSA31608_00-0159496427397455",
+        "https://www.metacritic.com/game/guns-of-eschaton/",
+        "https://www.4divinity.com/gunsofeschaton"
+      ]
+    },
+    {
+      "title": "《战争传说》扩展包：法登萨骑士",
+      "decision": "add",
+      "reason": "大型剧情扩展。Shiro 公布全新法登萨地区、贵族阵营分支剧情、骑士试炼和由选择决定的决战。Steam 预计北京时间 12 月 9 日 23:00 解锁，国区未标价。已核对扩展商店页和 460×215 头图。",
+      "sources": [
+        "https://store.steampowered.com/app/5473430/"
+      ]
+    },
+    {
+      "title": "Arizona Sunshine",
+      "decision": "add",
+      "reason": "Vertigo 将 VR 2 的故事完整改编为第三人称动作游戏，加入分屏合作、可操作的 Buddy 和新的战斗形式。按重制作品收录。PS 港服北京时间 1 月 21 日 18:00，Steam 北京时间 1 月 22 日 02:00，主档期取已核实的平台较早日期。",
+      "sources": [
+        "https://arizona-sunshine.com/",
+        "https://store.steampowered.com/app/4308420/",
+        "https://store.playstation.com/zh-hans-hk/product/EP3392-PPSA38251_00-0316275811660370"
       ]
     }
   ],
   "excluded": [
     {
+      "title": "雷顿教授与蒸汽新世界",
+      "decision": "defer",
+      "reason": "本轮已找到 Steam 国区正式页与 LEVEL5 项目页，并核实 Steam 北京时间 12 月 9 日 23:00 解锁。保留手册中的待用户决定。",
+      "sources": [
+        "https://store.steampowered.com/app/3384600/",
+        "https://www.layton.jp/jouki/"
+      ]
+    },
+    {
+      "title": "Attack on Titan 3",
+      "decision": "defer",
+      "reason": "官方确认整合系列既有剧情，并补充新剧情、战斗和部分重做场面。维持手册既有暂缓决定。",
+      "sources": [
+        "https://store.steampowered.com/app/2916700/",
+        "https://www.koeitecmoamerica.com/attackontitan3/us/"
+      ]
+    },
+    {
+      "title": "Hela：鼠鼠奇旅",
+      "decision": "defer",
+      "reason": "官方确认是完整的合作冒险，现有资料不足以判断符合本日历的大中型重点范围。",
+      "sources": [
+        "https://store.steampowered.com/app/3161310/",
+        "https://helagame.com/"
+      ]
+    },
+    {
+      "title": "Aeterna Lucis",
+      "decision": "defer",
+      "reason": "官方确认是完整的类银河战士恶魔城续作，沿用精选范围，本轮暂不纳入这个系列。",
+      "sources": [
+        "https://store.steampowered.com/app/2710920/"
+      ]
+    },
+    {
+      "title": "A-Train 9 PRIME LINE",
+      "decision": "defer",
+      "reason": "ARTDINK 说明了景观、轨道和地图的扩充，目前缺少足以按完整重制版收录的依据。",
+      "sources": [
+        "https://www.atrain.jp/title/a9pl/",
+        "https://store.steampowered.com/app/5006320/"
+      ]
+    },
+    {
+      "title": "Caves of Qud: Diaspora",
+      "decision": "exclude",
+      "reason": "Steam 明示本次是扩展抢先体验，后续仍会增加主要系统和内容。",
+      "sources": [
+        "https://store.steampowered.com/app/5249200/"
+      ]
+    },
+    {
+      "title": "Surviving Mars: Relaunched – Machine Utopia",
+      "decision": "exclude",
+      "reason": "新增机器人、采矿和铁路等系统，已公布内容以模拟机制为主，未公布大型剧情。",
+      "sources": [
+        "https://store.steampowered.com/app/3889440/"
+      ]
+    },
+    {
+      "title": "Star Trek: Voyager – Across the Unknown: Year of Hell",
+      "decision": "exclude",
+      "reason": "官方定义为独立迷你战役，沿用大型剧情扩展口径。",
+      "sources": [
+        "https://store.steampowered.com/app/4861590/"
+      ]
+    },
+    {
+      "title": "Broken Sword - The Smoking Mirror: Reforged",
+      "decision": "exclude",
+      "reason": "官方说明为原作的画面与体验增强版，按现有重制口径筛选。",
+      "sources": [
+        "https://store.steampowered.com/app/3335460/"
+      ]
+    },
+    {
+      "title": "Demon Tides",
+      "decision": "exclude",
+      "reason": "Steam 原作在 2026 年 2 月已经发售，1 月候选记录为其他平台上市。",
+      "sources": [
+        "https://store.steampowered.com/app/2585890/"
+      ]
+    },
+    {
+      "title": "Wandering Sword",
+      "decision": "exclude",
+      "reason": "《逸剑风云决》原作已于 2023 年 9 月在 Steam 发售，1 月是移植。",
+      "sources": [
+        "https://store.steampowered.com/app/1876890/"
+      ]
+    },
+    {
+      "title": "Dungeons & Dragons: Long Rest Tavern",
+      "decision": "exclude",
+      "reason": "官方介绍是经营酒馆的授权衍生作品，沿用既有重点范围。",
+      "sources": [
+        "https://store.steampowered.com/app/2837690/"
+      ]
+    },
+    {
+      "title": "Starfinder: Afterlight",
+      "decision": "exclude",
+      "reason": "1 月候选记录为抢先体验。",
+      "sources": [
+        "https://store.steampowered.com/app/3245640/"
+      ]
+    },
+    {
       "title": "Nioh 3 / Nioh 3: Complete Edition",
       "decision": "exclude",
-      "reason": "《仁王3》已于 2026-02-06 正式发售；2027-01-28 是完整版与 Xbox 换平台发行，不按新作收录。",
+      "reason": "《仁王3》已于 2026 年 2 月发售；1 月候选是完整版和换平台发行。",
       "sources": [
         "https://teamninja-studio.com/nioh3/sch/news/",
         "https://store.steampowered.com/app/3681010/"
@@ -44,39 +171,15 @@
     {
       "title": "Terranigma",
       "decision": "exclude",
-      "reason": "1995 年旧作的现代回归版，不是首次发售的新作或符合口径的完全重制新作。",
+      "reason": "按 1995 年原作的再发行处理。",
       "sources": [
-        "https://store.steampowered.com/app/4193690/",
-        "https://shop.clearrivergames.com/collections/terranigma"
+        "https://store.steampowered.com/app/4193690/"
       ]
-    },
-    {
-      "title": "STARDUST: Wish of Witch",
-      "decision": "exclude",
-      "reason": "Steam 版已于 2026 年 5 月发售，本轮 2026-12-14 是 PS5 与 Switch 2 换平台发行。",
-      "sources": [
-        "https://store.steampowered.com/app/3936730/",
-        "https://store.playstation.com/concept/10020787"
-      ]
-    },
-    {
-      "title": "Attack on Titan 3",
-      "decision": "defer",
-      "reason": "维持手册中既有暂缓决定，本轮不因候选再次出现而擅自加入。",
-      "sources": [
-        "https://store.steampowered.com/app/2916700/"
-      ]
-    },
-    {
-      "title": "Professor Layton and the New World of Steam",
-      "decision": "defer",
-      "reason": "维持手册中既有暂缓决定，本轮不因 Game Informer 档期而擅自加入。",
-      "sources": []
     },
     {
       "title": "Edge of Memories",
       "decision": "defer",
-      "reason": "维持手册中重点项目规模依据不足的暂不收录决定。",
+      "reason": "保留手册中重点项目规模依据不足的暂缓决定。",
       "sources": [
         "https://store.steampowered.com/app/2738170/"
       ]
@@ -84,7 +187,7 @@
     {
       "title": "Armatus",
       "decision": "defer",
-      "reason": "维持 2026-12-02 的暂不收录决定，不臆测项目规模。",
+      "reason": "保留手册中重点项目规模依据不足的暂缓决定。",
       "sources": [
         "https://store.steampowered.com/app/3660710/"
       ]
@@ -92,51 +195,53 @@
     {
       "title": "Witchbrook",
       "decision": "defer",
-      "reason": "维持 2026-12-02 的暂不收录决定，不因全平台发行或候选再次出现而加入。",
+      "reason": "保留手册中的既有暂缓决定。",
       "sources": [
         "https://store.steampowered.com/app/1846700/"
       ]
     },
     {
-      "title": "戴高乐之战：淬炼时代",
+      "title": "蛛楼",
       "decision": "exclude",
-      "reason": "本轮豆瓣想看 4837，低于上映前 5000 的收录门槛。",
+      "reason": "同轮豆瓣数据为 4,592 人评分，未达到 5,000 的热度线。",
       "sources": [
-        "https://movie.douban.com/subject/35524329/"
+        "https://movie.douban.com/subject/36886420/"
       ]
     },
     {
       "title": "愤怒的小鸟3",
       "decision": "exclude",
-      "reason": "本轮豆瓣想看 3030，低于上映前 5000 的收录门槛。",
+      "reason": "同轮豆瓣想看 3,110，未达到上映前的热度线。",
       "sources": [
         "https://movie.douban.com/subject/35060143/"
       ]
     },
     {
-      "title": "五月天5525大电影：昨日重现",
+      "title": "奇迹男孩",
       "decision": "exclude",
-      "reason": "属于演唱会影像且热度未过线，符合既有排除范围。",
+      "reason": "豆瓣记载 2018 年内地公映，按旧片重映排除。",
       "sources": [
-        "https://movie.douban.com/subject/39065432/"
+        "https://movie.douban.com/subject/26787574/"
       ]
     },
     {
-      "title": "我们的太空",
+      "title": "五月天5525大电影：昨日重现",
       "decision": "exclude",
-      "reason": "本轮豆瓣想看 64，远低于上映前 5000 的收录门槛。",
+      "reason": "演唱会影像，豆瓣想看 2,495。",
       "sources": [
-        "https://movie.douban.com/subject/37522788/"
+        "https://movie.douban.com/subject/39065432/"
       ]
     }
   ],
   "movies": {
-    "decision": "unchanged",
-    "reason": "同轮候选确认 12 月与 1 月现有过线影片继续保留；其余新候选未达到热度门槛或属于纪录片、演唱会影像等排除范围。上月名单不动，本轮没有新增或替换电影海报，现有海报沿用 existing。",
+    "decision": "add",
+    "reason": "新增《戴高乐之战：淬炼时代》。豆瓣确认 12 月 11 日内地上映，想看 5,246。打开 TMDB 本轮候选中文海报复核片名和画面，图片为 600×900。其余 12 月与 1 月现有影片的豆瓣内地档期及热度均过线。",
     "sources": [
-      "https://movie.douban.com/coming",
-      "https://movie.douban.com/cinema/nowplaying/beijing/"
+      "https://movie.douban.com/subject/35524329/",
+      "https://www.themoviedb.org/movie/1165366/images/posters",
+      "https://image.tmdb.org/t/p/original/m5ZHHxx6g4AhSD30MIvibwhrPZ5.jpg"
     ],
-    "poster_source": "existing"
+    "poster_source": "tmdb",
+    "sid": "35524329"
   }
 }
