@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "reviewed_at": "2026-12-09",
-  "reviewer": "Codex",
+  "reviewed_at": "2026-12-14",
+  "reviewer": "Antigravity",
   "mode": "manual",
-  "scope": "同轮复审 2026-12 与 2027-01 游戏，撤回三项收录；电影沿用同轮审核",
+  "scope": "常规核对 2026-12 与 2027-01 游戏和电影；保留 2026-11 已发布清单",
   "window": [
     {
       "year": 2026,
@@ -18,165 +18,202 @@
       "month": 1
     }
   ],
-  "preparation_run": 48260396844,
-  "games": [],
+  "preparation_run": 49227926783,
+  "games": [
+    {
+      "title": "《极限竞速：地平线 6》“赛车手乐园”",
+      "decision": "add",
+      "reason": "Xbox 第一方核心系列《极限竞速：地平线 6》首个大型剧情扩展，TGA 2026 正式公布冲绳新地图（系列历代最大扩展地图）、四大车圈全新战役与 10 款新车，Steam 与官方确认 2027 年 1 月 21 日发售。采用官方主视觉裁切为 460×215 本地封面以避开 Steam 紫色 DLC 角标。",
+      "sources": [
+        "https://store.steampowered.com/app/4439240/",
+        "https://forza.net/news/forza-horizon-6-racers-paradise",
+        "https://www.metacritic.com/game/forza-horizon-6-racers-paradise/"
+      ]
+    },
+    {
+      "title": "超级枪弹辩驳２×２",
+      "decision": "update",
+      "reason": "补充已核实的 Nintendo 港服商店入口与现价（HKD 338，2027-01-14）及 Metacritic 页面链接。",
+      "sources": [
+        "https://ec.nintendo.com/HK/zh/titles/70010000099562",
+        "https://www.metacritic.com/game/danganronpa-2x2/"
+      ]
+    },
+    {
+      "title": "Fate/EXTRA Record",
+      "decision": "update",
+      "reason": "补充已核实的 Nintendo 港服商店入口与现价（HKD 388，2027-01-28）及 Metacritic 页面链接。",
+      "sources": [
+        "https://ec.nintendo.com/HK/zh/titles/70010000133070",
+        "https://www.metacritic.com/game/fate-extra-record/"
+      ]
+    },
+    {
+      "title": "白银之城",
+      "decision": "update",
+      "reason": "补充已核实的 Metacritic 页面链接以便每日自动同步评分。",
+      "sources": [
+        "https://www.metacritic.com/game/silver-palace/"
+      ]
+    },
+    {
+      "title": "STRANGER THAN HEAVEN",
+      "decision": "update",
+      "reason": "补充已核实的 Metacritic 页面链接以便每日自动同步评分。",
+      "sources": [
+        "https://www.metacritic.com/game/stranger-than-heaven/"
+      ]
+    },
+    {
+      "title": "无限大",
+      "decision": "update",
+      "reason": "补充已核实的 Metacritic 页面链接以便每日自动同步评分。",
+      "sources": [
+        "https://www.metacritic.com/game/ananta/"
+      ]
+    },
+    {
+      "title": "Until Dawn 2",
+      "decision": "update",
+      "reason": "补充已核实的 Metacritic 页面链接以便每日自动同步评分。",
+      "sources": [
+        "https://www.metacritic.com/game/until-dawn-2/"
+      ]
+    },
+    {
+      "title": "战锤40000：黑暗异端",
+      "decision": "update",
+      "reason": "补充已核实的 Metacritic 页面链接以便每日自动同步评分。",
+      "sources": [
+        "https://www.metacritic.com/game/warhammer-40000-dark-heresy/"
+      ]
+    },
+    {
+      "title": "海岛大亨7",
+      "decision": "update",
+      "reason": "补充已核实的 Metacritic 页面链接以便每日自动同步评分。",
+      "sources": [
+        "https://www.metacritic.com/game/tropico-7/"
+      ]
+    },
+    {
+      "title": "密特罗德 绝境嗜生",
+      "decision": "update",
+      "reason": "补充已核实的 Metacritic 页面链接以便每日自动同步评分。",
+      "sources": [
+        "https://www.metacritic.com/game/metroid-ravenous/"
+      ]
+    }
+  ],
   "excluded": [
+    {
+      "title": "坦克狂途 TankRat",
+      "decision": "exclude",
+      "reason": "原为 2024 年底在 Epic 平台发售的《TankHead》改名扩充再发行，且开发商为独立小团队，按旧作换平台再发行与体量口径排除。",
+      "sources": [
+        "https://store.steampowered.com/app/1637460/"
+      ]
+    },
+    {
+      "title": "13Z: 生肖试炼",
+      "decision": "defer",
+      "reason": "独立动作 Roguelite 项目，缺少大中型重点项目规模依据，按体量口径暂缓。",
+      "sources": [
+        "https://store.steampowered.com/app/2348250/"
+      ]
+    },
+    {
+      "title": "Storyteller: Special Edition",
+      "decision": "exclude",
+      "reason": "原作《Storyteller》已于 2023 年发售，1 月为特别版与多平台再发行。",
+      "sources": [
+        "https://gameinformer.com/product/storyteller-special-edition"
+      ]
+    },
+    {
+      "title": "RollerCoaster Tycoon Wonderworks",
+      "decision": "exclude",
+      "reason": "1 月为抢先体验，按首次正式发售口径排除。",
+      "sources": [
+        "https://gameinformer.com/product/rollercoaster-tycoon-wonderworks-early-access"
+      ]
+    },
+    {
+      "title": "Riders Republic",
+      "decision": "exclude",
+      "reason": "2021 年原作的 Switch 2 移植版，按旧作移植排除。",
+      "sources": [
+        "https://gameinformer.com/product/riders-republic"
+      ]
+    },
+    {
+      "title": "Forza Horizon 6 (PS5 版)",
+      "decision": "exclude",
+      "reason": "本体已于 2026 年 5 月发售，PS5 版属于跨平台移植；本轮仅收录首次发售的大型扩展《赛车手乐园》。",
+      "sources": [
+        "https://forza.net/news/forza-horizon-6-racers-paradise"
+      ]
+    },
     {
       "title": "末世神枪",
       "decision": "defer",
-      "reason": "开发团队的发售公告明确说明团队规模较小。官方资料确认完整单人及联机战役，目前缺少足够的中大型项目规模依据。",
+      "reason": "保留手册中的既有暂缓决定。",
       "sources": [
-        "https://store.steampowered.com/news/app/3734220/view/1851095567592534",
-        "https://store.steampowered.com/app/3734220/"
+        "https://store.steampowered.com/news/app/3734220/view/1851095567592534"
       ]
     },
     {
       "title": "《战争传说》扩展包：法登萨骑士",
       "decision": "defer",
-      "reason": "付费扩展包含法登萨新区域、分支剧情和地域首领。同期免费更新包含骑兵职业、骑战和育马等机制，现有资料不足以确认付费剧情扩展达到大型 DLC 的体量。",
+      "reason": "保留手册中的既有暂缓决定。",
       "sources": [
-        "https://store.steampowered.com/news/app/1527950/view/1848557880479483",
         "https://store.steampowered.com/app/5473430/"
       ]
     },
     {
       "title": "Arizona Sunshine",
       "decision": "defer",
-      "reason": "官方确认是基于 VR 2 故事的第三人称重制，新增分屏合作及可操控的 Buddy，目前缺少大中型重制项目的规模依据。",
+      "reason": "保留手册中的既有暂缓决定。",
       "sources": [
-        "https://arizona-sunshine.com/",
-        "https://store.steampowered.com/app/4308420/"
+        "https://arizona-sunshine.com/"
       ]
     },
     {
       "title": "雷顿教授与蒸汽新世界",
       "decision": "defer",
-      "reason": "本轮已找到 Steam 国区正式页与 LEVEL5 项目页，并核实 Steam 北京时间 12 月 9 日 23:00 解锁。保留手册中的待用户决定。",
+      "reason": "保留手册中待用户决定的暂缓记录。",
       "sources": [
-        "https://store.steampowered.com/app/3384600/",
-        "https://www.layton.jp/jouki/"
+        "https://store.steampowered.com/app/3384600/"
       ]
     },
     {
       "title": "Attack on Titan 3",
       "decision": "defer",
-      "reason": "官方确认整合系列既有剧情，并补充新剧情、战斗和部分重做场面。维持手册既有暂缓决定。",
+      "reason": "保留手册中待用户决定的暂缓记录。",
       "sources": [
-        "https://store.steampowered.com/app/2916700/",
-        "https://www.koeitecmoamerica.com/attackontitan3/us/"
+        "https://store.steampowered.com/app/2916700/"
       ]
     },
     {
       "title": "Hela：鼠鼠奇旅",
       "decision": "defer",
-      "reason": "官方确认是完整的合作冒险，现有资料不足以判断符合本日历的大中型重点范围。",
+      "reason": "保留既有体量依据不足的暂缓决定。",
       "sources": [
-        "https://store.steampowered.com/app/3161310/",
-        "https://helagame.com/"
+        "https://store.steampowered.com/app/3161310/"
       ]
     },
     {
       "title": "Aeterna Lucis",
       "decision": "defer",
-      "reason": "官方确认是完整的类银河战士恶魔城续作，沿用精选范围，本轮暂不纳入这个系列。",
+      "reason": "保留既有暂缓决定。",
       "sources": [
         "https://store.steampowered.com/app/2710920/"
       ]
     },
     {
-      "title": "A-Train 9 PRIME LINE",
-      "decision": "defer",
-      "reason": "ARTDINK 说明了景观、轨道和地图的扩充，目前缺少足以按完整重制版收录的依据。",
-      "sources": [
-        "https://www.atrain.jp/title/a9pl/",
-        "https://store.steampowered.com/app/5006320/"
-      ]
-    },
-    {
-      "title": "Caves of Qud: Diaspora",
-      "decision": "exclude",
-      "reason": "Steam 明示本次是扩展抢先体验，后续仍会增加主要系统和内容。",
-      "sources": [
-        "https://store.steampowered.com/app/5249200/"
-      ]
-    },
-    {
-      "title": "Surviving Mars: Relaunched – Machine Utopia",
-      "decision": "exclude",
-      "reason": "新增机器人、采矿和铁路等系统，已公布内容以模拟机制为主，未公布大型剧情。",
-      "sources": [
-        "https://store.steampowered.com/app/3889440/"
-      ]
-    },
-    {
-      "title": "Star Trek: Voyager – Across the Unknown: Year of Hell",
-      "decision": "exclude",
-      "reason": "官方定义为独立迷你战役，沿用大型剧情扩展口径。",
-      "sources": [
-        "https://store.steampowered.com/app/4861590/"
-      ]
-    },
-    {
-      "title": "Broken Sword - The Smoking Mirror: Reforged",
-      "decision": "exclude",
-      "reason": "官方说明为原作的画面与体验增强版，按现有重制口径筛选。",
-      "sources": [
-        "https://store.steampowered.com/app/3335460/"
-      ]
-    },
-    {
-      "title": "Demon Tides",
-      "decision": "exclude",
-      "reason": "Steam 原作在 2026 年 2 月已经发售，1 月候选记录为其他平台上市。",
-      "sources": [
-        "https://store.steampowered.com/app/2585890/"
-      ]
-    },
-    {
-      "title": "Wandering Sword",
-      "decision": "exclude",
-      "reason": "《逸剑风云决》原作已于 2023 年 9 月在 Steam 发售，1 月是移植。",
-      "sources": [
-        "https://store.steampowered.com/app/1876890/"
-      ]
-    },
-    {
-      "title": "Dungeons & Dragons: Long Rest Tavern",
-      "decision": "exclude",
-      "reason": "官方介绍是经营酒馆的授权衍生作品，沿用既有重点范围。",
-      "sources": [
-        "https://store.steampowered.com/app/2837690/"
-      ]
-    },
-    {
-      "title": "Starfinder: Afterlight",
-      "decision": "exclude",
-      "reason": "1 月候选记录为抢先体验。",
-      "sources": [
-        "https://store.steampowered.com/app/3245640/"
-      ]
-    },
-    {
-      "title": "Nioh 3 / Nioh 3: Complete Edition",
-      "decision": "exclude",
-      "reason": "《仁王3》已于 2026 年 2 月发售；1 月候选是完整版和换平台发行。",
-      "sources": [
-        "https://teamninja-studio.com/nioh3/sch/news/",
-        "https://store.steampowered.com/app/3681010/"
-      ]
-    },
-    {
-      "title": "Terranigma",
-      "decision": "exclude",
-      "reason": "按 1995 年原作的再发行处理。",
-      "sources": [
-        "https://store.steampowered.com/app/4193690/"
-      ]
-    },
-    {
       "title": "Edge of Memories",
       "decision": "defer",
-      "reason": "保留手册中重点项目规模依据不足的暂缓决定。",
+      "reason": "保留手册中规模依据不足的暂缓决定。",
       "sources": [
         "https://store.steampowered.com/app/2738170/"
       ]
@@ -184,7 +221,7 @@
     {
       "title": "Armatus",
       "decision": "defer",
-      "reason": "保留手册中重点项目规模依据不足的暂缓决定。",
+      "reason": "保留手册中规模依据不足的暂缓决定。",
       "sources": [
         "https://store.steampowered.com/app/3660710/"
       ]
@@ -198,47 +235,77 @@
       ]
     },
     {
-      "title": "蛛楼",
+      "title": "Nioh 3 / Nioh 3: Complete Edition",
       "decision": "exclude",
-      "reason": "同轮豆瓣数据为 4,592 人评分，未达到 5,000 的热度线。",
+      "reason": "《仁王3》已于 2026 年 2 月发售，1 月为完整版与换平台发行。",
       "sources": [
-        "https://movie.douban.com/subject/36886420/"
+        "https://store.steampowered.com/app/3681010/"
+      ]
+    },
+    {
+      "title": "Terranigma",
+      "decision": "exclude",
+      "reason": "1995 年原作再发行。",
+      "sources": [
+        "https://store.steampowered.com/app/4193690/"
       ]
     },
     {
       "title": "愤怒的小鸟3",
       "decision": "exclude",
-      "reason": "同轮豆瓣想看 3,110，未达到上映前的热度线。",
+      "reason": "本轮豆瓣想看 3,266，未达 5,000 上映前热度线。",
       "sources": [
         "https://movie.douban.com/subject/35060143/"
       ]
     },
     {
+      "title": "五月天5525大电影：昨日重现",
+      "decision": "exclude",
+      "reason": "演唱会影像且豆瓣想看 2,685 未达热度线。",
+      "sources": [
+        "https://movie.douban.com/subject/39065432/"
+      ]
+    },
+    {
       "title": "奇迹男孩",
       "decision": "exclude",
-      "reason": "豆瓣记载 2018 年内地公映，按旧片重映排除。",
+      "reason": "2018 年内地公映旧片重映。",
       "sources": [
         "https://movie.douban.com/subject/26787574/"
       ]
     },
     {
-      "title": "五月天5525大电影：昨日重现",
+      "title": "魔法秘境",
       "decision": "exclude",
-      "reason": "演唱会影像，豆瓣想看 2,495。",
+      "reason": "2026-11-27 内地上映，属上月条目，按常规更新规则保留上月已发布清单。",
       "sources": [
-        "https://movie.douban.com/subject/39065432/"
+        "https://movie.douban.com/subject/37503053/"
+      ]
+    },
+    {
+      "title": "珠穆朗玛：云中彼岸",
+      "decision": "exclude",
+      "reason": "纪录片且属上月（2026-11-06），按类型和窗口规则排除。",
+      "sources": [
+        "https://movie.douban.com/subject/37822528/"
       ]
     }
   ],
   "movies": {
     "decision": "add",
-    "reason": "新增《戴高乐之战：淬炼时代》。豆瓣确认 12 月 11 日内地上映，想看 5,246。打开 TMDB 本轮候选中文海报复核片名和画面，图片为 600×900。其余 12 月与 1 月现有影片的豆瓣内地档期及热度均过线。",
+    "reason": "新增 2 部 12 月内地新片：《蛛楼》（12-04，豆瓣 6.4 分 / 5,268 人评分，已越过 5,000 门槛）和《无名之辈：意义非凡》（12-31，豆瓣想看 27,296）。两部均在 TMDB 公开海报库人工复核并选用对应内地上映且使用现片名的正式中文海报（《蛛楼》2000×2908 缩至 600×872，替代“即将上映”预告图；《无名之辈：意义非凡》2000×2800 缩至 600×840，替代旧片名“无名之辈2”预告图）。其余 12 月与 1 月已发布影片档期与热度均正常。",
     "sources": [
-      "https://movie.douban.com/subject/35524329/",
-      "https://www.themoviedb.org/movie/1165366/images/posters",
-      "https://image.tmdb.org/t/p/original/m5ZHHxx6g4AhSD30MIvibwhrPZ5.jpg"
+      "https://movie.douban.com/subject/36886420/",
+      "https://www.themoviedb.org/movie/1376400/images/posters",
+      "https://image.tmdb.org/t/p/original/gVkcQybYz3Xj48TyEu086PelFhw.jpg",
+      "https://movie.douban.com/subject/36311677/",
+      "https://www.themoviedb.org/movie/1357301/images/posters",
+      "https://image.tmdb.org/t/p/original/j94LgEE0i4qNCtPkrkwojDRGWxd.jpg"
     ],
     "poster_source": "tmdb",
-    "sid": "35524329"
+    "sids": [
+      "36886420",
+      "36311677"
+    ]
   }
 }
