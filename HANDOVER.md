@@ -67,6 +67,7 @@
 - 来源失败、未开放评分或价格时保留有效旧值。不能清空，也不能用未评分的 0 覆盖有效的电影评分或人数。
 - 游戏是重点精选，不是所有新发售作品。旧作换平台上市要剔除（§4）。
 - 2026-12-01 用户移除音乐分类。月度名单从此只整理游戏和电影。
+- 2026-12-14 用户要求每次更新月度列表后即时清除已经完全不再需要的文件：`apply_publication.py` 发布落盘时自动删除 `img/` 下不再被正式清单或页面引用的 `game_*` / `movie_*` 文件，并在清空发布清单时顺带删除 `candidates/posters/` 中未选用的残留候选海报；站点图标等静态资源保留。
 - 用户对视觉很严。样式改动要在真实页面上看过（桌面和手机宽度）再推送。功能能跑不等于视觉验收完成。
 - 发布授权（2026-10-10、10-13）：按用户要求完成的改动，检查通过后直接提交并推送 `main`，确认 Pages 部署和线上效果，不再逐版询问；用户特别说「只改本地」时服从。无实际变化不提交。实际更新、连续来源失败、部署失败或需要决定时简要说明。这项授权针对现有网站的修改发布，不表示可以自行扩大产品范围。
 - 改变收录口径、加回已否决作品、新建或关掉月度任务、改系统权限，都要先得到用户的具体决定，不能当作普通修复顺带做掉。
@@ -425,7 +426,7 @@ release-calendar/
 
 1. **手动运行 GitHub Actions 准备**（`.github/workflows/monthly-prep.yml` → `scripts/monthly_prep.py`，仅 `workflow_dispatch`）：把两份 JSON 滚动到新的三个月窗口，去掉过期月份、补空的新下月并保留已有条目。把豆瓣电影候选写入 `candidates/latest.json`，并记录本次 `run_id`。游戏直接合并 Steam 官方即将发行页（按日期最多前 500 条，作为补充）和 Game Informer 年度完整发行表，**2026-12-03 起正式弃用 Wikipedia，不再发起请求**，候选覆盖 Steam、PlayStation 与 Nintendo，不能用空候选冒充成功。500 条只是采集上限，不是收录上限；人工仍须按官方来源补查重点作品。任一来源失败但另一来源有候选时给出明确警告；各来源都无法提供游戏候选时，`check_candidates.py` 和月度准备都会失败。热度过线的影片按 §6 从 TMDB 下载海报，单个来源失败记入 `errors`，其余来源照常收集。收录名单由下一步的 Kimi 决定。
 2. **Kimi 手动挑选、记录并提交清单**：读本次生成的 `candidates/latest.json`，按 §4 / §4A 挑选、补查并补齐完整字段，只提交 `candidates/publish.json` 里的本次变化。同步更新同轮 `candidates/review.json`，记录 `preparation_run`、每个新增 / 更新 / 排除 / 暂缓决定、官方来源和理由；旧审核不能掩盖新一轮来源失败。电影发布前必须打开候选海报复核画面，并查看 `poster_source` / `poster_gallery`。不要直接改两份正式 JSON，不要在本地下载或提交电影海报，也不要删除候选海报。常规更新只核对本月和下月，不动上月。清单审阅后运行 `python scripts/refresh_publication_base.py`，把当时两份正式 JSON 的 SHA-256 写入 `base`；这个脚本只能在人工发布前运行，不能放到发布工作流里自动重定基准。
-3. **GitHub Actions 统一发布并验收**：`publish-selection.yml` 监听 `main` 上 `candidates/publish.json` 的变化，也可手动 `workflow_dispatch` 重跑。`apply_publication.py` 在实际数据有变化时要求 `base` 与当前正式 JSON 一致，避免旧清单覆盖每日机器人刚更新的评分或价格；无实际变化的幂等重跑不受旧基准影响。随后移动海报、运行确定性回归检查，只用一个提交写入正式数据、必要图片和已清空的清单。Pages 构建已存在时不重复请求，最后运行 `verify_live.py` 等待目标提交构建成功并比较线上与本地正式 JSON。任一步失败都不能算发布完成。
+3. **GitHub Actions 统一发布并验收**：`publish-selection.yml` 监听 `main` 上 `candidates/publish.json` 的变化，也可手动 `workflow_dispatch` 重跑。`apply_publication.py` 在实际数据有变化时要求 `base` 与当前正式 JSON 一致，避免旧清单覆盖每日机器人刚更新的评分或价格；无实际变化的幂等重跑不受旧基准影响。随后移动海报、自动清理 `img/` 中不再被引用的旧封面/旧海报及 `candidates/posters/` 中未选用的残留海报、运行确定性回归检查，只用一个提交写入正式数据、必要图片、已清空的清单及文件清理。Pages 构建已存在时不重复请求，最后运行 `verify_live.py` 等待目标提交构建成功并比较线上与本地正式 JSON。任一步失败都不能算发布完成。
 
 每次用户明确要求的名单任务开始后，先同步远端，再在已登录 GitHub 的内置浏览器打开 [准备工作流](https://github.com/torge0414/release-calendar/actions/workflows/monthly-prep.yml)，选择 `main`，留空 `tmdb_test_sids`，用 `Run workflow` 手动触发一次并跟踪到结束。准备完成后，`candidates/latest.json` 的 `generated_at` 须对应本次运行，`window` 须覆盖当时的上月、本月、下月，再开始整理。准备失败或浏览器会话不可用时，报告阻塞和能取得的运行链接，不要使用过期候选猜测名单。
 
@@ -440,7 +441,7 @@ release-calendar/
 - `base` 含 `releases_sha256` 和 `movies_sha256`，是编辑清单时两份正式 JSON 的 SHA-256。实际数据有变化时两者都必须与发布时的文件一致，缺 `base` 或基准过期会拒绝整次发布。成功后的空清单可以不写 `base`；同一清单在正式数据不变或操作已幂等时可重跑。人工编辑完成后用 `refresh_publication_base.py` 更新基准，发布工作流不得自动刷新它。
 - 只允许操作当前三个 `groups` 内的日期；每条 `date/year/month/day` 必须一致。每组按日期稳定排序，顶层 `fetched_at/updated/source` 和未涉及条目保持不变。
 - 电影条目的 `poster` 必须是 `img/movie_<sid>.jpg`。目标不存在时，必须有 `candidates/posters/movie_<sid>.jpg` 且是 JPEG；Actions 会将原文件移入 `img/`。目标已存在时只更新条目，不要求候选海报仍在，也不覆盖已有图片。
-- 删除条目默认保留图片，避免误删仍可能被历史或其他条目引用的文件。缺图、重复 ID、越界日期、非法路径或最终数据校验失败都会拒绝整次发布。
+- 2026-12-14 起，每次发布完成后自动即时删除不再被 `releases.json`、`movies.json` 或 `index.html` 引用的 `img/game_*` / `img/movie_*` 文件，并在清空发布清单时删除 `candidates/posters/` 中未选用的残留候选海报；站点图标等静态资源不受影响。缺图、重复 ID、越界日期、非法路径或最终数据校验失败都会拒绝整次发布，并在异常时回滚。
 - 命令行发布成功后会把清单重置为空操作，避免陈旧条目在下次运行时覆盖每日任务刚更新的评分。需要显式验证同一清单的幂等性时使用 `python scripts/apply_publication.py --keep-manifest`。删除不存在的条目和重复 `upsert` 相同对象都属于幂等操作；脚本先在隔离目录验证完整结果，再落盘。工作流不强推，遇到意外外部写入会失败并等待安全重跑。
 - `daily-scores.yml`、`monthly-prep.yml`、`publish-selection.yml` 和后备 `publish-movie-poster.yml` 共用 `release-calendar-main-writes` 并发组且 `cancel-in-progress: false`，避免机器人之间分叉或覆盖。
 

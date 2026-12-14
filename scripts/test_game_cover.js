@@ -15,8 +15,8 @@ vm.runInContext(html.slice(html.indexOf('const DAY_MS'), html.indexOf('/* 平台
 vm.runInContext(html.slice(html.indexOf('const PICONS'), html.indexOf('function phColor')), context);   // card() 依赖内联平台图标表
 vm.runInContext(html.slice(html.indexOf('function card('), html.indexOf('function firstChar(')), context);
 vm.runInContext(html.slice(html.indexOf('function ckw('), html.indexOf('/* ---------- 电影')), context);
-const cover = 'img/game_dd2_dark_arisen.jpg';
-const fixture = {title: "Dragon's Dogma 2: Dark Arisen", cover_img: cover, year: 2026, month: 10, day: 9,
+const cover = 'img/example_priority_cover.jpg';
+const fixture = {title: "Example Priority Cover", cover_img: cover, year: 2026, month: 10, day: 9,
   plats: [{key: 'steam', name: 'Steam', img: 'https://example.test/ultrawide-package.jpg'}]};
 assert(context.card(fixture).innerHTML.includes('class="cover" data-src="' + cover + '"'), 'Covers load on demand from data-src, priority cover first');
 const names = new Set();
@@ -25,28 +25,37 @@ context.ckw(image);
 assert(!names.has('wide'), 'Normal DLC header must not use the letterboxed wide-banner mode');
 context.ckw({...image, naturalWidth: 707, naturalHeight: 232});
 assert(names.has('wide'), 'Existing wide-banner behavior must remain intact');
-const bytes = fs.readFileSync(path.join(root, cover));
-assert.equal(bytes.readUInt16BE(0), 0xffd8);
-let dimensions;
-for (let offset = 2; offset < bytes.length;) {
-  assert.equal(bytes[offset++], 0xff);
-  while (bytes[offset] === 0xff) offset++;
-  const marker = bytes[offset++];
-  if (marker === 0xd9 || marker === 0xda) break;
-  if (marker === 0x01 || (marker >= 0xd0 && marker <= 0xd7)) continue;
-  const length = bytes.readUInt16BE(offset);
-  assert(length >= 2 && offset + length <= bytes.length);
-  if ([0xc0,0xc1,0xc2,0xc3,0xc5,0xc6,0xc7,0xc9,0xca,0xcb,0xcd,0xce,0xcf].includes(marker)) {
-    dimensions = {height: bytes.readUInt16BE(offset + 3), width: bytes.readUInt16BE(offset + 5)};
-    break;
+function jpegDimensions(bytes) {
+  assert.equal(bytes.readUInt16BE(0), 0xffd8);
+  for (let offset = 2; offset < bytes.length;) {
+    assert.equal(bytes[offset++], 0xff);
+    while (bytes[offset] === 0xff) offset++;
+    const marker = bytes[offset++];
+    if (marker === 0xd9 || marker === 0xda) break;
+    if (marker === 0x01 || (marker >= 0xd0 && marker <= 0xd7)) continue;
+    const length = bytes.readUInt16BE(offset);
+    assert(length >= 2 && offset + length <= bytes.length);
+    if ([0xc0,0xc1,0xc2,0xc3,0xc5,0xc6,0xc7,0xc9,0xca,0xcb,0xcd,0xce,0xcf].includes(marker)) {
+      return {height: bytes.readUInt16BE(offset + 3), width: bytes.readUInt16BE(offset + 5)};
+    }
+    offset += length;
   }
-  offset += length;
+  return null;
 }
-assert(dimensions && dimensions.width >= 400);
-assert(dimensions.width / dimensions.height >= 1.7 && dimensions.width / dimensions.height <= 2.35);
 const data = JSON.parse(fs.readFileSync(path.join(root, 'releases.json'), 'utf8'));
-const listed = data.groups.flatMap(g => g.games).find(g => g.title === fixture.title);
-if (listed) assert.equal(listed.cover_img, cover);
+const localCovers = data.groups
+  .flatMap(g => g.games)
+  .map(g => g.cover_img)
+  .filter(src => typeof src === 'string' && src.startsWith('img/'));
+assert(localCovers.length > 0, 'Expected at least one local game cover in releases.json');
+for (const localCover of localCovers) {
+  const dimensions = jpegDimensions(fs.readFileSync(path.join(root, localCover)));
+  assert(dimensions && dimensions.width >= 400, localCover + ': width must be >= 400');
+  assert(
+    dimensions.width / dimensions.height >= 1.7 && dimensions.width / dimensions.height <= 2.35,
+    localCover + ': aspect ratio outside 1.7–2.35'
+  );
+}
 assert.equal(context.gameTitle('星球大战：银河赛车手™'), '星球大战：银河赛车手');
 assert.equal(context.gameTitle('Star Wars® Galactic Racer™'), 'Star Wars Galactic Racer');
 assert.equal(context.gameTitle('超级枪弹辩驳２×２'), '超级枪弹辩驳2×2');

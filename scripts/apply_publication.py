@@ -39,6 +39,7 @@ class Result:
     changed: bool
     json_files: int
     posters: int
+    removed: int = 0
 
 
 def read_json(path: Path):
@@ -169,6 +170,60 @@ def cleared_manifest() -> str:
     ) + "\n"
 
 
+def referenced_media(root: Path, datasets: dict) -> set[str]:
+    referenced: set[str] = set()
+    games = datasets[SPECS["games"]["file"]]
+    for group in games.get("groups", []):
+        for item in group.get("games", []):
+            for field in ("cover_img", "steam_img", "ps_img", "ns_img"):
+                value = str(item.get(field) or "")
+                if value.startswith("img/"):
+                    referenced.add(value)
+            for platform in item.get("plats") or []:
+                value = str(platform.get("img") or "")
+                if value.startswith("img/"):
+                    referenced.add(value)
+    movies = datasets[SPECS["movies"]["file"]]
+    for group in movies.get("groups", []):
+        for item in group.get("movies", []):
+            value = str(item.get("poster") or "")
+            if value.startswith("img/"):
+                referenced.add(value)
+    index_html = root / "index.html"
+    if index_html.is_file():
+        for match in re.findall(r"img/[A-Za-z0-9._-]+", index_html.read_text(encoding="utf-8", errors="ignore")):
+            referenced.add(match)
+    return referenced
+
+
+def obsolete_files(
+    root: Path,
+    datasets: dict,
+    posters: list[tuple[Path, Path]],
+    clear_manifest: bool,
+) -> list[Path]:
+    keep_img = referenced_media(root, datasets)
+    keep_img.update(target.relative_to(root).as_posix() for _, target in posters)
+    moving_sources = {source.resolve() for source, _ in posters}
+    obsolete: list[Path] = []
+    img_dir = root / "img"
+    if img_dir.is_dir():
+        for path in sorted(img_dir.iterdir()):
+            if not path.is_file():
+                continue
+            if not path.name.startswith(("game_", "movie_")):
+                continue
+            if path.relative_to(root).as_posix() not in keep_img:
+                obsolete.append(path)
+    if clear_manifest:
+        cand_dir = root / "candidates" / "posters"
+        if cand_dir.is_dir():
+            for path in sorted(cand_dir.iterdir()):
+                if path.is_file() and path.resolve() not in moving_sources:
+                    obsolete.append(path)
+    return obsolete
+
+
 def apply(root: Path = ROOT, manifest_path: Path | None = None, clear_manifest: bool = False) -> Result:
     root = root.resolve()
     manifest_path = manifest_path or root / "candidates" / "publish.json"
@@ -244,8 +299,9 @@ def apply(root: Path = ROOT, manifest_path: Path | None = None, clear_manifest: 
     validate_result(root, datasets, posters)
     empty_manifest = cleared_manifest()
     manifest_changed = clear_manifest and manifest_path.read_text(encoding="utf-8") != empty_manifest
-    if not any(changed_data.values()) and not posters and not manifest_changed:
-        return Result(False, 0, 0)
+    to_remove = obsolete_files(root, datasets, posters, clear_manifest)
+    if not any(changed_data.values()) and not posters and not manifest_changed and not to_remove:
+        return Result(False, 0, 0, 0)
 
     snapshots = {
         root / SPECS[kind]["file"]: (root / SPECS[kind]["file"]).read_bytes()
@@ -253,6 +309,7 @@ def apply(root: Path = ROOT, manifest_path: Path | None = None, clear_manifest: 
     }
     if manifest_changed:
         snapshots[manifest_path] = manifest_path.read_bytes()
+    removed_snapshots: list[tuple[Path, bytes]] = []
     moved = []
     try:
         for source, target in posters:
@@ -265,7 +322,13 @@ def apply(root: Path = ROOT, manifest_path: Path | None = None, clear_manifest: 
                 atomic_write(root / spec["file"], json.dumps(datasets[spec["file"]], ensure_ascii=False))
         if manifest_changed:
             atomic_write(manifest_path, empty_manifest)
+        for path in to_remove:
+            removed_snapshots.append((path, path.read_bytes()))
+            path.unlink()
     except Exception:
+        for path, content in reversed(removed_snapshots):
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(content)
         for path, content in snapshots.items():
             atomic_write(path, content.decode("utf-8"))
         for source, target in reversed(moved):
@@ -276,7 +339,7 @@ def apply(root: Path = ROOT, manifest_path: Path | None = None, clear_manifest: 
     errors = check_data.validate(root, False)
     if errors:  # The staging check above should make this unreachable.
         raise PublicationError("post-write validation failed: " + "; ".join(errors))
-    return Result(True, sum(changed_data.values()), len(posters))
+    return Result(True, sum(changed_data.values()), len(posters), len(to_remove))
 
 
 def main() -> int:
@@ -292,7 +355,10 @@ def main() -> int:
         print(f"Publication rejected: {exc}", file=sys.stderr)
         return 1
     if result.changed:
-        print(f"Publication applied: {result.json_files} JSON file(s), {result.posters} poster(s) moved")
+        details = f"{result.json_files} JSON file(s), {result.posters} poster(s) moved"
+        if result.removed:
+            details += f", {result.removed} obsolete file(s) removed"
+        print(f"Publication applied: {details}")
     else:
         print("Publication already applied; no changes")
     return 0

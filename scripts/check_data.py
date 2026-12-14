@@ -180,6 +180,38 @@ def oversized_local_images(root: Path) -> list[str]:
     return heavy
 
 
+def unused_local_images(root: Path) -> list[str]:
+    """Local game/movie media files in img/ that are no longer referenced by either calendar."""
+    referenced: set[str] = set()
+    games_data = json.loads((root / "releases.json").read_text(encoding="utf-8"))
+    for group in games_data.get("groups", []):
+        for item in group.get("games", []):
+            for field in ("cover_img", "steam_img", "ps_img", "ns_img"):
+                rel = str(item.get(field) or "")
+                if rel.startswith("img/"):
+                    referenced.add(rel)
+            for platform in item.get("plats") or []:
+                rel = str(platform.get("img") or "")
+                if rel.startswith("img/"):
+                    referenced.add(rel)
+    movies_data = json.loads((root / "movies.json").read_text(encoding="utf-8"))
+    for group in movies_data.get("groups", []):
+        for item in group.get("movies", []):
+            rel = str(item.get("poster") or "")
+            if rel.startswith("img/"):
+                referenced.add(rel)
+    img_dir = root / "img"
+    if not img_dir.is_dir():
+        return []
+    return [
+        path.relative_to(root).as_posix()
+        for path in sorted(img_dir.iterdir())
+        if path.is_file()
+        and path.name.startswith(("game_", "movie_"))
+        and path.relative_to(root).as_posix() not in referenced
+    ]
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--images", action="store_true", help="also request external images")
@@ -193,6 +225,9 @@ def main() -> int:
     if heavy:
         # 只提醒不报错：海报缩到约 600px 宽、JPEG 质量 80 左右即可
         print("warning: large local images, resize before committing: " + ", ".join(heavy))
+    unused = unused_local_images(ROOT)
+    if unused:
+        print("warning: unused local images, remove after publication: " + ", ".join(unused))
     missing = missing_title_font_chars(ROOT)
     if missing:
         # 只提醒不报错：缺字会回落到系统宋体，不影响数据和每日任务

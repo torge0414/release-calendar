@@ -103,11 +103,12 @@ class PublicationTests(unittest.TestCase):
         updated_movie = {**self.movie, "score": 8.2}
         game = self.entry("games", 301, "新游戏", 1)
         result = self.publish(movies=[movie, updated_movie], games=[game], remove_games=["旧游戏"])
-        self.assertEqual(result, apply_publication.Result(True, 2, 1))
+        self.assertEqual(result, apply_publication.Result(True, 2, 1, 1))
         self.assertEqual([item["title"] for item in self.items("movies")], ["新电影", "旧电影"])
         self.assertEqual(self.items("movies")[1]["score"], 8.2)
         self.assertEqual([item["title"] for item in self.items("games")], ["新游戏"])
         self.assertFalse((self.root / "candidates" / "posters" / "movie_101.jpg").exists())
+        self.assertFalse((self.root / "img" / "game_300.jpg").exists())
         self.assertTrue((self.root / "img" / "movie_101.jpg").is_file())
         self.assertEqual(check_data.validate(self.root, False), [])
 
@@ -165,13 +166,34 @@ class PublicationTests(unittest.TestCase):
         self.assertEqual(games["source"], "unchanged")
         self.assertIn(self.game, self.items("games"))
 
-    def test_remove_is_idempotent_and_retains_images(self):
+    def test_remove_is_idempotent_and_cleans_unreferenced_images(self):
+        (self.root / "img" / "tmdb-logo.svg").write_text("<svg/>", encoding="utf-8")
         result = self.publish(remove_movies=["100"])
-        self.assertEqual(result, apply_publication.Result(True, 1, 0))
-        self.assertTrue((self.root / "img" / "movie_100.jpg").exists())
+        self.assertEqual(result, apply_publication.Result(True, 1, 0, 1))
+        self.assertFalse((self.root / "img" / "movie_100.jpg").exists())
+        self.assertTrue((self.root / "img" / "game_300.jpg").exists())
+        self.assertTrue((self.root / "img" / "tmdb-logo.svg").exists())
         before = self.snapshot()
-        self.assertEqual(apply_publication.apply(self.root), apply_publication.Result(False, 0, 0))
+        self.assertEqual(apply_publication.apply(self.root), apply_publication.Result(False, 0, 0, 0))
         self.assertEqual(self.snapshot(), before)
+
+    def test_cli_publication_cleans_obsolete_media_and_leftover_candidate_posters(self):
+        (self.root / "img" / "movie_888.jpg").write_bytes(b"\xff\xd8\xffexpired")
+        (self.root / "img" / "game_888.jpg").write_bytes(b"\xff\xd8\xffexpired")
+        (self.root / "img" / "release-calendar-logo.svg").write_text("<svg/>", encoding="utf-8")
+        (self.root / "candidates" / "posters" / "movie_999.jpg").write_bytes(b"\xff\xd8\xffunused")
+        self.manifest.write_text(
+            json.dumps({"version": 1, "games": {"upsert": [], "remove": []}, "movies": {"upsert": [], "remove": []}}),
+            encoding="utf-8",
+        )
+        result = apply_publication.apply(self.root, clear_manifest=True)
+        self.assertEqual(result, apply_publication.Result(True, 0, 0, 3))
+        self.assertFalse((self.root / "img" / "movie_888.jpg").exists())
+        self.assertFalse((self.root / "img" / "game_888.jpg").exists())
+        self.assertFalse((self.root / "candidates" / "posters" / "movie_999.jpg").exists())
+        self.assertTrue((self.root / "img" / "movie_100.jpg").exists())
+        self.assertTrue((self.root / "img" / "game_300.jpg").exists())
+        self.assertTrue((self.root / "img" / "release-calendar-logo.svg").exists())
 
     def test_successful_cli_style_application_clears_manifest(self):
         self.publish(games=[self.entry("games", 301, "新游戏", 2)])
