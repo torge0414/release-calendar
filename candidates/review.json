@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "reviewed_at": "2026-12-14",
+  "reviewed_at": "2026-12-16",
   "reviewer": "Antigravity",
   "mode": "manual",
   "scope": "常规核对 2026-12 与 2027-01 游戏和电影；保留 2026-11 已发布清单",
@@ -18,98 +18,45 @@
       "month": 1
     }
   ],
-  "preparation_run": 49227926783,
-  "games": [
-    {
-      "title": "《极限竞速：地平线 6》“赛车手乐园”",
-      "decision": "add",
-      "reason": "Xbox 第一方核心系列《极限竞速：地平线 6》首个大型剧情扩展，TGA 2026 正式公布冲绳新地图（系列历代最大扩展地图）、四大车圈全新战役与 10 款新车，Steam 与官方确认 2027 年 1 月 21 日发售。采用官方主视觉裁切为 460×215 本地封面以避开 Steam 紫色 DLC 角标。",
-      "sources": [
-        "https://store.steampowered.com/app/4439240/",
-        "https://forza.net/news/forza-horizon-6-racers-paradise",
-        "https://www.metacritic.com/game/forza-horizon-6-racers-paradise/"
-      ]
-    },
-    {
-      "title": "超级枪弹辩驳２×２",
-      "decision": "update",
-      "reason": "补充已核实的 Nintendo 港服商店入口与现价（HKD 338，2027-01-14）及 Metacritic 页面链接。",
-      "sources": [
-        "https://ec.nintendo.com/HK/zh/titles/70010000099562",
-        "https://www.metacritic.com/game/danganronpa-2x2/"
-      ]
-    },
-    {
-      "title": "Fate/EXTRA Record",
-      "decision": "update",
-      "reason": "补充已核实的 Nintendo 港服商店入口与现价（HKD 388，2027-01-28）及 Metacritic 页面链接。",
-      "sources": [
-        "https://ec.nintendo.com/HK/zh/titles/70010000133070",
-        "https://www.metacritic.com/game/fate-extra-record/"
-      ]
-    },
-    {
-      "title": "白银之城",
-      "decision": "update",
-      "reason": "补充已核实的 Metacritic 页面链接以便每日自动同步评分。",
-      "sources": [
-        "https://www.metacritic.com/game/silver-palace/"
-      ]
-    },
-    {
-      "title": "STRANGER THAN HEAVEN",
-      "decision": "update",
-      "reason": "补充已核实的 Metacritic 页面链接以便每日自动同步评分。",
-      "sources": [
-        "https://www.metacritic.com/game/stranger-than-heaven/"
-      ]
-    },
-    {
-      "title": "无限大",
-      "decision": "update",
-      "reason": "补充已核实的 Metacritic 页面链接以便每日自动同步评分。",
-      "sources": [
-        "https://www.metacritic.com/game/ananta/"
-      ]
-    },
-    {
-      "title": "Until Dawn 2",
-      "decision": "update",
-      "reason": "补充已核实的 Metacritic 页面链接以便每日自动同步评分。",
-      "sources": [
-        "https://www.metacritic.com/game/until-dawn-2/"
-      ]
-    },
-    {
-      "title": "战锤40000：黑暗异端",
-      "decision": "update",
-      "reason": "补充已核实的 Metacritic 页面链接以便每日自动同步评分。",
-      "sources": [
-        "https://www.metacritic.com/game/warhammer-40000-dark-heresy/"
-      ]
-    },
-    {
-      "title": "海岛大亨7",
-      "decision": "update",
-      "reason": "补充已核实的 Metacritic 页面链接以便每日自动同步评分。",
-      "sources": [
-        "https://www.metacritic.com/game/tropico-7/"
-      ]
-    },
-    {
-      "title": "密特罗德 绝境嗜生",
-      "decision": "update",
-      "reason": "补充已核实的 Metacritic 页面链接以便每日自动同步评分。",
-      "sources": [
-        "https://www.metacritic.com/game/metroid-ravenous/"
-      ]
-    }
-  ],
+  "preparation_run": 49758933079,
+  "games": [],
   "excluded": [
+    {
+      "title": "Panzer Dragoon Zwei: Remake",
+      "decision": "defer",
+      "reason": "Forever Entertainment / MegaPixel Studio 开发的轨道射击重制版，缺少大中型重制项目规模依据，按体量口径暂缓。",
+      "sources": [
+        "https://store.steampowered.com/app/3417530/"
+      ]
+    },
+    {
+      "title": "The Invincible",
+      "decision": "exclude",
+      "reason": "原作已于 2023 年 11 月发售，12 月为 Switch 平台移植版。",
+      "sources": [
+        "https://gameinformer.com/product/the-invincible"
+      ]
+    },
+    {
+      "title": "Forza Horizon 6 (PS5 版)",
+      "decision": "exclude",
+      "reason": "本体已于 2026 年 5 月发售，1 月 26 日为 PS5 跨平台移植；大型扩展《赛车手乐园》已在正式名单中。",
+      "sources": [
+        "https://gameinformer.com/product/forza-horizon-6"
+      ]
+    },
+    {
+      "title": "BrokenLore: Ascend",
+      "decision": "defer",
+      "reason": "独立恐怖系列小体量作品，档期调至 1 月 14 日，缺少大中型项目规模依据。",
+      "sources": [
+        "https://gameinformer.com/product/brokenlore-ascend"
+      ]
+    },
     {
       "title": "坦克狂途 TankRat",
       "decision": "exclude",
-      "reason": "原为 2024 年底在 Epic 平台发售的《TankHead》改名扩充再发行，且开发商为独立小团队，按旧作换平台再发行与体量口径排除。",
+      "reason": "原 Epic 平台《TankHead》改名扩充再发行且团队体量较小，维持排除决定。",
       "sources": [
         "https://store.steampowered.com/app/1637460/"
       ]
@@ -117,41 +64,9 @@
     {
       "title": "13Z: 生肖试炼",
       "decision": "defer",
-      "reason": "独立动作 Roguelite 项目，缺少大中型重点项目规模依据，按体量口径暂缓。",
+      "reason": "独立动作 Roguelite 项目，缺少大中型重点项目规模依据，维持暂缓。",
       "sources": [
         "https://store.steampowered.com/app/2348250/"
-      ]
-    },
-    {
-      "title": "Storyteller: Special Edition",
-      "decision": "exclude",
-      "reason": "原作《Storyteller》已于 2023 年发售，1 月为特别版与多平台再发行。",
-      "sources": [
-        "https://gameinformer.com/product/storyteller-special-edition"
-      ]
-    },
-    {
-      "title": "RollerCoaster Tycoon Wonderworks",
-      "decision": "exclude",
-      "reason": "1 月为抢先体验，按首次正式发售口径排除。",
-      "sources": [
-        "https://gameinformer.com/product/rollercoaster-tycoon-wonderworks-early-access"
-      ]
-    },
-    {
-      "title": "Riders Republic",
-      "decision": "exclude",
-      "reason": "2021 年原作的 Switch 2 移植版，按旧作移植排除。",
-      "sources": [
-        "https://gameinformer.com/product/riders-republic"
-      ]
-    },
-    {
-      "title": "Forza Horizon 6 (PS5 版)",
-      "decision": "exclude",
-      "reason": "本体已于 2026 年 5 月发售，PS5 版属于跨平台移植；本轮仅收录首次发售的大型扩展《赛车手乐园》。",
-      "sources": [
-        "https://forza.net/news/forza-horizon-6-racers-paradise"
       ]
     },
     {
@@ -195,22 +110,6 @@
       ]
     },
     {
-      "title": "Hela：鼠鼠奇旅",
-      "decision": "defer",
-      "reason": "保留既有体量依据不足的暂缓决定。",
-      "sources": [
-        "https://store.steampowered.com/app/3161310/"
-      ]
-    },
-    {
-      "title": "Aeterna Lucis",
-      "decision": "defer",
-      "reason": "保留既有暂缓决定。",
-      "sources": [
-        "https://store.steampowered.com/app/2710920/"
-      ]
-    },
-    {
       "title": "Edge of Memories",
       "decision": "defer",
       "reason": "保留手册中规模依据不足的暂缓决定。",
@@ -235,25 +134,9 @@
       ]
     },
     {
-      "title": "Nioh 3 / Nioh 3: Complete Edition",
-      "decision": "exclude",
-      "reason": "《仁王3》已于 2026 年 2 月发售，1 月为完整版与换平台发行。",
-      "sources": [
-        "https://store.steampowered.com/app/3681010/"
-      ]
-    },
-    {
-      "title": "Terranigma",
-      "decision": "exclude",
-      "reason": "1995 年原作再发行。",
-      "sources": [
-        "https://store.steampowered.com/app/4193690/"
-      ]
-    },
-    {
       "title": "愤怒的小鸟3",
       "decision": "exclude",
-      "reason": "本轮豆瓣想看 3,266，未达 5,000 上映前热度线。",
+      "reason": "本轮豆瓣想看 3,325，未达 5,000 上映前热度线。",
       "sources": [
         "https://movie.douban.com/subject/35060143/"
       ]
@@ -261,7 +144,7 @@
     {
       "title": "五月天5525大电影：昨日重现",
       "decision": "exclude",
-      "reason": "演唱会影像且豆瓣想看 2,685 未达热度线。",
+      "reason": "演唱会影像且豆瓣想看 2,777 未达热度线。",
       "sources": [
         "https://movie.douban.com/subject/39065432/"
       ]
@@ -272,6 +155,14 @@
       "reason": "2018 年内地公映旧片重映。",
       "sources": [
         "https://movie.douban.com/subject/26787574/"
+      ]
+    },
+    {
+      "title": "金哲",
+      "decision": "exclude",
+      "reason": "2026-11-20 内地上映，属上月条目，按常规更新规则保留上月已发布清单。",
+      "sources": [
+        "https://movie.douban.com/subject/39031675/"
       ]
     },
     {
@@ -293,19 +184,13 @@
   ],
   "movies": {
     "decision": "add",
-    "reason": "新增 2 部 12 月内地新片：《蛛楼》（12-04，豆瓣 6.4 分 / 5,268 人评分，已越过 5,000 门槛）和《无名之辈：意义非凡》（12-31，豆瓣想看 27,296）。两部均在 TMDB 公开海报库人工复核并选用对应内地上映且使用现片名的正式中文海报（《蛛楼》2000×2908 缩至 600×872，替代“即将上映”预告图；《无名之辈：意义非凡》2000×2800 缩至 600×840，替代旧片名“无名之辈2”预告图）。其余 12 月与 1 月已发布影片档期与热度均正常。",
+    "reason": "新增 1 月内地新片《明天，会更好》（陈可辛执导，周迅、王骁、田壮壮主演；2027-01-08 内地上映，豆瓣想看 7,229）。已打开复核 TMDB 本轮候选严格 2:3 中文海报（600×900），片名、主创与画面无误。其余 12 月与 1 月已发布影片档期与热度均正常，11 月清单保持不变。",
     "sources": [
-      "https://movie.douban.com/subject/36886420/",
-      "https://www.themoviedb.org/movie/1376400/images/posters",
-      "https://image.tmdb.org/t/p/original/gVkcQybYz3Xj48TyEu086PelFhw.jpg",
-      "https://movie.douban.com/subject/36311677/",
-      "https://www.themoviedb.org/movie/1357301/images/posters",
-      "https://image.tmdb.org/t/p/original/j94LgEE0i4qNCtPkrkwojDRGWxd.jpg"
+      "https://movie.douban.com/subject/35556002/",
+      "https://www.themoviedb.org/movie/1690780/images/posters",
+      "https://image.tmdb.org/t/p/original/p3SfKD2KCQFSevpxLlQk5uY0AEP.jpg"
     ],
     "poster_source": "tmdb",
-    "sids": [
-      "36886420",
-      "36311677"
-    ]
+    "sid": "35556002"
   }
 }
