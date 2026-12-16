@@ -5,37 +5,7 @@
     "remove": []
   },
   "movies": {
-    "upsert": [
-      {
-        "title": "明天，会更好",
-        "sid": "35556002",
-        "url": "https://movie.douban.com/subject/35556002/",
-        "date": "2027-01-08",
-        "year": 2027,
-        "month": 1,
-        "day": 8,
-        "score": null,
-        "votes": 0,
-        "poster": "img/movie_35556002.jpg",
-        "info": "2026 / 中国大陆 中国香港 / 剧情 / 陈可辛 / 周迅 王骁 田壮壮",
-        "directors": [
-          "陈可辛"
-        ],
-        "actors": [
-          "周迅",
-          "王骁",
-          "田壮壮"
-        ],
-        "genres": [
-          "剧情"
-        ],
-        "director": "陈可辛"
-      }
-    ],
+    "upsert": [],
     "remove": []
-  },
-  "base": {
-    "releases_sha256": "5a6300f158e665282d4fe6608e49bcea4e123c11f74f11397f04edaa1f94e3d7",
-    "movies_sha256": "7a2706d1dcbd68e96aa89128077f5732cf6d7eb382062d8e8bca816baf27f706"
   }
 }
