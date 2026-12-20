@@ -18,9 +18,53 @@
       "month": 1
     }
   ],
-  "preparation_run": 50603400084,
-  "games": [],
+  "preparation_run": 50609495430,
+  "games": [
+    {
+      "title": "仁王３ 天草大乱",
+      "decision": "add",
+      "reason": "知名动作 RPG 系列的大型剧情扩展。官方确认新增岛原地图与剧情强敌、由多个战域组成的修罗战场终局玩法，以及同时拥有两部扩展后解锁的四周目，符合大型剧情 DLC 口径。PS 港服发行时间 2026-12-16T16:00:00Z 换算为北京时间 2026-12-17；Steam 国区现价 ¥98，PS 港服 HK$151。Metacritic 审核时尚未形成媒体评分。",
+      "sources": [
+        "https://store.steampowered.com/app/4003960/",
+        "https://store.playstation.com/zh-hans-hk/product/HP0106-PPSA32786_00-NIOH3DLC00000002",
+        "https://www.metacritic.com/game/nioh-3-bloody-insurrection/"
+      ]
+    }
+  ],
   "excluded": [
+    {
+      "title": "Nioh 3 / Nioh 3: Complete Edition",
+      "decision": "exclude",
+      "reason": "《仁王３》本体已于 2026 年 2 月发售，1 月 28 日候选项分别为 Xbox 跨平台移植和包含本体、既有 DLC1《庆安地狱变》与 DLC2《天草大乱》的完全版；完全版没有首次发售的新扩展内容，按旧作移植与既有内容打包规则排除。新扩展《天草大乱》单独收录。",
+      "sources": [
+        "https://store.steampowered.com/app/3681010/",
+        "https://teamninja-studio.com/nioh3/us/ce/"
+      ]
+    },
+    {
+      "title": "Broken Sword - The Smoking Mirror: Reforged",
+      "decision": "exclude",
+      "reason": "官方明确介绍为 1997 年原作的 extensively enhanced version，主要新增 4K remastered 画面、增强音频、原作／新版画面切换、辅助功能和恢复对白，属于增强复刻而非完全重新制作的 remake。",
+      "sources": [
+        "https://store.steampowered.com/app/3335460/"
+      ]
+    },
+    {
+      "title": "Demon Tides",
+      "decision": "exclude",
+      "reason": "PC 版已于 2026-02-19 发售，2027-01-21 候选为 PS5／Switch 主机移植，按旧作换平台规则排除。",
+      "sources": [
+        "https://store.steampowered.com/app/2585890/"
+      ]
+    },
+    {
+      "title": "Rockbeasts",
+      "decision": "defer",
+      "reason": "独立乐队经营叙事 RPG 新 IP，首发为前五章。官方介绍了任务、资源经营和节奏演出等系统，但现有资料不足以确认达到本日历的大中型重点项目体量；编剧与配音阵容不能作为规模依据，暂缓收录。",
+      "sources": [
+        "https://store.steampowered.com/app/1445880/"
+      ]
+    },
     {
       "title": "Usual June",
       "decision": "defer",
@@ -66,7 +110,7 @@
     {
       "title": "暮光之城2：新月",
       "decision": "exclude",
-      "reason": "2009 年旧片于 2027-01-14 在内地重映；虽然豆瓣想看 34,084，仍按老片重映规则排除。",
+      "reason": "2009 年旧片于 2027-01-14 在内地重映；虽然豆瓣想看 34,083，仍按老片重映规则排除。",
       "sources": [
         "https://movie.douban.com/subject/3148027/"
       ]
@@ -74,7 +118,7 @@
     {
       "title": "暮光之城3：月食",
       "decision": "exclude",
-      "reason": "2010 年旧片于 2027-01-15 在内地重映；虽然豆瓣想看 30,825，仍按老片重映规则排除。",
+      "reason": "2010 年旧片于 2027-01-15 在内地重映；虽然豆瓣想看 30,824，仍按老片重映规则排除。",
       "sources": [
         "https://movie.douban.com/subject/3289086/"
       ]
@@ -82,7 +126,7 @@
     {
       "title": "暮光之城4：破晓(下)",
       "decision": "exclude",
-      "reason": "2012 年旧片于 2027-01-22 在内地重映；虽然豆瓣想看 32,759，仍按老片重映规则排除。",
+      "reason": "2012 年旧片于 2027-01-22 在内地重映；虽然豆瓣想看 32,760，仍按老片重映规则排除。",
       "sources": [
         "https://movie.douban.com/subject/4889554/"
       ]
@@ -202,7 +246,7 @@
     {
       "title": "愤怒的小鸟3",
       "decision": "exclude",
-      "reason": "本轮豆瓣想看 3,522，未达 5,000 上映前热度线。",
+      "reason": "本轮豆瓣想看 3,526，未达 5,000 上映前热度线。",
       "sources": [
         "https://movie.douban.com/subject/35060143/"
       ]
@@ -210,7 +254,7 @@
     {
       "title": "五月天5525大电影：昨日重现",
       "decision": "exclude",
-      "reason": "演唱会影像且豆瓣想看 2,950 未达热度线。",
+      "reason": "演唱会影像且本轮豆瓣想看 2,953，按类型与热度规则排除；单片详情请求出现一次 SSL 握手超时，不影响上述判断。",
       "sources": [
         "https://movie.douban.com/subject/39065432/"
       ]
@@ -250,7 +294,7 @@
   ],
   "movies": {
     "decision": "review",
-    "reason": "本轮无新增电影。12 月与 1 月现有影片档期和热度正常；《明天，会更好》想看 7,630，《勇敢者游戏3：失控世界》想看 7,348。三部过线候选《暮光之城2：新月》《暮光之城3：月食》《暮光之城4：破晓(下)》分别为 2009、2010、2012 年旧片重映，均按发行性质排除；11 月清单保持不变。",
+    "reason": "本轮无新增电影。12 月与 1 月现有影片档期和热度正常；《明天，会更好》想看 7,639，《勇敢者游戏3：失控世界》想看 7,354。三部过线候选《暮光之城2：新月》《暮光之城3：月食》《暮光之城4：破晓(下)》分别为 2009、2010、2012 年旧片重映，均按发行性质排除；11 月清单保持不变。",
     "sources": [
       "https://movie.douban.com/subject/35556002/",
       "https://movie.douban.com/subject/34927979/",
