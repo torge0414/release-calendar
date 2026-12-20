@@ -19,19 +19,17 @@
     }
   ],
   "preparation_run": 50603400084,
-  "games": [
+  "games": [],
+  "excluded": [
     {
       "title": "Usual June",
-      "decision": "add",
-      "reason": "2027-01-20 Steam 发售。Finji 全新第三人称动作冒险游戏，官方列出 20 个地点、25 名以上角色、完整原创剧情，以及战斗、成长和探索结构，按中型新作收录。Steam 标准 460×215 头图与 Metacritic 页面已核对。",
+      "decision": "defer",
+      "reason": "2026-12-20 用户要求更严格判断体量后决定暂缓收录并从正式名单移出。官方资料列出 20 个地点、25 名以上角色，以及战斗、成长和原创剧情，但这些只能确认完整独立动作冒险的内容框架，不能单独证明达到中型体量；缺少进一步规模依据时按规则暂缓。",
       "sources": [
         "https://store.steampowered.com/app/2702430/",
-        "https://finji.co/games/usualjune/",
-        "https://www.metacritic.com/game/usual-june/"
+        "https://finji.co/games/usualjune/"
       ]
-    }
-  ],
-  "excluded": [
+    },
     {
       "title": "Vampire Party",
       "decision": "exclude",

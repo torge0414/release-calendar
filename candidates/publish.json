@@ -2,10 +2,16 @@
   "version": 1,
   "games": {
     "upsert": [],
-    "remove": []
+    "remove": [
+      "Usual June"
+    ]
   },
   "movies": {
     "upsert": [],
     "remove": []
+  },
+  "base": {
+    "releases_sha256": "4a223cdf48abc967887002700e68886ba4ab829ab3e2f46d61d31e4ca97c29e1",
+    "movies_sha256": "6f50e33cee5429fa3cb024707f4b744b35d08f6dcfd09e91e818c31b684a5fdf"
   }
 }
