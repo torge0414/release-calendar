@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "reviewed_at": "2026-12-16",
-  "reviewer": "Antigravity",
+  "reviewed_at": "2026-12-20",
+  "reviewer": "Kimi",
   "mode": "manual",
   "scope": "常规核对 2026-12 与 2027-01 游戏和电影；保留 2026-11 已发布清单",
   "window": [
@@ -18,9 +18,77 @@
       "month": 1
     }
   ],
-  "preparation_run": 49758933079,
-  "games": [],
+  "preparation_run": 50603400084,
+  "games": [
+    {
+      "title": "Usual June",
+      "decision": "add",
+      "reason": "2027-01-20 Steam 发售。Finji 全新第三人称动作冒险游戏，官方列出 20 个地点、25 名以上角色、完整原创剧情，以及战斗、成长和探索结构，按中型新作收录。Steam 标准 460×215 头图与 Metacritic 页面已核对。",
+      "sources": [
+        "https://store.steampowered.com/app/2702430/",
+        "https://finji.co/games/usualjune/",
+        "https://www.metacritic.com/game/usual-june/"
+      ]
+    }
+  ],
   "excluded": [
+    {
+      "title": "Vampire Party",
+      "decision": "exclude",
+      "reason": "最多四人的本地派对小品，属于规则明确排除的小体量合作 / 派对作品。",
+      "sources": [
+        "https://store.steampowered.com/app/5711280/"
+      ]
+    },
+    {
+      "title": "Curse of the Crimson Stag",
+      "decision": "defer",
+      "reason": "官方确认叙事惊悚、酒店与林地探索及调查玩法，但现有资料不足以确认达到本日历的大中型重点项目体量，暂缓收录。",
+      "sources": [
+        "https://store.steampowered.com/app/4669670/",
+        "https://www.gamespress.com/Folk-Horror-Thriller-Curse-of-the-Crimson-Stag-Gets-a-Release-Date"
+      ]
+    },
+    {
+      "title": "Bless You Again",
+      "decision": "defer",
+      "reason": "独立动作 Roguelite 新 IP，当前官方资料不足以确认大中型重点项目规模，暂缓收录。",
+      "sources": [
+        "https://www.gamespress.com/Seek-the-Philosophers-Stone-in-Cel-Shaded-Anime-Action-Roguelite-Bless"
+      ]
+    },
+    {
+      "title": "Terranigma",
+      "decision": "exclude",
+      "reason": "1995 年原作的现代化 remaster，不属于完全重新制作的 remake，按旧作复刻口径排除。",
+      "sources": [
+        "https://www.gematsu.com/2026/09/terranigma-launches-january-14-2027"
+      ]
+    },
+    {
+      "title": "暮光之城2：新月",
+      "decision": "exclude",
+      "reason": "2009 年旧片于 2027-01-14 在内地重映；虽然豆瓣想看 34,084，仍按老片重映规则排除。",
+      "sources": [
+        "https://movie.douban.com/subject/3148027/"
+      ]
+    },
+    {
+      "title": "暮光之城3：月食",
+      "decision": "exclude",
+      "reason": "2010 年旧片于 2027-01-15 在内地重映；虽然豆瓣想看 30,825，仍按老片重映规则排除。",
+      "sources": [
+        "https://movie.douban.com/subject/3289086/"
+      ]
+    },
+    {
+      "title": "暮光之城4：破晓(下)",
+      "decision": "exclude",
+      "reason": "2012 年旧片于 2027-01-22 在内地重映；虽然豆瓣想看 32,759，仍按老片重映规则排除。",
+      "sources": [
+        "https://movie.douban.com/subject/4889554/"
+      ]
+    },
     {
       "title": "Panzer Dragoon Zwei: Remake",
       "decision": "defer",
@@ -136,7 +204,7 @@
     {
       "title": "愤怒的小鸟3",
       "decision": "exclude",
-      "reason": "本轮豆瓣想看 3,325，未达 5,000 上映前热度线。",
+      "reason": "本轮豆瓣想看 3,522，未达 5,000 上映前热度线。",
       "sources": [
         "https://movie.douban.com/subject/35060143/"
       ]
@@ -144,7 +212,7 @@
     {
       "title": "五月天5525大电影：昨日重现",
       "decision": "exclude",
-      "reason": "演唱会影像且豆瓣想看 2,777 未达热度线。",
+      "reason": "演唱会影像且豆瓣想看 2,950 未达热度线。",
       "sources": [
         "https://movie.douban.com/subject/39065432/"
       ]
@@ -183,14 +251,14 @@
     }
   ],
   "movies": {
-    "decision": "add",
-    "reason": "新增 1 月内地新片《明天，会更好》（陈可辛执导，周迅、王骁、田壮壮主演；2027-01-08 内地上映，豆瓣想看 7,229）。已打开复核 TMDB 本轮候选严格 2:3 中文海报（600×900），片名、主创与画面无误。其余 12 月与 1 月已发布影片档期与热度均正常，11 月清单保持不变。",
+    "decision": "review",
+    "reason": "本轮无新增电影。12 月与 1 月现有影片档期和热度正常；《明天，会更好》想看 7,630，《勇敢者游戏3：失控世界》想看 7,348。三部过线候选《暮光之城2：新月》《暮光之城3：月食》《暮光之城4：破晓(下)》分别为 2009、2010、2012 年旧片重映，均按发行性质排除；11 月清单保持不变。",
     "sources": [
       "https://movie.douban.com/subject/35556002/",
-      "https://www.themoviedb.org/movie/1690780/images/posters",
-      "https://image.tmdb.org/t/p/original/p3SfKD2KCQFSevpxLlQk5uY0AEP.jpg"
-    ],
-    "poster_source": "tmdb",
-    "sid": "35556002"
+      "https://movie.douban.com/subject/34927979/",
+      "https://movie.douban.com/subject/3148027/",
+      "https://movie.douban.com/subject/3289086/",
+      "https://movie.douban.com/subject/4889554/"
+    ]
   }
 }
