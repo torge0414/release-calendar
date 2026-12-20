@@ -1,6 +1,6 @@
 # Release Calendar 维护手册
 
-更新日期：2026-12-09。本文合并了原来的 `HANDOVER.md`、`MAINTENANCE.md`、`AGENT_COLLABORATION.md` 和 `GAME_SELECTION.md`，是这个项目唯一的维护、协作与收录说明。
+更新日期：2026-12-20。本文合并了原来的 `HANDOVER.md`、`MAINTENANCE.md`、`AGENT_COLLABORATION.md` 和 `GAME_SELECTION.md`，是这个项目唯一的维护、协作与收录说明。
 
 所有面向用户的日期和时间用北京时间（Asia/Shanghai，UTC+8）。
 
@@ -124,6 +124,7 @@
 | 《战争传说》扩展包：法登萨骑士 | 2026-12-09 同轮复审移出，暂缓收录。付费扩展包含法登萨新区域、分支剧情和地域首领。同期免费更新包含骑兵职业、骑战和育马等机制，现有资料不足以确认付费剧情扩展达到大型 DLC 的体量。 | [Shiro Games 公告](https://store.steampowered.com/news/app/1527950/view/1848557880479483) |
 | Arizona Sunshine（2027 第三人称重制版） | 2026-12-09 同轮复审移出，暂缓收录。官方确认是基于 VR 2 故事的第三人称重制，新增分屏合作及可操控的 Buddy，目前缺少大中型重制项目的规模依据。 | [Vertigo Games 官方项目页](https://arizona-sunshine.com/) |
 | Usual June | 2026-12-20 用户要求更严格判断体量后决定暂缓收录并移出。官方列出 20 个地点、25 名以上角色及战斗、成长和原创剧情，但这些只能确认完整独立动作冒险的内容框架，不能单独证明达到中型体量；缺少进一步规模依据时按规则暂缓。 | [Steam 2702430](https://store.steampowered.com/app/2702430/) / [Finji 官方项目页](https://finji.co/games/usualjune/) |
+| Rockbeasts | 2026-12-20 复审：独立乐队经营叙事 RPG 新 IP，首发为前五章。官方介绍了任务、资源经营和节奏演出等系统，但不足以确认达到大中型重点项目体量；编剧与配音阵容不作为规模依据，暂缓收录。 | [Steam 1445880](https://store.steampowered.com/app/1445880/) |
 
 2026-10-07 用户补充确认：知名 IP 的衍生作（如 Hot Wheels、星球大战：银河赛车手、恶魔城、空之轨迹 2）仍按既有编辑判断保留，只剔除 Hellraiser。10 月清单由 12 款减为 11 款。
 
@@ -156,6 +157,13 @@
 - 《雷曼：传奇再叙》Nintendo 港服补为 HKD 308；《海岛大亨7》按 Steam 与 PS 官方日期改为 2027-01-28，并补 PS 现价 HKD 346.50；DQM 换用当前 Steam 官方中文头图。《超级枪弹辩驳２×２》《STRANGER THAN HEAVEN》《Fate/EXTRA Record》《战锤40000：黑暗异端》补充已核实的 PS 入口，其中 Stranger / Fate 分别为 HKD 468 / 388，另外两款未标价。
 - 电影保留 12 月现有五部，日期与热度仍过线；1 月无新增过线影片，上月游戏和电影均未改动，正式电影海报沿用 `existing`，本轮没有电影海报发布。
 - 不加入：Forza Horizon 6 的 PS5 版属于 2026-05 已发售作品的移植；其首个扩展仅公布日期，名称与新内容规模未公开，暂不判断。Titan Quest II 已于 2025 年抢先体验，按既有口径不把 1.0 当成首次发售。FFXIV: Evercold 只有 2027 年 1 月窗口，没有确切日期，不猜填。Witchbrook 与 Armatus 按上表暂不收录。Attack on Titan 3、Professor Layton and the New World of Steam 维持此前「暂不收、等用户决定」，未因本次例行整理擅自加入。
+
+2026-12-20 月度整理（Kimi，准备 run [50609495430](https://github.com/torge0414/release-calendar/actions/runs/50609495430)）：
+
+- 新增 **仁王３ 天草大乱**（Nioh 3: Bloody Insurrection，12-17）。官方确认新增岛原地图与剧情强敌、由多个战域组成的修罗战场终局玩法，以及同时拥有两部扩展后解锁的四周目，符合知名系列大型剧情 DLC 口径。[Steam 4003960](https://store.steampowered.com/app/4003960/) 国区现价 ¥98；[PS 香港](https://store.playstation.com/zh-hans-hk/product/HP0106-PPSA32786_00-NIOH3DLC00000002) 的 `2026-12-16T16:00:00Z` 换算为北京时间 12-17 00:00，现价 HKD 151。审核时 [Metacritic](https://www.metacritic.com/game/nioh-3-bloody-insurrection/) 尚未形成媒体评分，保留 `mc: null`。
+- 封面为 `img/game_nioh3_bloody_insurrection.jpg`，从上述 PS 官方方形主视觉裁成 460×215；保留人物、扩展标志和副标题，避免 Steam 头图左上角的紫色 DLC 角标。购买链接与价格仍分别使用 Steam 和 PS 官方条目。
+- 排除 **Nioh 3 / Nioh 3: Complete Edition**：本体已于 2026 年 2 月发售，1 月候选为 Xbox 移植和打包本体及既有两部扩展的完全版，没有首次发售的新扩展内容；新扩展《天草大乱》已单独收录。[Steam 原作](https://store.steampowered.com/app/3681010/) / [Team NINJA 完全版说明](https://teamninja-studio.com/nioh3/us/ce/)。**Demon Tides** 的 1 月主机版属于 2026-02-19 已发售 PC 作品的移植，[Steam 原作](https://store.steampowered.com/app/2585890/)。**Broken Sword - The Smoking Mirror: Reforged** 官方明确列为 4K 画面、增强音频和原作／新版切换等增强复刻，不按完全重制收录，[Steam 3335460](https://store.steampowered.com/app/3335460/)。**Rockbeasts** 按上表暂缓。
+- 本月与下月现有游戏档期已重新核对；15 个可读取精确日期的 PS／Nintendo 平台条目与正式清单一致。本月与下月电影无新增，三部过线《暮光之城》候选均为旧片重映；上月游戏和电影未改动。豆瓣 `39065432` 单片详情发生一次 SSL 握手超时，该候选为演唱会影像且想看 2,953，按类型与热度排除，不影响其他候选。
 
 ## 4A. 电影收录口径
 
