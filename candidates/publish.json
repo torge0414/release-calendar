@@ -1,53 +1,11 @@
 {
   "version": 1,
   "games": {
-    "upsert": [
-      {
-        "title": "仁王３ 天草大乱",
-        "cover_img": "img/game_nioh3_bloody_insurrection.jpg",
-        "date": "2026-12-17",
-        "year": 2026,
-        "month": 12,
-        "day": 17,
-        "dev": "Team NINJA / KOEI TECMO GAMES",
-        "mc": null,
-        "mc_url": "https://www.metacritic.com/game/nioh-3-bloody-insurrection/",
-        "steam": "2026-12-17",
-        "steam_url": "https://store.steampowered.com/app/4003960/",
-        "steam_img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4003960/4661e2f32b479452205491a6bb32101f71fd5f98/header_schinese.jpg?t=1797485572",
-        "steam_price": 98,
-        "ps": "2026-12-17",
-        "ps_url": "https://store.playstation.com/zh-hans-hk/product/HP0106-PPSA32786_00-NIOH3DLC00000002",
-        "ps_img": "https://image.api.playstation.com/vulcan/ap/rnd/202611/3008/dbb609d9b3f20597a47a55b678aa50c1f0104be24063d58c.png",
-        "ps_price": 151,
-        "plats": [
-          {
-            "key": "steam",
-            "name": "Steam",
-            "date": "2026-12-17",
-            "url": "https://store.steampowered.com/app/4003960/",
-            "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4003960/4661e2f32b479452205491a6bb32101f71fd5f98/header_schinese.jpg?t=1797485572",
-            "price": 98
-          },
-          {
-            "key": "ps",
-            "name": "PS",
-            "date": "2026-12-17",
-            "url": "https://store.playstation.com/zh-hans-hk/product/HP0106-PPSA32786_00-NIOH3DLC00000002",
-            "img": "https://image.api.playstation.com/vulcan/ap/rnd/202611/3008/dbb609d9b3f20597a47a55b678aa50c1f0104be24063d58c.png",
-            "price": 151
-          }
-        ]
-      }
-    ],
+    "upsert": [],
     "remove": []
   },
   "movies": {
     "upsert": [],
     "remove": []
-  },
-  "base": {
-    "releases_sha256": "6ff3a61419815c65a2bfda62bc34178d516d837f6fcbef7cec304b826305f82e",
-    "movies_sha256": "6f50e33cee5429fa3cb024707f4b744b35d08f6dcfd09e91e818c31b684a5fdf"
   }
 }
