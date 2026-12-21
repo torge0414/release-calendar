@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "reviewed_at": "2026-12-20",
+  "reviewed_at": "2026-12-21",
   "reviewer": "Kimi",
   "mode": "manual",
   "scope": "常规核对 2026-12 与 2027-01 游戏和电影；保留 2026-11 已发布清单",
@@ -18,19 +18,8 @@
       "month": 1
     }
   ],
-  "preparation_run": 50609495430,
-  "games": [
-    {
-      "title": "仁王３ 天草大乱",
-      "decision": "add",
-      "reason": "知名动作 RPG 系列的大型剧情扩展。官方确认新增岛原地图与剧情强敌、由多个战域组成的修罗战场终局玩法，以及同时拥有两部扩展后解锁的四周目，符合大型剧情 DLC 口径。PS 港服发行时间 2026-12-16T16:00:00Z 换算为北京时间 2026-12-17；Steam 国区现价 ¥98，PS 港服 HK$151。Metacritic 审核时尚未形成媒体评分。",
-      "sources": [
-        "https://store.steampowered.com/app/4003960/",
-        "https://store.playstation.com/zh-hans-hk/product/HP0106-PPSA32786_00-NIOH3DLC00000002",
-        "https://www.metacritic.com/game/nioh-3-bloody-insurrection/"
-      ]
-    }
-  ],
+  "preparation_run": 50773519916,
+  "games": [],
   "excluded": [
     {
       "title": "Nioh 3 / Nioh 3: Complete Edition",
@@ -110,7 +99,7 @@
     {
       "title": "暮光之城2：新月",
       "decision": "exclude",
-      "reason": "2009 年旧片于 2027-01-14 在内地重映；虽然豆瓣想看 34,083，仍按老片重映规则排除。",
+      "reason": "2009 年旧片于 2027-01-14 在内地重映；虽然本轮豆瓣想看 34,097，仍按老片重映规则排除。",
       "sources": [
         "https://movie.douban.com/subject/3148027/"
       ]
@@ -118,7 +107,7 @@
     {
       "title": "暮光之城3：月食",
       "decision": "exclude",
-      "reason": "2010 年旧片于 2027-01-15 在内地重映；虽然豆瓣想看 30,824，仍按老片重映规则排除。",
+      "reason": "2010 年旧片于 2027-01-15 在内地重映；虽然本轮豆瓣想看 30,836，仍按老片重映规则排除。",
       "sources": [
         "https://movie.douban.com/subject/3289086/"
       ]
@@ -126,7 +115,7 @@
     {
       "title": "暮光之城4：破晓(下)",
       "decision": "exclude",
-      "reason": "2012 年旧片于 2027-01-22 在内地重映；虽然豆瓣想看 32,760，仍按老片重映规则排除。",
+      "reason": "2012 年旧片于 2027-01-22 在内地重映；虽然本轮豆瓣想看 32,771，仍按老片重映规则排除。",
       "sources": [
         "https://movie.douban.com/subject/4889554/"
       ]
@@ -246,7 +235,7 @@
     {
       "title": "愤怒的小鸟3",
       "decision": "exclude",
-      "reason": "本轮豆瓣想看 3,526，未达 5,000 上映前热度线。",
+      "reason": "本轮豆瓣想看 3,567，未达 5,000 上映前热度线。",
       "sources": [
         "https://movie.douban.com/subject/35060143/"
       ]
@@ -254,7 +243,7 @@
     {
       "title": "五月天5525大电影：昨日重现",
       "decision": "exclude",
-      "reason": "演唱会影像且本轮豆瓣想看 2,953，按类型与热度规则排除；单片详情请求出现一次 SSL 握手超时，不影响上述判断。",
+      "reason": "演唱会影像且本轮豆瓣想看 3,016，按类型与热度规则排除。",
       "sources": [
         "https://movie.douban.com/subject/39065432/"
       ]
@@ -265,6 +254,14 @@
       "reason": "2018 年内地公映旧片重映。",
       "sources": [
         "https://movie.douban.com/subject/26787574/"
+      ]
+    },
+    {
+      "title": "雄狮少年",
+      "decision": "exclude",
+      "reason": "豆瓣单片详情确认原始内地上映日期为 2021-12-17；本轮正在上映候选属于旧片重映，按发行性质排除。",
+      "sources": [
+        "https://movie.douban.com/subject/35144311/"
       ]
     },
     {
@@ -294,13 +291,15 @@
   ],
   "movies": {
     "decision": "review",
-    "reason": "本轮无新增电影。12 月与 1 月现有影片档期和热度正常；《明天，会更好》想看 7,639，《勇敢者游戏3：失控世界》想看 7,354。三部过线候选《暮光之城2：新月》《暮光之城3：月食》《暮光之城4：破晓(下)》分别为 2009、2010、2012 年旧片重映，均按发行性质排除；11 月清单保持不变。",
+    "reason": "本轮无新增电影。12 月与 1 月现有 10 部影片档期和热度正常；《明天，会更好》想看 7,837，《勇敢者游戏3：失控世界》想看 7,437。三部过线候选《暮光之城2：新月》《暮光之城3：月食》《暮光之城4：破晓(下)》分别为 2009、2010、2012 年旧片重映，《雄狮少年》原始内地上映日期为 2021-12-17，均按发行性质排除。《蛛楼》候选详情因数量上限跳过，另行补查确认仍为 2026-12-04；11 月清单保持不变。",
     "sources": [
       "https://movie.douban.com/subject/35556002/",
       "https://movie.douban.com/subject/34927979/",
       "https://movie.douban.com/subject/3148027/",
       "https://movie.douban.com/subject/3289086/",
-      "https://movie.douban.com/subject/4889554/"
+      "https://movie.douban.com/subject/4889554/",
+      "https://movie.douban.com/subject/35144311/",
+      "https://movie.douban.com/subject/36886420/"
     ]
   }
 }
