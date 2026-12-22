@@ -1,6 +1,6 @@
 # Release Calendar 维护手册
 
-更新日期：2026-12-21。本文合并了原来的 `HANDOVER.md`、`MAINTENANCE.md`、`AGENT_COLLABORATION.md` 和 `GAME_SELECTION.md`，是这个项目唯一的维护、协作与收录说明。
+更新日期：2026-12-22。本文合并了原来的 `HANDOVER.md`、`MAINTENANCE.md`、`AGENT_COLLABORATION.md` 和 `GAME_SELECTION.md`，是这个项目唯一的维护、协作与收录说明。
 
 所有面向用户的日期和时间用北京时间（Asia/Shanghai，UTC+8）。
 
@@ -170,6 +170,13 @@
 - Steam 与 Game Informer 均成功，合并得到 677 条去重候选，`errors` 为空。本轮新增 Steam 候选为试玩、工具或小型独立项目，没有符合重点口径的新增作品；本月与下月现有 15 款游戏均保留，上月清单不变。
 - 复核 12 个现有 Steam 条目：《无限大》国区仍未开放，其余 11 个均可读取；16 个可读取精确日期的 PS／Nintendo 平台条目与正式清单一致。《战锤40000：黑暗异端》PS 页未提供精确时间，Steam 仍为 2027-01-28。Steam 日期与北京时间相差一天的条目由 PS 精确时间确认，不按日期字符串直接改期。
 - 本月与下月现有 10 部电影均保留，无新增。《明天，会更好》想看 7,837，《勇敢者游戏3：失控世界》想看 7,437；三部《暮光之城》候选与《雄狮少年》均为旧片重映。《蛛楼》候选详情因数量上限跳过，单独补查确认仍为 2026-12-04。本轮没有正式名单变更，`candidates/publish.json` 保持空操作；空清单统一发布仅用于清理未选用候选海报和验收。
+
+2026-12-22 月度整理（Kimi，准备 run [50967919141](https://github.com/torge0414/release-calendar/actions/runs/50967919141)）：
+
+- Steam 与 Game Informer 均成功，合并得到 681 条去重候选，`errors` 为空。Steam 前 500 条采集上限本轮仅覆盖到 12 月 29 日，已另用 Game Informer 全年表与 1 月公开档期补查 1 月作品；新增候选均为试玩、原声带或小型独立项目，本月与下月现有 15 款游戏全部保留，上月清单不变。
+- 重新核对 PS 港服 12 个条目 `releaseDate` 与 Nintendo 港服 6 个条目 `availabilityStarts`，换算北京时间后与正式清单一致。Steam `appdetails` 确认《赛车手乐园》仍为 2027-01-21 且未开放售价；《无限大》国区仍未开放（港区日期字符串为 2027-01-14，按 PS 北京时间 2027-01-15 10:00 维持原日期，不按差一天的日期字符串改期）；《战锤40000：黑暗异端》Steam 日期仍为 2027-01-28。
+- 补查排除：Magix 等月度列表所列 1 月 7 日“Way of the Hunter 2”实为已抢先体验游戏的《Sampurna Mountains》地图 DLC；`Construction Simulator: Evolution`（1-19）为 Steam 抢先体验；《Planet of Lana II》（1-26）仅为移动端移植（本体 2026-03-05 已发售）。`School Days Remastered` 属小众视觉小说复刻。既有暂缓项（Curse of the Crimson Stag、Witchbrook、Armatus、Usual June、Rockbeasts、Arizona Sunshine、Attack on Titan 3、雷顿教授与蒸汽新世界等）维持原决定。
+- 本月与下月现有 10 部电影均保留，无新增。《明天，会更好》想看 7,932，《勇敢者游戏3：失控世界》想看 7,477；三部《暮光之城》候选（想看 34,105／30,843／32,781）与《雄狮少年》《奇迹男孩》均为旧片重映，《金哲》与《魔法秘境》属上月片单不动。`candidates/publish.json` 保持空操作，空清单统一发布用于清理 5 张未选用候选海报与线上验收。
 
 ## 4A. 电影收录口径
 
