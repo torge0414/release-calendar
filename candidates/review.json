@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "reviewed_at": "2026-12-22",
+  "reviewed_at": "2026-12-25",
   "reviewer": "Kimi",
   "mode": "manual",
   "scope": "常规核对 2026-12 与 2027-01 游戏和电影；保留 2026-11 已发布清单",
@@ -18,7 +18,7 @@
       "month": 1
     }
   ],
-  "preparation_run": 50967919141,
+  "preparation_run": 51750062774,
   "games": [],
   "excluded": [
     {
@@ -99,7 +99,7 @@
     {
       "title": "暮光之城2：新月",
       "decision": "exclude",
-      "reason": "2009 年旧片于 2027-01-14 在内地重映；本轮豆瓣想看 34,105，仍按老片重映规则排除。",
+      "reason": "2009 年旧片于 2027-01-14 在内地重映；本轮豆瓣想看 34,151，仍按老片重映规则排除。",
       "sources": [
         "https://movie.douban.com/subject/3148027/"
       ]
@@ -107,7 +107,7 @@
     {
       "title": "暮光之城3：月食",
       "decision": "exclude",
-      "reason": "2010 年旧片于 2027-01-15 在内地重映；本轮豆瓣想看 30,843，仍按老片重映规则排除。",
+      "reason": "2010 年旧片于 2027-01-15 在内地重映；本轮豆瓣想看 30,876，仍按老片重映规则排除。",
       "sources": [
         "https://movie.douban.com/subject/3289086/"
       ]
@@ -115,7 +115,7 @@
     {
       "title": "暮光之城4：破晓(下)",
       "decision": "exclude",
-      "reason": "2012 年旧片于 2027-01-22 在内地重映；本轮豆瓣想看 32,781，仍按老片重映规则排除。",
+      "reason": "2012 年旧片于 2027-01-22 在内地重映；本轮豆瓣想看 32,822，仍按老片重映规则排除。",
       "sources": [
         "https://movie.douban.com/subject/4889554/"
       ]
@@ -235,7 +235,7 @@
     {
       "title": "愤怒的小鸟3",
       "decision": "exclude",
-      "reason": "本轮豆瓣想看 3,587，未达 5,000 上映前热度线。",
+      "reason": "本轮豆瓣想看 3,686，未达 5,000 上映前热度线。",
       "sources": [
         "https://movie.douban.com/subject/35060143/"
       ]
@@ -243,7 +243,7 @@
     {
       "title": "五月天5525大电影：昨日重现",
       "decision": "exclude",
-      "reason": "演唱会影像且本轮豆瓣想看 3,057，按类型与热度规则排除。",
+      "reason": "演唱会影像且本轮豆瓣想看 3,253，按类型与热度规则排除。",
       "sources": [
         "https://movie.douban.com/subject/39065432/"
       ]
@@ -267,7 +267,7 @@
     {
       "title": "金哲",
       "decision": "exclude",
-      "reason": "2026-11-20 内地上映，属上月条目，按常规更新规则保留上月已发布清单。",
+      "reason": "豆瓣单片接口确认 pubdate 为 2026-11-20(中国大陆)（本轮候选详情因 DOUBAN_MAX_DETAILS 上限未回填 mainland_date），属上月条目，按常规更新规则保留上月已发布清单。",
       "sources": [
         "https://movie.douban.com/subject/39031675/"
       ]
@@ -322,20 +322,57 @@
       "sources": [
         "https://gameinformer.com/product/school-days-remastered"
       ]
+    },
+    {
+      "title": "Hotel Galactic",
+      "decision": "exclude",
+      "reason": "官方确认 2027-01-26 为 Steam 抢先体验后的 1.0 正式版更新；参照 Path of Exile 2 1.0 既有口径，抢先体验已发售作品不将 1.0 视为首次发售，且本作属小型独立经营模拟项目。",
+      "sources": [
+        "https://store.steampowered.com/app/2183670/",
+        "https://bleedingcool.com/games/hotel-galactic-officially-leaves-early-access-on-january-26/"
+      ]
+    },
+    {
+      "title": "Talaka",
+      "decision": "defer",
+      "reason": "2027-01-21 多平台发售的 Afro-Brazilian 神话背景独立动作 Roguelite（Acclaim 发行），官方资料尚不足以确认达到本日历的大中型重点项目体量，按保守边界口径暂缓。",
+      "sources": [
+        "https://store.steampowered.com/app/3815370/",
+        "https://www.gematsu.com/2026/12/talaka-launches-january-21-2027"
+      ]
+    },
+    {
+      "title": "Die in the Dungeon",
+      "decision": "exclude",
+      "reason": "Steam PC 版已于 2026-05-01 发售（appdetails 确认），Game Informer 2026-12-24 候选为 Xbox 跨平台移植，且原作属独立 Roguelite 牌组游戏，按旧作换平台规则排除。",
+      "sources": [
+        "https://store.steampowered.com/app/2026820/",
+        "https://gameinformer.com/product/die-in-the-dungeon"
+      ]
+    },
+    {
+      "title": "Killing Things With Your Friends (Early Access)",
+      "decision": "exclude",
+      "reason": "2027-01-20 PC 抢先体验候选，属抢先体验及小体量独立项目，不进入重点清单。",
+      "sources": [
+        "https://gameinformer.com/product/killing-things-with-your-friends-early-access"
+      ]
     }
   ],
   "movies": {
     "decision": "review",
-    "reason": "本轮无新增电影。12 月现有 8 部与 1 月现有 2 部影片档期正常，本月已上映影片评分人数均已过 5,000，未上映影片《明天，会更好》想看 7,932、《勇敢者游戏3：失控世界》想看 7,477 均过 5,000 上映前热度线。三部过线候选《暮光之城2：新月》《暮光之城3：月食》《暮光之城4：破晓(下)》分别为 2009、2010、2012 年旧片重映；《雄狮少年》为 2021 年旧片重映，《奇迹男孩》为 2018 年旧片；《金哲》（11-20）与《魔法秘境》（11-27）属上月条目，按常规更新不动上月规则不加入。候选海报已生成但未选用，留由统一发布工作流自动清理。",
+    "reason": "本轮无新增电影。12 月现有 8 部与 1 月现有 2 部影片档期正常：本月已上映 6 部豆瓣评分人数均过 5,000（最低的《蛛楼》正式数据为 5,818 人），未上映影片《沙丘3》想看 102,310、《无名之辈：意义非凡》想看 28,306、《明天，会更好》想看 8,697、《勇敢者游戏3：失控世界》想看 7,648 均过 5,000 上映前热度线。三部过线候选《暮光之城2：新月》《暮光之城3：月食》《暮光之城4：破晓(下)》分别为 2009、2010、2012 年旧片重映，《雄狮少年》《奇迹男孩》亦为重映老片；《金哲》（11-20，本轮已补查 pubdate 确认）与《魔法秘境》（11-27）属上月条目，《珠穆朗玛：云中彼岸》为纪录片且属 11-06 上月片单，均按规则排除。本轮下载的 5 张候选海报均未选用，留由统一发布工作流自动清理。",
     "sources": [
       "https://movie.douban.com/subject/35556002/",
       "https://movie.douban.com/subject/34927979/",
+      "https://movie.douban.com/subject/36787273/",
+      "https://movie.douban.com/subject/36311677/",
       "https://movie.douban.com/subject/3148027/",
       "https://movie.douban.com/subject/3289086/",
       "https://movie.douban.com/subject/4889554/",
       "https://movie.douban.com/subject/39031675/",
       "https://movie.douban.com/subject/37503053/",
-      "https://movie.douban.com/subject/36886420/"
+      "https://movie.douban.com/subject/37822528/"
     ]
   }
 }

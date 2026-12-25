@@ -1,6 +1,6 @@
 # Release Calendar 维护手册
 
-更新日期：2026-12-22。本文合并了原来的 `HANDOVER.md`、`MAINTENANCE.md`、`AGENT_COLLABORATION.md` 和 `GAME_SELECTION.md`，是这个项目唯一的维护、协作与收录说明。
+更新日期：2026-12-25。本文合并了原来的 `HANDOVER.md`、`MAINTENANCE.md`、`AGENT_COLLABORATION.md` 和 `GAME_SELECTION.md`，是这个项目唯一的维护、协作与收录说明。
 
 所有面向用户的日期和时间用北京时间（Asia/Shanghai，UTC+8）。
 
@@ -177,6 +177,13 @@
 - 重新核对 PS 港服 12 个条目 `releaseDate` 与 Nintendo 港服 6 个条目 `availabilityStarts`，换算北京时间后与正式清单一致。Steam `appdetails` 确认《赛车手乐园》仍为 2027-01-21 且未开放售价；《无限大》国区仍未开放（港区日期字符串为 2027-01-14，按 PS 北京时间 2027-01-15 10:00 维持原日期，不按差一天的日期字符串改期）；《战锤40000：黑暗异端》Steam 日期仍为 2027-01-28。
 - 补查排除：Magix 等月度列表所列 1 月 7 日“Way of the Hunter 2”实为已抢先体验游戏的《Sampurna Mountains》地图 DLC；`Construction Simulator: Evolution`（1-19）为 Steam 抢先体验；《Planet of Lana II》（1-26）仅为移动端移植（本体 2026-03-05 已发售）。`School Days Remastered` 属小众视觉小说复刻。既有暂缓项（Curse of the Crimson Stag、Witchbrook、Armatus、Usual June、Rockbeasts、Arizona Sunshine、Attack on Titan 3、雷顿教授与蒸汽新世界等）维持原决定。
 - 本月与下月现有 10 部电影均保留，无新增。《明天，会更好》想看 7,932，《勇敢者游戏3：失控世界》想看 7,477；三部《暮光之城》候选（想看 34,105／30,843／32,781）与《雄狮少年》《奇迹男孩》均为旧片重映，《金哲》与《魔法秘境》属上月片单不动。`candidates/publish.json` 保持空操作，空清单统一发布用于清理 5 张未选用候选海报与线上验收。
+
+2026-12-25 月度整理（Kimi，准备 run [51750062774](https://github.com/torge0414/release-calendar/actions/runs/51750062774)）：
+
+- 本轮 Steam 采集到 361 条（覆盖 12-25 至 12-30）后，后续翻页出现一次空解析，记录降级错误 `steam upcoming: no valid release rows` 并中止翻页；Game Informer 完整成功（187 条），合计 548 条候选并通过 `check_candidates.py` 警告级校验（非全来源失败）。电影详情受 `DOUBAN_MAX_DETAILS` 上限影响，《金哲》《蛛楼》等候选 `mainland_date` 未回填，已单独补查豆瓣接口确认《金哲》pubdate 为 2026-11-20、《蛛楼》沿用正式清单 12-04 档期。Steam 500 条之外及 12-30 之后的 12 月尾段、1 月作品另以 Game Informer 与公开新闻补查。
+- 正式游戏无增删：本月 6 款、下月 9 款全部保留，上月 3 款不变。复核 12 个 PS 条目（11 个有精确 `releaseDate`，《黑暗异端》PS 仍未给精确时间）、5 个本月/下月 NS 条目 `availabilityStarts`，北京时间均与清单一致。STAGE TOUR（12-09）、仁王 DLC（12-16）、枪弹辩驳（1-13）、STRANGER THAN HEAVEN（1-14）的 Steam `appdetails` 日期字符串比北京时间早一天，均由对应 PS 精确时间确认维持原日期。《赛车手乐园》与《黑暗异端》仍未开放售价，《无限大》国区仍 `success=false`。MC 复核本月已评 4 款分数不变，《白银之城》《仁王３ 天草大乱》页面仍未出分。
+- 新候选排除/暂缓：`Hotel Galactic`（1-26 为 EA 转 1.0，参照 PoE2 口径不收）、`Talaka`（1-21 独立动作 Roguelite，体量依据不足暂缓）、`Die in the Dungeon`（12-24 Xbox 为 2026-05-01 PC 原版移植）、`Killing Things With Your Friends`（1-20 EA）。其余新增 Steam 条目为试玩、工具、原声带、MH Wilds 挂件小 DLC 或小型独立项目。
+- 本月与下月现有 10 部电影均保留，无新增。《明天，会更好》想看 8,697，《勇敢者游戏3：失控世界》想看 7,648；《暮光之城》三部重映想看 34,151／30,876／32,822 仍按重映排除；《金哲》《魔法秘境》《珠穆朗玛：云中彼岸》属上月或纪录片。`candidates/publish.json` 保持空操作，空清单统一发布用于清理 5 张未选用候选海报与线上验收。
 
 ## 4A. 电影收录口径
 
