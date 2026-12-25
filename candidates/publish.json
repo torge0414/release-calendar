@@ -1,40 +1,11 @@
 {
   "version": 1,
   "games": {
-    "upsert": [
-      {
-        "title": "大侠立志传：侠道相逢",
-        "date": "2027-01-20",
-        "year": 2027,
-        "month": 1,
-        "day": 20,
-        "dev": "半瓶醋工作室（Half Amateur Studio）",
-        "mc": null,
-        "mc_url": "https://www.metacritic.com/game/heros-adventure-another-tale/",
-        "steam": "2027-01-20",
-        "steam_url": "https://store.steampowered.com/app/3956640/",
-        "steam_img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3956640/c4ff82bbd5e8c55fcc47756680d4facc054e1432/header_schinese.jpg?t=1797588205",
-        "steam_price": null,
-        "plats": [
-          {
-            "key": "steam",
-            "name": "Steam",
-            "date": "2027-01-20",
-            "url": "https://store.steampowered.com/app/3956640/",
-            "img": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3956640/c4ff82bbd5e8c55fcc47756680d4facc054e1432/header_schinese.jpg?t=1797588205",
-            "price": null
-          }
-        ]
-      }
-    ],
+    "upsert": [],
     "remove": []
   },
   "movies": {
     "upsert": [],
     "remove": []
-  },
-  "base": {
-    "releases_sha256": "12b98af95b1950e10ec35f29b200bf2858cb2cd138517ef48b066d604a2c55c0",
-    "movies_sha256": "2e2b991b63e465da58132ecc34ee162ca4d4d378fde9b52ad0caf86d6e1102a4"
   }
 }
