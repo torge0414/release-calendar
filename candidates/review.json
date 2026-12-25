@@ -3,7 +3,7 @@
   "reviewed_at": "2026-12-25",
   "reviewer": "Kimi",
   "mode": "manual",
-  "scope": "常规核对 2026-12 与 2027-01 游戏和电影；保留 2026-11 已发布清单",
+  "scope": "常规核对 2026-12 与 2027-01 游戏和电影；保留 2026-11 已发布清单；用户明确决定收录《大侠立志传：侠道相逢》",
   "window": [
     {
       "year": 2026,
@@ -19,7 +19,20 @@
     }
   ],
   "preparation_run": 51750062774,
-  "games": [],
+  "games": [
+    {
+      "title": "大侠立志传：侠道相逢",
+      "decision": "add",
+      "reason": "用户复核确认后明确要求收录。Steam type=game 的完全独立外传 RPG（非 DLC、不依赖本传），半瓶醋工作室开发、XD 发行，属已有知名度的国产武侠系列衍生新作。官方披露序章+四章主线+后日谈、4+1 结局、单结局约 20–30H、全收集约 60H，首发伙伴扩至 20 名并附带专属支线/结局插画及百绝洞天、江湖传承和首发创意工坊，具备具体的中型单机 RPG 规模依据。TapTap 公告（北京 1-20 11:00）与 Steam 英文公告（PST 1-19 19:00）一致指向北京时间 2027-01-20；商店页 1 月 19 日字符串为美西日历日期（后台时间戳 1800417600 对应北京 12:00，同为 1-20）。Steam 国区当前未开预购标价，steam_price 留空；MC 页面已建立但尚未出分。",
+      "sources": [
+        "https://store.steampowered.com/app/3956640/",
+        "https://store.steampowered.com/news/app/3956640/view/1851095567586462",
+        "https://www.taptap.cn/moment/879001095794331375",
+        "https://www.taptap.cn/moment/837477261102810162",
+        "https://www.metacritic.com/game/heros-adventure-another-tale/"
+      ]
+    }
+  ],
   "excluded": [
     {
       "title": "Nioh 3 / Nioh 3: Complete Edition",
