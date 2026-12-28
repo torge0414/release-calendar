@@ -676,9 +676,9 @@ function card(it){
   if(it.cover_img) cand.push(it.cover_img);
   ['steam','ns','ps'].forEach(k=>{ const p=pl.find(x=>x.key===k); if(p&&p.img) cand.push(p.img); });
   const imgUrl = cand[0] || '';
-  const candJson = JSON.stringify(cand).replace(/'/g, "&#39;");
+  const candJson = JSON.stringify(cand);
   const imgTag = imgUrl
-    ? '<img class="cover" data-src="'+esc(imgUrl)+'" alt="" loading="lazy" data-cand="'+candJson+'">'
+    ? '<img class="cover" data-src="'+esc(imgUrl)+'" alt="" loading="lazy" data-cand="'+esc(candJson)+'">'
     : '';
   const chips = pl.map(p=>{
     const pv = p.price;

@@ -13,12 +13,29 @@ vm.createContext(context);
 vm.runInContext(html.slice(html.indexOf('const DAY_MS'), html.indexOf('/* 平台官方矢量')) +
   '\ntoday = readBeijingDay(new Date("2026-10-01T04:00:00Z"));', context);
 vm.runInContext(html.slice(html.indexOf('const PICONS'), html.indexOf('function phColor')), context);   // card() 依赖内联平台图标表
+vm.runInContext(html.slice(html.indexOf('function esc('), html.indexOf('\n', html.indexOf('function esc('))), context);
 vm.runInContext(html.slice(html.indexOf('function card('), html.indexOf('function firstChar(')), context);
-vm.runInContext(html.slice(html.indexOf('function ckw('), html.indexOf('/* ---------- 电影')), context);
+vm.runInContext(html.slice(html.indexOf('function cf('), html.indexOf('/* ---------- 电影')), context);
 const cover = 'img/example_priority_cover.jpg';
 const fixture = {title: "Example Priority Cover", cover_img: cover, year: 2026, month: 10, day: 9,
   plats: [{key: 'steam', name: 'Steam', img: 'https://example.test/ultrawide-package.jpg'}]};
 assert(context.card(fixture).innerHTML.includes('class="cover" data-src="' + cover + '"'), 'Covers load on demand from data-src, priority cover first');
+const cardHtml = context.card(fixture).innerHTML;
+const candAttr = cardHtml.match(/data-cand="([^"]*)"/);
+assert(candAttr, 'Cover image carries data-cand attribute');
+const decodeAttr = s => s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+assert.deepEqual(JSON.parse(decodeAttr(candAttr[1])), [cover, 'https://example.test/ultrawide-package.jpg'], 'data-cand HTML attribute decodes back to the full JSON candidate list');
+const mkImg = (cand, current) => {
+  const ph = {style: {}};
+  return {src: current, dataset: {cand: JSON.stringify(cand)}, style: {}, parentNode: {querySelector: () => ph}, ph, getAttribute: k => current};
+};
+const twoImg = mkImg([cover, 'https://example.test/ultrawide-package.jpg'], cover);
+context.cf(twoImg);
+assert.equal(twoImg.src, 'https://example.test/ultrawide-package.jpg', 'cf advances to next candidate on load error');
+const lastImg = mkImg([cover], cover);
+context.cf(lastImg);
+assert.equal(lastImg.style.display, 'none', 'cf hides broken image when no candidate remains');
+assert.equal(lastImg.ph.style.display, 'flex', 'cf shows placeholder when no candidate remains');
 const names = new Set();
 const image = {naturalWidth: 460, naturalHeight: 215, classList: {add: x => names.add(x)}};
 context.ckw(image);
@@ -70,4 +87,4 @@ const roundedPrices = context.card({...fixture, plats: [
 assert(roundedPrices.includes('aria-label="Steam ¥209"') && roundedPrices.includes('¥209</a>'));
 assert(roundedPrices.includes('aria-label="PlayStation HK$232"') && roundedPrices.includes('HK$232</a>'));
 assert(roundedPrices.includes('aria-label="Nintendo Switch HK$0"') && roundedPrices.includes('HK$0</a>'));
-console.log('Game cover valid: priority source, suitable JPEG ratio, unchanged wide-banner fallback, title symbols, rounded prices and missing prices');
+console.log('Game cover valid: priority source, suitable JPEG ratio, data-cand JSON attribute and fallback, unchanged wide-banner fallback, title symbols, rounded prices and missing prices');
