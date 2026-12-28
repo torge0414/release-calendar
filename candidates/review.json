@@ -19,7 +19,17 @@
     }
   ],
   "preparation_run": 52218507851,
-  "games": [],
+  "games": [
+    {
+      "title": "白银之城",
+      "decision": "update",
+      "reason": "仅为《白银之城》增加本地优先封面 cover_img=img/game_silver_palace.jpg：官方 PS 主视觉（3840×2160）按 460×215 裁切缩放至 460×215（32.9KB），解决线上唯一外链 ps_img 在部分 CDN 边缘节点报 ERR_CERT_DATE_INVALID 时封面缺失的问题。日期 2026-12-14、PS 入口与价格、mc 等其余字段保持原值不变。",
+      "sources": [
+        "https://store.playstation.com/zh-hans-hk/concept/10015692",
+        "https://image.api.playstation.com/vulcan/ap/rnd/202610/3111/c567001827fc4709f28e0d5cc49597e2907aa0777b278493.jpg"
+      ]
+    }
+  ],
   "excluded": [
     {
       "title": "Nioh 3 / Nioh 3: Complete Edition",
