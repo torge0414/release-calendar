@@ -1,41 +1,11 @@
 {
   "version": 1,
   "games": {
-    "upsert": [
-      {
-        "title": "白银之城",
-        "date": "2026-12-14",
-        "year": 2026,
-        "month": 12,
-        "day": 14,
-        "dev": "Silver Studio",
-        "mc": null,
-        "mc_url": "https://www.metacritic.com/game/silver-palace/",
-        "ps": "2026-12-14",
-        "ps_url": "https://store.playstation.com/zh-hans-hk/concept/10015692",
-        "ps_img": "https://image.api.playstation.com/vulcan/ap/rnd/202610/3111/c567001827fc4709f28e0d5cc49597e2907aa0777b278493.jpg",
-        "ps_price": null,
-        "plats": [
-          {
-            "key": "ps",
-            "name": "PS",
-            "date": "2026-12-14",
-            "url": "https://store.playstation.com/zh-hans-hk/concept/10015692",
-            "img": "https://image.api.playstation.com/vulcan/ap/rnd/202610/3111/c567001827fc4709f28e0d5cc49597e2907aa0777b278493.jpg",
-            "price": null
-          }
-        ],
-        "cover_img": "img/game_silver_palace.jpg"
-      }
-    ],
+    "upsert": [],
     "remove": []
   },
   "movies": {
     "upsert": [],
     "remove": []
-  },
-  "base": {
-    "releases_sha256": "3b266b02eb9e6229eeec90b1afe57696d3d145b27b14736472f38b2b86f62dcf",
-    "movies_sha256": "c6dff519193feb4e34c9d764ac77361e0a33a89150d17e7f4ae9d94534507957"
   }
 }
