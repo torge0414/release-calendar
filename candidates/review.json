@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "reviewed_at": "2026-12-25",
+  "reviewed_at": "2026-12-28",
   "reviewer": "Kimi",
   "mode": "manual",
-  "scope": "常规核对 2026-12 与 2027-01 游戏和电影；保留 2026-11 已发布清单；用户明确决定收录《大侠立志传：侠道相逢》",
+  "scope": "常规核对 2026-12 与 2027-01 游戏和电影；保留 2026-11 已发布清单",
   "window": [
     {
       "year": 2026,
@@ -18,21 +18,8 @@
       "month": 1
     }
   ],
-  "preparation_run": 51750062774,
-  "games": [
-    {
-      "title": "大侠立志传：侠道相逢",
-      "decision": "add",
-      "reason": "用户复核确认后明确要求收录。Steam type=game 的完全独立外传 RPG（非 DLC、不依赖本传），半瓶醋工作室开发、XD 发行，属已有知名度的国产武侠系列衍生新作。官方披露序章+四章主线+后日谈、4+1 结局、单结局约 20–30H、全收集约 60H，首发伙伴扩至 20 名并附带专属支线/结局插画及百绝洞天、江湖传承和首发创意工坊，具备具体的中型单机 RPG 规模依据。TapTap 公告（北京 1-20 11:00）与 Steam 英文公告（PST 1-19 19:00）一致指向北京时间 2027-01-20；商店页 1 月 19 日字符串为美西日历日期（后台时间戳 1800417600 对应北京 12:00，同为 1-20）。Steam 国区当前未开预购标价，steam_price 留空；MC 页面已建立但尚未出分。",
-      "sources": [
-        "https://store.steampowered.com/app/3956640/",
-        "https://store.steampowered.com/news/app/3956640/view/1851095567586462",
-        "https://www.taptap.cn/moment/879001095794331375",
-        "https://www.taptap.cn/moment/837477261102810162",
-        "https://www.metacritic.com/game/heros-adventure-another-tale/"
-      ]
-    }
-  ],
+  "preparation_run": 52218507851,
+  "games": [],
   "excluded": [
     {
       "title": "Nioh 3 / Nioh 3: Complete Edition",
@@ -112,7 +99,7 @@
     {
       "title": "暮光之城2：新月",
       "decision": "exclude",
-      "reason": "2009 年旧片于 2027-01-14 在内地重映；本轮豆瓣想看 34,151，仍按老片重映规则排除。",
+      "reason": "2009 年旧片于 2027-01-14 在内地重映；本轮豆瓣想看 34,199，仍按老片重映规则排除。",
       "sources": [
         "https://movie.douban.com/subject/3148027/"
       ]
@@ -120,7 +107,7 @@
     {
       "title": "暮光之城3：月食",
       "decision": "exclude",
-      "reason": "2010 年旧片于 2027-01-15 在内地重映；本轮豆瓣想看 30,876，仍按老片重映规则排除。",
+      "reason": "2010 年旧片于 2027-01-15 在内地重映；本轮豆瓣想看 30,915，仍按老片重映规则排除。",
       "sources": [
         "https://movie.douban.com/subject/3289086/"
       ]
@@ -128,7 +115,7 @@
     {
       "title": "暮光之城4：破晓(下)",
       "decision": "exclude",
-      "reason": "2012 年旧片于 2027-01-22 在内地重映；本轮豆瓣想看 32,822，仍按老片重映规则排除。",
+      "reason": "2012 年旧片于 2027-01-22 在内地重映；本轮豆瓣想看 32,856，仍按老片重映规则排除。",
       "sources": [
         "https://movie.douban.com/subject/4889554/"
       ]
@@ -248,7 +235,7 @@
     {
       "title": "愤怒的小鸟3",
       "decision": "exclude",
-      "reason": "本轮豆瓣想看 3,686，未达 5,000 上映前热度线。",
+      "reason": "本轮豆瓣想看 3,723，未达 5,000 上映前热度线。",
       "sources": [
         "https://movie.douban.com/subject/35060143/"
       ]
@@ -256,7 +243,7 @@
     {
       "title": "五月天5525大电影：昨日重现",
       "decision": "exclude",
-      "reason": "演唱会影像且本轮豆瓣想看 3,253，按类型与热度规则排除。",
+      "reason": "演唱会影像且本轮豆瓣想看 3,445，按类型与热度规则排除。",
       "sources": [
         "https://movie.douban.com/subject/39065432/"
       ]
@@ -370,11 +357,45 @@
       "sources": [
         "https://gameinformer.com/product/killing-things-with-your-friends-early-access"
       ]
+    },
+    {
+      "title": "Titan Quest II",
+      "decision": "exclude",
+      "reason": "Steam `appdetails` 确认 PC 版已于 2025-08-01 以抢先体验发售（`coming_soon: false`），2027-01-19 候选为 1.0／主机上线；按既有抢先体验口径不把 1.0 或主机版当成首次发售。",
+      "sources": [
+        "https://store.steampowered.com/app/1154030/",
+        "https://gameinformer.com/product/titan-quest-ii"
+      ]
+    },
+    {
+      "title": "Earth Defense Force 6（Switch 2 版）",
+      "decision": "exclude",
+      "reason": "Steam PC 版已于 2024-07-25 发售（主机版更早于 2022 年发售），Game Informer 2027-01-28 候选为 Switch 2 跨平台移植，按旧作换平台规则排除。",
+      "sources": [
+        "https://store.steampowered.com/app/2291060/",
+        "https://gameinformer.com/product/earth-defense-force-6"
+      ]
+    },
+    {
+      "title": "HELLCARD II",
+      "decision": "defer",
+      "reason": "2027-01-21 发售的合作牌组构筑 Roguelike（Thing Trunk 开发、Skystone Games 发行）。官方简介确认核心玩法，但现有资料不足以确认达到本日历的大中型重点项目体量，暂缓收录。",
+      "sources": [
+        "https://store.steampowered.com/app/3106270/"
+      ]
+    },
+    {
+      "title": "Ardenfall",
+      "decision": "defer",
+      "reason": "Spellcast Studios 自研自发行的第一人称开放世界 RPG（2027-01-25）。官方介绍描述了开放世界与阵营探索框架，但团队规模和具体战役内容规模未给出足以确认达到大中型重点项目口径的依据，暂缓收录。",
+      "sources": [
+        "https://store.steampowered.com/app/1154960/"
+      ]
     }
   ],
   "movies": {
     "decision": "review",
-    "reason": "本轮无新增电影。12 月现有 8 部与 1 月现有 2 部影片档期正常：本月已上映 6 部豆瓣评分人数均过 5,000（最低的《蛛楼》正式数据为 5,818 人），未上映影片《沙丘3》想看 102,310、《无名之辈：意义非凡》想看 28,306、《明天，会更好》想看 8,697、《勇敢者游戏3：失控世界》想看 7,648 均过 5,000 上映前热度线。三部过线候选《暮光之城2：新月》《暮光之城3：月食》《暮光之城4：破晓(下)》分别为 2009、2010、2012 年旧片重映，《雄狮少年》《奇迹男孩》亦为重映老片；《金哲》（11-20，本轮已补查 pubdate 确认）与《魔法秘境》（11-27）属上月条目，《珠穆朗玛：云中彼岸》为纪录片且属 11-06 上月片单，均按规则排除。本轮下载的 5 张候选海报均未选用，留由统一发布工作流自动清理。",
+    "reason": "本轮无新增电影。12 月现有 8 部与 1 月现有 2 部影片档期正常：本月已上映 6 部豆瓣评分人数均过 5,000（《蛛楼》正式数据 5,926 人），未上映的《沙丘3》想看 103,151、《无名之辈：意义非凡》想看 28,563、《明天，会更好》想看 9,739、《勇敢者游戏3：失控世界》想看 7,823 均过 5,000 上映前热度线。三部《暮光之城》重映（想看 34,199／30,915／32,856）及《雄狮少年》按老片重映排除；《林冲：风雪山神庙》（想看 4,475）、《愤怒的小鸟3》（想看 3,723）、《养蜂人2》（想看 1,926）等未上映新片想看人数未达 5,000；已上映的《沧海琴声》评分人数 3,638 未达线；《金哲》《魔法秘境》属上月不动。本轮 4 张候选海报均未选用，留由统一发布工作流自动清理。",
     "sources": [
       "https://movie.douban.com/subject/35556002/",
       "https://movie.douban.com/subject/34927979/",
@@ -383,9 +404,9 @@
       "https://movie.douban.com/subject/3148027/",
       "https://movie.douban.com/subject/3289086/",
       "https://movie.douban.com/subject/4889554/",
-      "https://movie.douban.com/subject/39031675/",
-      "https://movie.douban.com/subject/37503053/",
-      "https://movie.douban.com/subject/37822528/"
+      "https://movie.douban.com/subject/37215145/",
+      "https://movie.douban.com/subject/37113722/",
+      "https://movie.douban.com/subject/36575404/"
     ]
   }
 }
