@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "reviewed_at": "2026-12-28",
+  "reviewed_at": "2026-12-30",
   "reviewer": "Kimi",
   "mode": "manual",
   "scope": "常规核对 2026-12 与 2027-01 游戏和电影；保留 2026-11 已发布清单",
@@ -18,19 +18,58 @@
       "month": 1
     }
   ],
-  "preparation_run": 52218507851,
-  "games": [
-    {
-      "title": "白银之城",
-      "decision": "update",
-      "reason": "仅为《白银之城》增加本地优先封面 cover_img=img/game_silver_palace.jpg：官方 PS 主视觉（3840×2160）按 460×215 裁切缩放至 460×215（32.9KB），解决线上唯一外链 ps_img 在部分 CDN 边缘节点报 ERR_CERT_DATE_INVALID 时封面缺失的问题。日期 2026-12-14、PS 入口与价格、mc 等其余字段保持原值不变。",
-      "sources": [
-        "https://store.playstation.com/zh-hans-hk/concept/10015692",
-        "https://image.api.playstation.com/vulcan/ap/rnd/202610/3111/c567001827fc4709f28e0d5cc49597e2907aa0777b278493.jpg"
-      ]
-    }
-  ],
+  "preparation_run": 52698494702,
+  "games": [],
   "excluded": [
+    {
+      "title": "战锤40000：黑暗异端",
+      "decision": "defer",
+      "reason": "Owlcat Games 官方公告（2026-12-16 Release Date Update）确认 PC 版从 2027-01-28 延期至 2027-02-25，Steam appdetails 日期同步为 2027 年 2 月 25 日（PS 港服仍为未标精确日期的 COMING_SOON）。2027-02 不在当前三个月窗口（2026-11 至 2027-01）内，本轮从 1 月清单移出，避免展示错误档期；待窗口覆盖 2027-02 后再按当时清单复核收录。",
+      "sources": [
+        "https://store.steampowered.com/app/3710600/",
+        "https://store.steampowered.com/news/app/3710600"
+      ]
+    },
+    {
+      "title": "暮光之城2：新月",
+      "decision": "exclude",
+      "reason": "2009 年旧片（豆瓣 pubdate 原始公映记录与想看均来自旧作），2027-01-14 为重映，按旧片重映规则排除；本轮云端下载的候选海报未选用，留由发布工作流自动清理。",
+      "sources": [
+        "https://movie.douban.com/subject/3148027/"
+      ]
+    },
+    {
+      "title": "暮光之城3：月食",
+      "decision": "exclude",
+      "reason": "2010 年旧片，2027-01-15 为重映，想看 30,955 来自旧片积累，按旧片重映规则排除；候选海报未选用。",
+      "sources": [
+        "https://movie.douban.com/subject/3289086/"
+      ]
+    },
+    {
+      "title": "暮光之城4：破晓(下)",
+      "decision": "exclude",
+      "reason": "2012 年旧片，2027-01-22 为重映，想看 32,890 来自旧片积累，按旧片重映规则排除；候选海报未选用。",
+      "sources": [
+        "https://movie.douban.com/subject/4889554/"
+      ]
+    },
+    {
+      "title": "愤怒的小鸟3",
+      "decision": "exclude",
+      "reason": "2026-12-31 上映新片，想看 3,779 未达 5,000 上映前热度线。",
+      "sources": [
+        "https://movie.douban.com/subject/35060143/"
+      ]
+    },
+    {
+      "title": "养蜂人2",
+      "decision": "exclude",
+      "reason": "2027-01-15 上映新片，想看 2,125 未达 5,000 上映前热度线。",
+      "sources": [
+        "https://movie.douban.com/subject/37113722/"
+      ]
+    },
     {
       "title": "Nioh 3 / Nioh 3: Complete Edition",
       "decision": "exclude",
@@ -104,30 +143,6 @@
       "reason": "1995 年原作的现代化 remaster，不属于完全重新制作的 remake，按旧作复刻口径排除。",
       "sources": [
         "https://www.gematsu.com/2026/09/terranigma-launches-january-14-2027"
-      ]
-    },
-    {
-      "title": "暮光之城2：新月",
-      "decision": "exclude",
-      "reason": "2009 年旧片于 2027-01-14 在内地重映；本轮豆瓣想看 34,199，仍按老片重映规则排除。",
-      "sources": [
-        "https://movie.douban.com/subject/3148027/"
-      ]
-    },
-    {
-      "title": "暮光之城3：月食",
-      "decision": "exclude",
-      "reason": "2010 年旧片于 2027-01-15 在内地重映；本轮豆瓣想看 30,915，仍按老片重映规则排除。",
-      "sources": [
-        "https://movie.douban.com/subject/3289086/"
-      ]
-    },
-    {
-      "title": "暮光之城4：破晓(下)",
-      "decision": "exclude",
-      "reason": "2012 年旧片于 2027-01-22 在内地重映；本轮豆瓣想看 32,856，仍按老片重映规则排除。",
-      "sources": [
-        "https://movie.douban.com/subject/4889554/"
       ]
     },
     {
@@ -240,14 +255,6 @@
       "reason": "保留手册中的既有暂缓决定。",
       "sources": [
         "https://store.steampowered.com/app/1846700/"
-      ]
-    },
-    {
-      "title": "愤怒的小鸟3",
-      "decision": "exclude",
-      "reason": "本轮豆瓣想看 3,723，未达 5,000 上映前热度线。",
-      "sources": [
-        "https://movie.douban.com/subject/35060143/"
       ]
     },
     {
@@ -404,19 +411,13 @@
     }
   ],
   "movies": {
-    "decision": "review",
-    "reason": "本轮无新增电影。12 月现有 8 部与 1 月现有 2 部影片档期正常：本月已上映 6 部豆瓣评分人数均过 5,000（《蛛楼》正式数据 5,926 人），未上映的《沙丘3》想看 103,151、《无名之辈：意义非凡》想看 28,563、《明天，会更好》想看 9,739、《勇敢者游戏3：失控世界》想看 7,823 均过 5,000 上映前热度线。三部《暮光之城》重映（想看 34,199／30,915／32,856）及《雄狮少年》按老片重映排除；《林冲：风雪山神庙》（想看 4,475）、《愤怒的小鸟3》（想看 3,723）、《养蜂人2》（想看 1,926）等未上映新片想看人数未达 5,000；已上映的《沧海琴声》评分人数 3,638 未达线；《金哲》《魔法秘境》属上月不动。本轮 4 张候选海报均未选用，留由统一发布工作流自动清理。",
+    "decision": "add",
+    "reason": "新增 12-31 上映的《林冲：风雪山神庙》（想看 5,277，较 12-28 的 4,475 已过 5,000 线；豆瓣 pubdate 仅 2026-12-31(中国大陆)，105 分钟，追光动画出品、邹靖/黄鹤宇导演的原创动画新片，非重映、非低幼片）。已人工打开 TMDB 候选海报复核：中文正式定档海报，画面含追光动画作品、12月31日档期字样、片名《风雪山神庙》与导演邹靖/黄鹤宇署名，与豆瓣条目一致；严格 2:3（600×900，192,179 字节），来源 poster_source=tmdb（TMDB movie 1424330，中文 1878×2817 原图），海报存为 img/movie_37215145.jpg。其余本月 8 部与下月 2 部现有电影保留（《明天，会更好》想看 10,223、《勇敢者游戏3》想看 7,973、《沙丘3》想看 103,919、《无名之辈》想看 28,910 均过线）；另三张候选海报（暮光之城三部重映）未选用，留由统一发布工作流清理。",
     "sources": [
-      "https://movie.douban.com/subject/35556002/",
-      "https://movie.douban.com/subject/34927979/",
-      "https://movie.douban.com/subject/36787273/",
-      "https://movie.douban.com/subject/36311677/",
-      "https://movie.douban.com/subject/3148027/",
-      "https://movie.douban.com/subject/3289086/",
-      "https://movie.douban.com/subject/4889554/",
       "https://movie.douban.com/subject/37215145/",
-      "https://movie.douban.com/subject/37113722/",
-      "https://movie.douban.com/subject/36575404/"
+      "https://www.themoviedb.org/movie/1424330/images/posters",
+      "https://movie.douban.com/subject/35556002/",
+      "https://movie.douban.com/subject/34927979/"
     ]
   }
 }

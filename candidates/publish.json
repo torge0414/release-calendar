@@ -2,10 +2,45 @@
   "version": 1,
   "games": {
     "upsert": [],
-    "remove": []
+    "remove": [
+      "战锤40000：黑暗异端"
+    ]
   },
   "movies": {
-    "upsert": [],
+    "upsert": [
+      {
+        "title": "林冲：风雪山神庙",
+        "sid": "37215145",
+        "url": "https://movie.douban.com/subject/37215145/",
+        "date": "2026-12-31",
+        "year": 2026,
+        "month": 12,
+        "day": 31,
+        "score": null,
+        "votes": 0,
+        "poster": "img/movie_37215145.jpg",
+        "info": "2026 / 中国大陆 / 剧情 动作 动画 / 邹靖 黄鹤宇 / 杨天翔 张杰 张若冰",
+        "directors": [
+          "邹靖",
+          "黄鹤宇"
+        ],
+        "actors": [
+          "杨天翔",
+          "张杰",
+          "张若冰"
+        ],
+        "genres": [
+          "剧情",
+          "动作",
+          "动画"
+        ],
+        "director": "邹靖"
+      }
+    ],
     "remove": []
+  },
+  "base": {
+    "releases_sha256": "b9b27b9cb91a7dd96ce285fbd884caa7d75822faf45b25802760153b75ac57b0",
+    "movies_sha256": "a3ce4e4711be63b313844bd40e22202d44aa4c27bd63300a6153c4e15402ccbe"
   }
 }
